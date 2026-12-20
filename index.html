@@ -1,0 +1,2028 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<script>
+(function(){try{
+  var hash=location.hash||"";
+  var m=/(?:^|[#&])theme=(light|dark)\b/.exec(hash);
+  var theme=m?m[1]:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme",theme);
+  var meta=document.querySelector('meta[name="color-scheme"]');
+  if(meta)meta.setAttribute("content",theme);
+  var lm=/(?:^|[#&])lang=(ko|ja|en|zh)\b/.exec(hash),lang=lm?lm[1]:null;
+  if(!lang){
+    var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];
+    for(var i=0;i<langs.length&&!lang;i++){
+      var l=String(langs[i]||"").toLowerCase();
+      if(l.indexOf("ko")===0)lang="ko";
+      else if(l.indexOf("ja")===0)lang="ja";
+      else if(l.indexOf("zh")===0)lang="zh";
+      else if(l.indexOf("en")===0)lang="en";
+    }
+  }
+  document.documentElement.lang=(lang||"en")==="zh"?"zh-CN":(lang||"en");
+}catch(e){}})();
+</script>
+<title>ATEEZ SCHEDULE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#111111; --sub:#767676; --faint:#a3a3a3;
+  --line:#e3e3e3; --line2:#111111; --soft:#f5f5f5; --today:#f2f2f2;
+  --marker-announce:#B1BB84; --marker-deadline:#F6C7CE; --chip-bg:#fafafa;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#0d0d0d; --ink:#f2f2f2; --sub:#a3a3a3; --faint:#6b6b6b;
+    --line:#2b2b2b; --line2:#f2f2f2; --soft:#1a1a1a; --today:#1c1c1c; --chip-bg:#161616; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#0d0d0d; --ink:#f2f2f2; --sub:#a3a3a3; --faint:#6b6b6b;
+  --line:#2b2b2b; --line2:#f2f2f2; --soft:#1a1a1a; --today:#1c1c1c; --chip-bg:#161616; color-scheme:dark; }
+:root[data-theme="light"]{ color-scheme:light; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Noto Sans KR","Noto Sans SC","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-weight:500;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;cursor:pointer;color:inherit;background:none}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+.en{font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--sub);text-transform:uppercase}
+
+/* header */
+header{padding:36px 0 0}
+header .wrap{padding-bottom:0}
+/* fixed sparkle menu (language / theme) */
+.sparkle-menu{position:fixed;z-index:90;
+  top:calc(14px + env(safe-area-inset-top,0px));
+  right:calc(16px + env(safe-area-inset-right,0px))}
+.sparkle-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg);display:flex;align-items:center;justify-content:center;padding:0;
+  box-shadow:0 4px 18px rgba(127,127,127,.18);transition:transform .25s ease,border-color .2s ease}
+.sparkle-btn svg{width:23px;height:23px;fill:var(--ink);display:block}
+.sparkle-btn:hover{border-color:var(--ink);transform:scale(1.07) rotate(12deg)}
+.sparkle-btn[aria-expanded="true"]{border-color:var(--ink);transform:scale(1.07)}
+.sparkle-panel{position:absolute;top:calc(100% + 10px);right:0;min-width:248px;
+  background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:2px;
+  padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.16);
+  display:flex;flex-direction:column;gap:14px}
+.sparkle-panel .lang,.sparkle-panel .theme{display:flex;flex-direction:column;gap:7px}
+.lang-label{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--sub);text-transform:uppercase}
+.sparkle-panel .seg{display:flex}
+.sparkle-panel .seg button{flex:1;padding:8px 6px;font-size:12px;letter-spacing:.06em;min-height:38px;white-space:nowrap}
+h1{margin:6px 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:nowrap;
+  font-size:clamp(27px,6.2vw,46px);font-weight:900;line-height:1.1;letter-spacing:.01em;white-space:nowrap}
+h1 .h-ateez{font-style:italic}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;padding:12px 0;
+  border-top:1px solid var(--line2);border-bottom:1px solid var(--line);
+  font-size:12.5px;color:var(--sub)}
+.meta-row b{color:var(--ink);font-weight:700}
+
+/* upcoming / countdown */
+#todaySection{margin-top:4px}
+.cd{padding:22px 0 4px}
+.cd-head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.cd-days{text-align:left;min-width:104px;flex:none;white-space:nowrap}
+.cd-days b{display:block;font-size:56px;line-height:1;font-weight:900;letter-spacing:-.01em}
+.cd-days span{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.14em}
+.cd-main{margin-top:16px;min-width:0}
+.cd-label{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.24em;text-transform:uppercase}
+.cd-events{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.cd-event{border:1px solid var(--line);border-radius:2px;padding:12px 14px}
+.cd-title{font-size:18px;font-weight:900;line-height:1.45;margin:0;cursor:pointer}
+.cd-title:hover{text-decoration:underline;text-underline-offset:4px}
+.cd-sub{font-size:13px;color:var(--sub);line-height:1.7}
+.cd-deadlines{margin-top:16px}
+.cd-deadline{display:block;width:100%;text-align:left;border:none;background:none;color:var(--ink);
+  font-size:13px;font-weight:700;line-height:1.65;padding:2px 0 2px 15px;text-indent:-15px;overflow-wrap:break-word}
+.cd-deadline::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--marker-deadline);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);vertical-align:1px;margin-right:7px}
+.cd-deadline:hover{text-decoration:underline;text-underline-offset:3px}
+.cd-dl-tag{color:var(--sub);margin-right:6px;white-space:nowrap}
+.cd-dl-time{color:var(--sub);font-weight:500;white-space:nowrap}
+.btn{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:2px;
+  padding:9px 18px;font-weight:700;font-size:13.5px;min-height:40px;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.28;cursor:default}
+.btn:disabled:hover{background:var(--bg);color:var(--ink)}
+.cd-nav{display:flex;gap:8px;flex:none;margin-left:auto}
+.cd-nav .btn{min-width:96px}
+.btn.primary,.btn.gold{background:var(--ink);color:var(--bg)}
+.btn.primary:hover,.btn.gold:hover{opacity:.82}
+
+/* controls */
+.panel{margin-top:36px}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ctrl-row:last-of-type{border-bottom:1px solid var(--line)}
+.ctrl-label{font-size:11px;font-weight:700;color:var(--sub);min-width:76px;letter-spacing:.16em;text-transform:uppercase}
+.search{flex:1;min-width:200px}
+.search input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:2px;padding:0 14px;
+  font:inherit;font-size:14.5px;background:var(--bg);color:var(--ink)}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{outline:1px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.pill{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:2px;
+  padding:6px 12px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;min-height:34px}
+.pill .dot{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill[aria-pressed="false"]{opacity:.75}
+.pill[aria-pressed="false"] .dot{background:var(--faint)!important}
+.pill:hover{border-color:var(--ink);color:var(--ink)}
+.pill[aria-pressed="true"]:hover{color:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{border:none;background:var(--bg);color:var(--sub);padding:8px 16px;font-weight:700;font-size:13px;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.note{font-size:12px;color:var(--sub);line-height:1.7}
+.legend-panel{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.legend-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;
+  border:none;background:none;color:var(--ink);padding:14px 2px;min-height:48px;
+  font-size:13px;font-weight:900;letter-spacing:.24em;text-align:left;text-transform:uppercase}
+.legend-toggle .chev{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:0;text-transform:none}
+.legend-toggle:hover .chev{color:var(--ink)}
+.legend-body{padding:2px 2px 18px}
+.title-ja{font-size:13px;color:var(--sub);line-height:1.6;margin:2px 40px 0 0}
+.img-preview{width:100%;height:auto;display:block;border:1px solid var(--line);margin-top:16px;background:var(--bg)}
+.img-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.img-actions a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
+.legend-title{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.24em;margin-bottom:8px;text-transform:uppercase}
+.legend-grid{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+.legend-grid .li{white-space:nowrap}
+.legend-grid .em{font-size:14px;margin-right:4px}
+.marker-legend{margin-top:12px;font-size:12px;color:var(--sub);line-height:2}
+.sw{display:inline-block;vertical-align:middle;margin:0 5px 0 14px;width:20px;height:4px;
+  border-radius:2px;background:var(--sub)}
+.sw.announce{background:var(--marker-announce)}
+.sw.deadline{background:var(--marker-deadline)}
+.sw.winners{background:var(--marker-deadline)}
+
+/* month nav */
+.monthnav{display:flex;align-items:center;gap:12px;margin:40px 0 0;flex-wrap:wrap}
+.monthnav h2{margin:0;white-space:nowrap;min-width:0;font-size:clamp(28px,4.6vw,32px);font-weight:900;flex:1;line-height:1.2}
+.monthnav h2 small{display:inline-block;white-space:nowrap;font-size:12.5px;color:var(--sub);font-weight:700;margin-left:12px;letter-spacing:.08em}
+.navbtn{width:40px;height:40px;border-radius:2px;border:1px solid var(--line);background:var(--bg);
+  font-size:17px;font-weight:700;color:var(--ink)}
+.navbtn:hover{border-color:var(--ink)}
+.navbtn:disabled{opacity:.25;cursor:default}
+@keyframes monthfade{from{opacity:0}to{opacity:1}}
+.fade{animation:monthfade .18s ease}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}html{scroll-behavior:auto}.sheet{animation:none}}
+
+/* calendar grid: every cell in a row stretches to the same height;
+   the today emphasis is background + inset shadow, never extra size */
+.cal{margin-top:16px;border-top:1px solid var(--line2)}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);color:var(--sub);
+  font-size:11.5px;font-weight:700;letter-spacing:.14em;text-align:left;text-transform:uppercase}
+.dow div{padding:10px 10px 8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(122px,auto);
+  align-items:stretch;border-top:1px solid var(--line)}
+.cell{border-bottom:1px solid var(--line);border-left:1px solid var(--line);
+  min-height:0;padding:9px 9px 10px;min-width:0}
+.cell:nth-child(7n+1){border-left:none}
+.cell.out .dnum{color:var(--faint)}
+.cell.out .chip{opacity:.45}
+.dnum{font-size:13px;font-weight:500;line-height:1.4}
+.drow{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.jp-mark{font-size:12px;line-height:1}
+.jp-day-label{font-size:12px;font-weight:700;color:var(--sub);margin-left:10px}
+.cell.today{background:var(--today);box-shadow:inset 0 0 0 2px var(--ink);margin:0}
+.cell.today .dnum{font-weight:900}
+.chip{display:block;width:100%;text-align:left;border:none;
+  border-radius:2px;background:var(--chip-bg);color:var(--ink);
+  font-size:11px;font-weight:700;line-height:1.4;padding:5px 6px 6px;margin-top:5px;min-height:0;
+  overflow:hidden;overflow-wrap:normal;word-break:normal}
+.chip:hover{background:var(--soft)}
+.chip:hover .chip-name{text-decoration:underline;text-underline-offset:3px}
+.chip-top{display:flex;align-items:center;gap:6px;min-height:1.35em}
+.chip-emoji{flex:none;white-space:nowrap;font-size:1.05em;line-height:1.3}
+.chip-bar{flex:1 1 auto;min-width:8px;height:3px;border-radius:2px;background:var(--ink)}
+.chip-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
+  overflow:hidden;margin-top:2px;overflow-wrap:break-word;word-break:normal}
+.chip .badge{display:inline-block;color:var(--sub);font-weight:700;margin-left:5px;font-size:10px}
+.chip .rg{color:var(--faint);font-size:9.5px;margin-right:3px}
+.chip.announce{background:transparent;border:1px solid var(--line);color:var(--sub)}
+.chip.announce .tag{color:var(--sub);font-weight:900}
+.chip.deadline{background:transparent;color:var(--ink)}
+.chip.deadline .tag,.chip.winners .tag{font-weight:900}
+.chip.deadline .tag{color:var(--ink)}
+.chip.deadline .tag::before,.chip.winners .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--marker-deadline);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);vertical-align:1px;margin-right:4px}
+.chip.winners{background:transparent;color:var(--sub)}
+.more{width:100%;border:none;background:none;color:var(--sub);border-radius:0;text-align:left;
+  font-size:11px;font-weight:700;margin-top:5px;min-height:24px;padding:2px 6px}
+.more:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* list rows */
+.listgroup h3{margin:26px 0 2px;font-size:15px;font-weight:900}
+.listgroup h3 .wd{color:var(--sub);font-size:12.5px;margin-left:6px;font-weight:700}
+.lrow{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;
+  background:none;border:none;border-bottom:1px solid var(--line);
+  padding:14px 2px;color:var(--ink)}
+.lrow:hover .lt{text-decoration:underline;text-underline-offset:4px}
+.lrow .ldate{flex:none;width:64px;font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.6;padding-top:2px}
+.lrow .dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:8px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.lrow .lmain{flex:1;min-width:0}
+.lrow .lt{font-weight:700;line-height:1.5;font-size:14.5px}
+.lrow .lm{font-size:12.5px;color:var(--sub);line-height:1.65;margin-top:2px}
+.lrow .win{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:var(--sub);white-space:nowrap;padding-top:2px}
+.lrow .arrow{flex:none;color:var(--faint);font-weight:700;padding-top:1px}
+.kindtag{font-size:11px;font-weight:900;margin-right:8px;vertical-align:1px;color:var(--sub)}
+.kindtag.deadline{color:var(--ink)}
+.kindtag.deadline::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--marker-deadline);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);vertical-align:1px;margin-right:4px}
+
+/* sections */
+section.block{margin-top:44px}
+section.block>h2{font-size:20px;font-weight:900;margin:0 0 8px}
+.empty{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 2px;
+  color:var(--sub);font-size:13.5px;line-height:1.8}
+.official-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:14px}
+.official-link{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  border:1px solid var(--line2);border-radius:2px;padding:13px 16px;min-height:48px;
+  text-decoration:none;font-size:14px;font-weight:700;background:var(--bg);color:var(--ink)}
+.official-link .arrow{flex:none;font-weight:700}
+.official-link:hover{background:var(--ink);color:var(--bg)}
+footer{margin-top:52px;color:var(--sub);font-size:11px;line-height:1.85;
+  border-top:1px solid var(--line);padding-top:18px;text-align:center}
+footer p{margin:0}
+#footerText{max-width:680px;margin:0 auto;text-wrap:balance}
+#footerText span{display:block}
+.footer-star{margin-top:46px;text-align:center;color:var(--faint);
+  font-size:11px;font-weight:500;font-style:italic;line-height:1.85}
+.searchres{margin-top:4px}
+.searchres .jump{flex:none;align-self:center}
+
+/* modal */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;
+  align-items:flex-end;justify-content:center}
+.backdrop.open{display:flex}
+.sheet{background:var(--bg);color:var(--ink);width:min(680px,100%);max-height:88dvh;overflow:auto;
+  border:1px solid var(--line);border-radius:2px;
+  padding:28px 28px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:up .18s ease}
+@keyframes up{from{opacity:0}to{opacity:1}}
+@media (min-width:720px){.backdrop{align-items:center;padding:20px}}
+.sheet .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.badge2{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);
+  border-radius:999px;padding:3px 11px;display:inline-flex;align-items:center;gap:6px}
+.badge2 .dot{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.sheet h2{margin:0 40px 4px 0;font-size:clamp(20px,4vw,25px);line-height:1.45;font-weight:900}
+.close{position:sticky;float:right;width:38px;height:38px;border-radius:2px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-size:15px;font-weight:700}
+.close:hover{border-color:var(--ink)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:0 16px;font-size:14px;line-height:1.7;margin:18px 0 6px;
+  border-top:1px solid var(--line)}
+.kv dt{color:var(--sub);font-weight:700;font-size:11px;letter-spacing:.14em;padding:10px 0;border-bottom:1px solid var(--line);text-transform:uppercase}
+.kv dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.open-tag{font-weight:900}.closed-tag{font-weight:700;color:var(--sub)}
+.sheet h3.parts-title{margin:24px 0 2px;font-size:14px;font-weight:900}
+table.parts{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.parts th:nth-child(2){width:78px}table.parts th:nth-child(3){width:34%}
+table.parts td{overflow-wrap:anywhere}
+table.parts th,table.parts td{border-bottom:1px solid var(--line);padding:10px 8px 10px 0;text-align:left;line-height:1.55;vertical-align:top}
+table.parts th{font-size:11px;color:var(--sub);letter-spacing:.14em;font-weight:700;border-top:1px solid var(--line);text-transform:uppercase}
+table.parts td.num{font-weight:900;white-space:nowrap}
+.bonus{border:1px solid var(--line);border-radius:2px;padding:12px 16px;
+  font-size:13.5px;line-height:1.75;margin:16px 0}
+.sheet .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.sheet .actions a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px 44px}
+  header{padding-top:28px}
+  .grid{grid-auto-rows:minmax(100px,auto)}
+  .cell{padding:6px 2px 8px}
+  .dow div{padding:8px 4px 6px}
+  .chip{font-size:9.5px;padding:4px 2px 5px;line-height:1.35;letter-spacing:-.02em}
+  .chip-top{gap:4px}
+  h1{padding-right:56px}
+  .chip .badge{font-size:9px;margin-left:3px}
+  .dnum{font-size:12px}
+  .ctrl-label{min-width:100%}
+  .kv{grid-template-columns:92px 1fr}
+  .cd-head{gap:10px 14px}
+  .cd-days{min-width:76px}
+  .cd-days b{font-size:42px}
+  .cd-nav .btn{min-width:88px;padding:8px 10px}
+  .lrow{gap:10px}
+  .lrow .ldate{width:58px;font-size:12px}
+  .lrow .win{display:none}
+  .sheet{padding:22px 18px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .monthnav{gap:8px}
+  .monthnav h2{flex:1 1 100%;order:-1;font-size:26px}
+  .monthnav h2 small{margin-left:8px}
+}
+
+/* ---------- splash (about 3.5s, tap to skip) ---------- */
+html.splash-lock{overflow:hidden}
+#splash{position:fixed;inset:0;z-index:200;background:#0a0a0a;color:#fff;overflow:hidden;
+  animation:splashFade .6s ease-in 2.9s forwards}
+#splash.splash-skip{animation:none;opacity:0;pointer-events:none;transition:opacity .25s ease}
+@keyframes splashFade{to{opacity:0;visibility:hidden}}
+.sp{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);opacity:0;
+  pointer-events:none;will-change:transform,opacity;
+  animation:spFly var(--dur,1s) cubic-bezier(.22,.61,.36,1) var(--delay,0s) forwards}
+.sp-star{display:block;width:100%;height:100%;background:#fff;
+  clip-path:polygon(50% 0%,58.5% 41.5%,100% 50%,58.5% 58.5%,50% 100%,41.5% 58.5%,0% 50%,41.5% 41.5%)}
+.sp-trail{position:absolute;left:50%;top:86%;width:1.5px;height:var(--trail,90px);
+  background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,0));
+  transform-origin:top center;transform:translateX(-50%) rotate(28deg)}
+@keyframes spFly{
+  0%{opacity:0;transform:translate(0,0) scale(.55)}
+  14%{opacity:1}
+  72%{opacity:1}
+  100%{opacity:0;transform:translate(calc(var(--d) * .47),calc(var(--d) * -.88)) scale(1)}}
+.sp-collider{left:50%;top:50%;margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  animation:spCollide .78s cubic-bezier(.3,.6,.4,1) 1.15s forwards}
+@keyframes spCollide{
+  0%{opacity:0;transform:translate(-36vw,42vh) scale(.7)}
+  16%{opacity:1}
+  78%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(0,0) scale(2.7)}}
+.splash-flash{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;
+  border:1.5px solid rgba(255,255,255,.9);border-radius:50%;opacity:0;pointer-events:none;
+  animation:splashFlash .6s ease-out 1.75s forwards}
+@keyframes splashFlash{0%{opacity:.9;transform:scale(.18)}100%{opacity:0;transform:scale(2.3)}}
+.splash-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.splash-atoz,.splash-final{position:absolute;font-weight:900;font-style:italic;color:#fff;text-align:center;
+  line-height:1.16;letter-spacing:.04em}
+.splash-atoz{font-size:clamp(38px,9vw,60px);opacity:0;
+  animation:splashAtoZ 3.5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes splashAtoZ{
+  0%,15%{opacity:0;transform:scaleX(.08);clip-path:inset(0 50% 0 50%)}
+  31%,50%{opacity:1;transform:scaleX(1);clip-path:inset(0 0 0 0)}
+  55%,100%{opacity:0;transform:scaleX(1.07);clip-path:inset(0 0 0 0)}}
+.splash-final{font-size:clamp(34px,8.4vw,54px);text-align:left;opacity:0;
+  animation:splashFinal 3.5s ease forwards}
+.splash-final span{display:block}
+@keyframes splashFinal{
+  0%,50%{opacity:0;transform:scale(.92)}
+  58%,100%{opacity:1;transform:scale(1)}}
+.sp-burst{animation:spBurst var(--dur,1.5s) ease var(--delay,2.2s) forwards}
+@keyframes spBurst{
+  0%{opacity:0;transform:translate(0,0) scale(0) rotate(0deg)}
+  35%{opacity:1;transform:translate(calc(var(--bx) * .4),calc(var(--by) * .4)) scale(1) rotate(24deg)}
+  70%{opacity:.85}
+  100%{opacity:.95;transform:translate(var(--bx),var(--by)) scale(.82) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){
+  #splash{display:none}
+  .sparkle-btn{transition:none}
+  .sparkle-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div id="splashStars"></div>
+  <div class="splash-center">
+    <div class="splash-atoz">A to Z</div>
+    <div class="splash-final"><span>ATEEZ</span><span>ATINY</span></div>
+  </div>
+  <div class="splash-flash"></div>
+</div>
+<script>
+(function(){
+  var splash=document.getElementById("splash");
+  if(!splash)return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    splash.parentNode.removeChild(splash);return;
+  }
+  document.documentElement.classList.add("splash-lock");
+  var box=document.getElementById("splashStars");
+  function star(cls,x,y,size,trail,extra){
+    var el=document.createElement("span");
+    el.className="sp "+cls;
+    el.style.setProperty("--x",x);el.style.setProperty("--y",y);
+    el.style.setProperty("--s",size+"px");
+    if(trail)el.style.setProperty("--trail",trail+"px");
+    for(var k in extra)el.style.setProperty(k,extra[k]);
+    el.innerHTML='<i class="sp-star"></i>'+(trail?'<i class="sp-trail"></i>':"");
+    box.appendChild(el);return el;
+  }
+  /* the first eight sparkles, lower-left to upper-right */
+  var eight=[
+    [6,88,15,120,0,58],[14,96,11,86,.17,52],[22,80,19,150,.07,55],[30,92,12,96,.28,48],
+    [10,70,13,104,.39,50],[38,84,16,128,.22,46],[26,64,10,78,.48,44],[44,94,13,108,.36,42]];
+  eight.forEach(function(a){
+    star("",a[0]+"%",a[1]+"%",a[2],a[3],{"--delay":a[4]+"s","--dur":"1.45s","--d":a[5]+"vmin"});
+  });
+  /* the ninth sparkle that strikes "A to Z" */
+  star("sp-collider","50%","50%",24,150,{});
+  /* then sparkles multiply until they fill the screen */
+  var seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  for(var i=0;i<90;i++){
+    var trail=rnd()<.3?Math.round(34+rnd()*70):0;
+    star("sp-burst",(rnd()*100).toFixed(1)+"%",(rnd()*100).toFixed(1)+"%",
+      Math.round(6+rnd()*15),trail,
+      {"--delay":(2.0+rnd()*.95).toFixed(2)+"s","--dur":(1.15+rnd()*.75).toFixed(2)+"s",
+       "--bx":Math.round(10+rnd()*34)+"px","--by":-Math.round(16+rnd()*44)+"px"});
+  }
+  var done=false;
+  function finish(){
+    if(done)return;done=true;
+    document.documentElement.classList.remove("splash-lock");
+    if(splash.parentNode)splash.parentNode.removeChild(splash);
+  }
+  var timer=setTimeout(finish,3550);
+  splash.addEventListener("pointerdown",function(){
+    clearTimeout(timer);
+    splash.classList.add("splash-skip");
+    document.documentElement.classList.remove("splash-lock");
+    setTimeout(finish,270);
+  });
+})();
+</script>
+<div class="sparkle-menu" id="sparkleMenu">
+  <button class="sparkle-btn" id="sparkleBtn" aria-haspopup="true" aria-expanded="false"
+    aria-controls="sparklePanel" aria-label="Language / Theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg>
+  </button>
+  <div class="sparkle-panel" id="sparklePanel" hidden>
+    <div class="lang">
+      <span class="lang-label">Language</span>
+      <span class="seg" role="group" aria-label="Language" id="langSeg">
+        <button data-lang="ko" aria-pressed="false">KOR</button>
+        <button data-lang="ja" aria-pressed="false">JPN</button>
+        <button data-lang="en" aria-pressed="false">ENG</button>
+        <button data-lang="zh" aria-pressed="false">CHI</button>
+      </span>
+    </div>
+    <div class="theme">
+      <span class="lang-label" id="themeLabel">Theme</span>
+      <span class="seg" role="group" aria-label="Theme" id="themeSeg">
+        <button data-theme-value="light" aria-pressed="false">ライト</button>
+        <button data-theme-value="dark" aria-pressed="false">ダーク</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <h1><span class="h-ateez">ATEEZ</span><span>SCHEDULE</span></h1>
+    <div class="meta-row">
+      <span id="statUpdated"></span>
+      <span id="statCount"></span>
+      <span id="statOpen"></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="todaySection" aria-label="直近の予定">
+    <div id="countdown" aria-live="polite"></div>
+  </section>
+
+  <div class="panel" id="filterPanel" aria-label="絞り込み">
+    <div class="ctrl-row">
+      <span class="ctrl-label" id="searchLabel">検索</span>
+      <div class="search">
+        <input id="q" type="search" placeholder="検索（例：MAKESTAR、ウヨン）" aria-label="検索">
+      </div>
+    </div>
+    <div class="ctrl-row" id="catRow"><span class="ctrl-label" id="catLabel">カテゴリ</span></div>
+    <div class="ctrl-row" id="regionRow"><span class="ctrl-label" id="regionLabel">地域</span></div>
+    <div class="ctrl-row" id="memberRow"><span class="ctrl-label" id="memberLabel">メンバー</span></div>
+    <div class="ctrl-row" id="markerRow"><span class="ctrl-label" id="markerLabel">日付</span></div>
+    <div class="ctrl-row">
+      <span class="ctrl-label" id="viewLabel">表示</span>
+      <span class="seg" role="group" aria-label="表示" id="viewSeg">
+        <button id="viewCal" aria-pressed="true">月</button>
+        <button id="viewList" aria-pressed="false">リスト</button>
+      </span>
+      <span class="seg" id="rangeSeg" role="group" aria-label="範囲" hidden>
+        <button data-range="month" aria-pressed="true">今月</button>
+        <button data-range="week" aria-pressed="false">1週間</button>
+        <button data-range="future" aria-pressed="false">今後</button>
+      </span>
+      <button class="pill" id="openOnly" aria-pressed="false">受付中のみ</button>
+      <button class="pill" id="resetBtn">リセット</button>
+    </div>
+    <div class="searchres" id="searchRes"></div>
+  </div>
+
+  <div class="monthnav">
+    <button class="navbtn" id="prevM" aria-label="前月">‹</button>
+    <h2 id="monthTitle"></h2>
+    <button class="btn" id="thisM">今月</button>
+    <button class="btn" id="saveImg">画像で保存 →</button>
+    <button class="navbtn" id="nextM" aria-label="翌月">›</button>
+  </div>
+
+  <div id="calView">
+    <div class="cal">
+      <div class="dow" id="dowRow"><div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+  <div id="listView" hidden></div>
+  <div class="legend-panel" id="legendBox" aria-label="凡例"></div>
+
+  <section class="block">
+    <h2 id="deadlineHeading">締切・受付中</h2>
+    <div id="openList"></div>
+  </section>
+
+  <section class="block">
+    <h2 id="upcomingHeading">今後の予定</h2>
+    <div id="upcomingList"></div>
+  </section>
+
+  <section class="block">
+    <h2 id="officialLinksHeading">公式リンク</h2>
+    <div class="official-links" id="officialLinks"></div>
+  </section>
+
+  <footer>
+    <p id="footerText"></p>
+    <p class="footer-star">@tona_ateez_hwa</p>
+  </footer>
+</main>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-label="詳細">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="backdrop" id="imgBackdrop" role="dialog" aria-modal="true" aria-label="画像で保存">
+  <div class="sheet">
+    <button class="close" id="imgClose" aria-label="閉じる">✕</button>
+    <h2 id="imgTitle" style="margin-top:8px">画像で保存</h2>
+    <div class="img-actions">
+      <span class="seg" role="group" aria-label="向き" id="imgOrientSeg">
+        <button id="imgPortrait" aria-pressed="true">縦長</button>
+        <button id="imgLandscape" aria-pressed="false">横長</button>
+      </span>
+      <a class="btn primary" id="imgDownload" href="#" download="ateez-calendar.png">PNGをダウンロード →</a>
+    </div>
+    <img class="img-preview" id="imgPreview" alt="カレンダー画像のプレビュー">
+    <p class="note" id="imgNote" style="margin-top:12px"></p>
+  </div>
+</div>
+
+<script>
+var DATA = {"birthdays":[{"date":"03-23","member":"ユノ","emoji":"🐶"},{"date":"04-03","member":"ソンファ","emoji":"🌟"},{"date":"06-15","member":"ヨサン","emoji":"👑"},{"date":"07-10","member":"サン","emoji":"⛰️"},{"date":"08-09","member":"ミンギ","emoji":"🐥"},{"date":"10-12","member":"ジョンホ","emoji":"🐻"},{"date":"11-07","member":"ホンジュン","emoji":"🐿️"},{"date":"11-26","member":"ウヨン","emoji":"🦊"}],"categories":[{"color":"#C995A0","id":"fansign","label":"ペンサ"},{"color":"#C995A0","id":"videocall","label":"ヨントン"},{"color":"#C995A0","id":"unitcall","label":"ユニットヨントン"},{"color":"#C995A0","id":"photocall","label":"ツーショット＋ヨントン"},{"color":"#C995A0","id":"twoshot","label":"2ショット・撮影会"},{"color":"#AA633D","id":"fanevent","label":"ファンイベント"},{"color":"#C23B55","id":"concert","label":"公演・ツアー"},{"color":"#D1D1D1","id":"festival","label":"授賞式・フェス"},{"color":"#839FFF","id":"broadcast","label":"放送出演"},{"color":"#A5A5A5","id":"release","label":"リリース"},{"color":"#B1BB84","id":"announce","label":"공지（告知）"},{"color":"#F6C7CE","id":"deadline","label":"応募締切・当落"},{"color":"#D9C46B","id":"birthday","label":"記念日"},{"id":"travel","label":"入出国","color":"#D0DEE7"}],"events":[{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-10-29","announceDateEstimated":true,"date":"2026-11-22","entryEnd":"2026-11-09T23:59+09:00","entryStart":"2026-10-29T14:00+09:00","id":"gh6-soundwave-1122","lastChecked":"2026-12-20","parts":[{"label":"ペンサ","type":"fansign","winnersTotal":30},{"label":"1:1ヨントン（LINE/KakaoTalk）","type":"videocall","winnersPer":"各メンバー15名","winnersTotal":120}],"purchaseUrl":"https://sound-wave.co.kr","region":"KR","sourceUrl":"https://eungmo.app/events/soundwave-29381","store":"SOUNDWAVE","title":"SOUNDWAVE ペンサ＋1:1ヨントン","tweetUrl":null,"winnersAnnounceDate":"2026-11-12","chip":"✍️☎️ SOUNDWAVE"},{"album":"GOLDEN HOUR: Part.6","announceDate":null,"category":"release","date":"2026-11-13","id":"gh6-release-1113","lastChecked":"2026-12-20","parts":[],"region":"KR","sourceUrl":"https://ateez.kqent.com","store":null,"title":"15TH MINI ALBUM [GOLDEN HOUR: Part.6] 発売（タイトル曲「UP」）","tweetUrl":null,"chip":"🏴‍☠️💿 GOLDEN HOUR: Part.6"},{"album":"GOLDEN HOUR: Part.6 (POCAALBUM)","announceDate":"2026-10-24","announceDateEstimated":true,"bonusDraw":"サイン入りポラロイド各部8名（各メンバー1名）","date":"2026-11-15","entryEnd":"2026-11-05T23:59+09:00","entryStart":"2026-10-24T15:00+09:00","id":"gh6-makestar-1115","lastChecked":"2026-12-20","parts":[{"label":"1部 ペンサ","type":"fansign","winnersTotal":30},{"label":"2部 1:1ヨントン","type":"videocall","winnersPer":"各メンバー15名","winnersTotal":120}],"purchaseUrl":"https://www.makestar.com/product/21554","region":"KR","sourceUrl":"https://www.makestar.com/product/21554","store":"MAKESTAR","title":"MAKESTAR PRE-ORDER MEET&CALL EVENT","tweetUrl":null,"winnersAnnounceDate":"2026-11-09","chip":"✍️☎️ MAKESTAR"},{"album":"GOLDEN HOUR: Part.6（日本公式輸入盤）","announceDate":"2026-10-13","category":"release","date":"2026-11-18","id":"gh6-jp-release-1118","lastChecked":"2026-12-20","parts":[],"region":"JP","sourceUrl":"https://ateez-official.jp/contents/1118196","store":null,"title":"GOLDEN HOUR: Part.6 日本公式輸入盤発売（シリアル封入は日本国内購入分のみ）","tweetUrl":null,"chip":"💿 日本公式輸入盤"},{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-11-19","announceDateEstimated":false,"date":"2026-12-14","entryEnd":"2026-11-21T23:59+09:00","entryStart":"2026-11-19T15:00+09:00","id":"gh6-muvve-1214","lastChecked":"2026-12-20","parts":[{"label":"ペンサ","type":"fansign","winnersTotal":30},{"label":"ヨントン（Faceeyアプリ）","type":"videocall","winnersPer":"各メンバー15名（合計は計算値）","winnersTotal":120}],"region":"KR","sourceUrl":"https://eungmo.app/events/muvve-767","store":"MUVVE","title":"MUVVE ペンサ＋ヨントン","tweetUrl":"https://x.com/muvveshop/status/2126748719231205574","winnersAnnounceDate":"2026-11-23","chip":"✍️☎️ MUVVE"},{"album":"GOLDEN HOUR: Part.6 (POCAALBUM)","announceDate":"2026-11-24","announceDateEstimated":false,"bonusDraw":"ヒドゥンスパイミッション成功でサイン入りポラロイド（対面8名／ユニット4名）","date":"2026-12-15","entryEnd":"2026-11-26T23:59+09:00","entryStart":"2026-11-24T15:00+09:00","id":"gh6-makestar-1215","lastChecked":"2026-12-20","parts":[{"label":"1部 ペンサ","type":"fansign","winnersTotal":30},{"label":"2部 ユニットヨントン（2:1・3分・LINE/Discord）","type":"unitcall","units":["ホンジュン＆ジョンホ","ソンファ＆サン","ユノ＆ウヨン","ミンギ＆ヨサン"],"winnersPer":"各ユニット10名","winnersTotal":40}],"purchaseUrl":"https://bit.ly/4AIwHH4","region":"KR","sourceUrl":"https://www.makestar.com/product/22585","store":"MAKESTAR","title":"MAKESTAR MEET&UNIT VIDEO CALL EVENT","tweetUrl":"https://x.com/Makestarcorp/status/2125107151525818492","winnersAnnounceDate":"2026-11-27","chip":"✍️☎️ MAKESTAR"},{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-11-27","bonusDraw":"サイン入りポラロイド抽選8名","date":"2026-12-16","entryEnd":"2026-11-29T23:59+09:00","entryStart":"2026-11-27T15:00+09:00","id":"gh6-nymusic-1216","lastChecked":"2026-12-20","parts":[{"type":"fansign","label":"団体ペンサ","winnersTotal":30,"winnersPer":"合計30名"},{"type":"videocall","label":"1:1ヨントン","winnersTotal":120,"winnersPer":"各メンバー15名"}],"region":"KR","sourceUrl":"https://ameblo.jp/zoa959595/entry-12985805829.html","store":"NY MUSIC","title":"NY MUSIC 団体ペンサ＋1:1ヨントン","tweetUrl":"https://x.com/nymusickr/status/2126194310789951677","winnersAnnounceDate":"2026-11-30","announceDateEstimated":false,"chip":"✍️☎️ NY MUSIC"},{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-11-30","date":"2026-12-17","id":"gh6-kpopstore-1217","lastChecked":"2026-12-20","parts":[{"type":"fansign","label":"1:1 DIYペンサ","winnersTotal":80,"winnersPer":"各メンバー10名"},{"type":"videocall","label":"1:1ヨントン","winnersTotal":120,"winnersPer":"各メンバー15名"}],"region":"KR","sourceUrl":"https://www.wondernara.com/collections/ateez-golden-hour-part-6","store":"KPOPSTORE","title":"KPOPSTORE 1:1対面DIYイベント＋1:1ヨントン（ROUND 1/2）","tweetUrl":"https://x.com/kpopstorecokr1/status/2127281480665534662","announceDateEstimated":false,"entryStart":"2026-11-30T15:00+09:00","entryEnd":"2026-12-02T23:59+09:00","winnersAnnounceDate":"2026-12-03","purchaseUrl":"https://bit.ly/49q8s7m","chip":"✍️☎️ KPOPSTORE"},{"album":"GOLDEN HOUR: Part.6 (DIGIPACK Ver.)","announceDate":"2026-12-13","announceDateEstimated":false,"bonusDraw":"スペシャル3分ヨントン16名（各2名）／指定ポーズポラロイド16名","date":"2026-12-19","entryEnd":"2026-12-15T23:59+09:00","entryStart":"2026-12-13T12:00+09:00","id":"gh6-applemusic-1219","lastChecked":"2026-12-20","parts":[{"label":"ペンサ（20:00〜）","type":"fansign","winnersTotal":30},{"label":"1:1ヨントン（KakaoTalk/WeChat）","type":"videocall","winnersPer":"各メンバー15名","winnersTotal":120}],"purchaseUrl":"https://www.applemusic.co.kr/board/board.html?code=applemusic_board5","region":"KR","sourceUrl":"https://eungmo.app/events/applemusic-996419","store":"APPLEMUSIC","title":"APPLEMUSIC ペンサ＋1:1ヨントン（制服コンセプト）","tweetUrl":"https://x.com/applemusic_m/status/2131947225484067276","winnersAnnounceDate":"2026-12-16","chip":"✍️☎️ APPLEMUSIC"},{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-12-07","announceDateEstimated":false,"bonusDraw":"サイン入りポラロイド8名","date":"2026-12-20","entryEnd":"2026-12-09T23:59+09:00","entryStart":"2026-12-07T15:00+09:00","id":"gh6-hellolive-1220","lastChecked":"2026-12-20","parts":[{"label":"ペンサ（ワンデークラス）（対面・19:00〜）","type":"fanevent","winnersPer":"各メンバー10名","winnersTotal":80},{"label":"1:1ヨントン（HELLOLIVEアプリ）","type":"videocall","winnersPer":"各メンバー15名","winnersTotal":120}],"purchaseUrl":"https://vo.la/FXb2oS","region":"KR","sourceUrl":"https://hellolive.tv/detail/1653","store":"HELLOLIVE","title":"HELLOLIVE MEET&CALL SPECIAL EVENT","tweetUrl":"https://x.com/hellolivetv/status/2129818189085237370","winnersAnnounceDate":"2026-12-10","chip":"✍️☎️ HELLOLIVE","notes":"ペンサはワンデークラス形式。"},{"album":"GOLDEN HOUR: Part.6 (DIGIPACK Ver.)","announceDate":"2026-12-04","announceDateEstimated":false,"date":"2026-12-21","id":"gh6-musicplant-1221","lastChecked":"2026-12-20","notes":"ATEEZ公式Xのリポスト画面で告知確認（2026-12-04時点）","parts":[{"label":"ユニットヨントン（2:1）","type":"unitcall","units":["ホンジュン＆ミンギ","ソンファ＆ヨサン","ユノ＆サン","ウヨン＆ジョンホ"],"winnersPer":"各ユニット10名","winnersTotal":40}],"region":"KR","sourceUrl":"https://www.wondernara.com/collections/ateez-golden-hour-part-6","store":"MUSICPLANT","title":"MUSICPLANT ユニットヨントン（2:1）","tweetUrl":"https://x.com/musicplant_kr/status/2128700824394006774","entryStart":"2026-12-04T13:00+09:00","entryEnd":"2026-12-06T23:59+09:00","purchaseUrl":"https://bit.ly/4pTzWzT","chip":"☎️ MUSICPLANT"},{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-12-10","announceDateEstimated":false,"date":"2026-12-21","entryEnd":"2026-12-12T23:59+09:00","entryStart":"2026-12-10T15:00+09:00","id":"gh6-fromm-1221","lastChecked":"2026-12-20","parts":[{"label":"1:1ヨントン","type":"videocall","winnersPer":"各メンバー15名","winnersTotal":120}],"region":"online","sourceUrl":"https://note.com/kpopstar_note/n/ne16d1fc55729","store":"FROMM STORE","title":"FROMM STORE 第2回 1:1ヨントン","tweetUrl":"https://x.com/fromm_store/status/2130905357861941251","winnersAnnounceDate":"2026-12-14","purchaseUrl":"https://vo.la/r3Zf0R","chip":"☎️ FROMM STORE"},{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-12-16","announceDateEstimated":false,"bonusDraw":"スペシャル3分ヨントン16名（各2名）／サイン入りポラロイド8名","date":"2026-12-23","entryEnd":"2026-12-18T11:59+09:00","entryStart":"2026-12-16T11:00+09:00","id":"gh6-fromm-1223","lastChecked":"2026-12-20","notes":"告知日はfromm store公式投稿日（2026-12-16）で確認。X投稿URLは実投稿で確認済み","parts":[{"label":"1:1ヨントン","type":"videocall","winnersPer":"各メンバー15名","winnersTotal":120}],"region":"online","sourceUrl":"https://www.instagram.com/p/Dg_evwek9Em/","store":"FROMM STORE","title":"FROMM STORE 1:1 VIDEO CALL FANSIGN EVENT（第3回）","tweetUrl":"https://x.com/fromm_store/status/2133019281918931317","winnersAnnounceDate":"2026-12-18","purchaseUrl":"https://vo.la/l0xQ9j","chip":"☎️ FROMM STORE"},{"album":"GOLDEN HOUR: Part.6","announceDate":"2026-12-10","date":"2026-12-23","id":"gh6-kmstation-1223","lastChecked":"2026-12-20","parts":[{"type":"videocall","label":"1:1ヨントン（WeChat・約90秒）","winnersTotal":240,"winnersPer":"各メンバー30名"}],"region":"online","sourceUrl":"https://www.wondernara.com/products/12-23-kmstation-1-1-video-call-event-ateez-golden-hour-part-6-album-ver-pre-order","store":"KMSTATION","title":"KMSTATION 1:1ヨントン","tweetUrl":"https://x.com/KMStation/status/2130849614475706606","announceDateEstimated":false,"entryStart":"2026-12-10T11:00+09:00","entryEnd":"2026-12-14T00:59+09:00","winnersAnnounceDate":"2026-12-15","bonusDraw":"サイン入りチェキ8名（各メンバー1名）","chip":"☎️ KMSTATION"},{"album":"GOLDEN HOUR: Part.6 (POCAALBUM)","announceDate":"2026-12-18","announceDateEstimated":false,"bonusDraw":"サイン入りポラロイド8名（各1名）。当選者全員にクリスマスver.音声メッセージ＋宛名入りサイン紙","date":"2026-12-24","entryEnd":"2026-12-20T23:59+09:00","entryStart":"2026-12-18T15:00+09:00","id":"gh6-makestar-1224-photo","lastChecked":"2026-12-20","notes":"告知日はMAKESTAR公式投稿日（2026-12-18）で確認。X投稿URLは実投稿で確認済み","parts":[{"label":"1:1オンラインツーショット＋ヨントン","type":"photocall","winnersPer":"各メンバー15名","winnersTotal":120}],"region":"online","sourceUrl":"https://www.instagram.com/p/DhFEB1XkUFR/","store":"MAKESTAR","title":"MAKESTAR FIRST 1:1 ONLINE PHOTO&CALL EVENT（クリスマスイブ）","tweetUrl":"https://x.com/Makestarcorp/status/2133804727892595050","winnersAnnounceDate":"2026-12-22","purchaseUrl":"https://bit.ly/4ATmzMf","chip":"🤳☎️ MAKESTAR"},{"album":"GOLDEN HOUR: Part.6 (POCAALBUM)","announceDate":"2026-12-18","announceDateEstimated":false,"date":"2026-12-24","entryEnd":"2026-12-20T23:59+09:00","entryStart":"2026-12-18T15:00+09:00","id":"gh6-makestar-1224-offline","lastChecked":"2026-12-20","parts":[{"type":"fansign","label":"1:1ペンサ（1部: ホンジュン・ユノ・ウヨン・ジョンホ／2部: ソンファ・ヨサン・サン・ミンギ）","winnersTotal":80,"winnersPer":"各メンバー10名"}],"region":"KR","sourceUrl":"https://www.wondernara.com/collections/ateez-golden-hour-part-6","store":"MAKESTAR","title":"MAKESTAR 1:1 SPECIAL OFFLINE EVENT（韓国）","tweetUrl":"https://x.com/Makestarcorp/status/2133804455455817761","winnersAnnounceDate":"2026-12-21","purchaseUrl":"https://bit.ly/4jTuYt3","chip":"✍️ MAKESTAR"},{"announceDate":null,"category":"festival","date":"2026-12-05","endDate":"2026-12-06","id":"sched-aaa-1205","lastChecked":"2026-12-20","location":"Kaohsiung National Stadium（台湾・高雄）","parts":[],"region":"overseas","sourceUrl":"https://www.asiaartistawards.com/en","store":null,"title":"Asia Artist Awards 2026（AAA 2026）出演・Album of the Year大賞ほか計5冠","tweetUrl":null,"chip":"🏆 AAA 2026","notes":"5日はグループステージ、6日はソンファ・ミンギ・ウヨンのソロステージ"},{"announceDate":null,"category":"festival","date":"2026-12-12","id":"sched-musicbank-1212","lastChecked":"2026-12-20","location":"MUFGスタジアム（国立競技場）","parts":[],"region":"JP","sourceUrl":"https://ateez-official.jp/contents/1137380?tag=all","store":null,"title":"2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN DAY1 出演","tweetUrl":null,"chip":"🪩 MUSIC BANK FES"},{"announceDate":null,"category":"broadcast","date":"2026-12-24","id":"sched-hangul-1224","lastChecked":"2026-12-20","location":"NHK Eテレ","notes":"11月・12月のマンスリーゲスト。各放送日を個別に掲載","parts":[],"region":"JP","sourceUrl":"https://ateez-official.jp/contents/1133340?tag=all","store":null,"title":"NHK Eテレ「ハングルッ!ナビ」12月マンスリーゲスト（23:00〜23:20）","tweetUrl":null,"chip":"📺 ハングルッ!ナビ"},{"announceDate":null,"category":"festival","date":"2026-12-25","id":"sched-sbs-1225","lastChecked":"2026-12-20","location":"KINTEX（韓国・一山）","parts":[],"region":"KR","sourceUrl":"https://news.sbs.co.kr/english/article.do?news_id=N1008837523","store":null,"title":"2026 SBS Gayo Daejeon DAY2 出演（17:30 KST開始）","tweetUrl":null,"chip":"🪩 SBS 가요대전","titleJa":"SBS歌謡大典"},{"announceDate":null,"category":"festival","date":"2026-12-31","id":"sched-mbc-1231","lastChecked":"2026-12-20","location":"未公表","parts":[],"region":"KR","sourceUrl":"https://www.allkpop.com/article/2026/12/2026-mbc-gayo-daejejeon-reveals-37-act-lineup-with-stray-kids-aespa-ive-and-more","store":null,"title":"2026 MBC Gayo Daejejeon: SHOUT OUT 出演（20:50 KST放送）","tweetUrl":null,"chip":"🪩 MBC 가요대제전","titleJa":"MBC歌謡大祭典"},{"announceDate":null,"category":"broadcast","date":"2027-01-03","id":"sched-musicexpo-0103","lastChecked":"2026-12-20","location":"NHK BS","parts":[],"region":"JP","sourceUrl":"https://ateez-official.jp/contents/1133342?tag=all","store":null,"title":"NHK BS「MUSIC EXPO 2026 in TAIPEI ARENA SPECIAL EDETION」（0:00〜1:59）","tweetUrl":null,"chip":"📺 MUSIC EXPO"},{"announceDate":null,"category":"concert","date":"2027-01-22","endDate":"2027-01-24","id":"tour-incheon-0122","lastChecked":"2026-12-20","location":"NAVER ARENA at INSPIRE（仁川）","parts":[],"region":"KR","sourceUrl":"https://ateez.kqent.com/contents/6ae94a808d38027a8d6b8b65","store":null,"title":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN INCHEON（22日19:00／23日17:00／24日16:00）","tweetUrl":null,"chip":"🎙️ 仁川公演"},{"album":"GOLDEN HOUR: Part.6（日本盤）","announceDate":"2026-10-26","date":"2027-01-31","entryEnd":"2026-11-13T23:59+09:00","entryStart":"2026-10-26T18:00+09:00","id":"gh6-jp-twoshot-0131","lastChecked":"2026-12-20","location":"東京都内","notes":"応募は2回（10/26〜11/01、11/06〜11/13）","parts":[{"label":"2ショット撮影会（希望メンバー選択可）","type":"twoshot","winnersPer":"各メンバー30名","winnersTotal":240}],"purchaseUrl":"https://ateez-official.jp/contents/1116897","region":"JP","sourceUrl":"https://www.universal-music.co.jp/ateez/news/2026-10-26/","store":"UNIVERSAL MUSIC STORE（FC限定カート）","title":"GOLDEN HOUR: Part.6 発売記念 2ショット撮影会","tweetUrl":null,"chip":"🤳 2ショット撮影会","jpOfflineDay":true},{"album":"GOLDEN HOUR: Part.6（日本盤）","announceDate":"2026-11-17","announceDateEstimated":true,"date":"2027-01-31","entryEnd":"2026-12-07T09:00+09:00","entryStart":"2026-11-17T10:00+09:00","id":"gh6-jp-offline-0131","lastChecked":"2026-12-20","location":"東京都内","notes":"応募3回制（回ごとに対象イベントと当落日が異なる）。合計1,970名","parts":[{"label":"プレミアム団体サイン会","type":"fansign","winnersTotal":60},{"label":"メンバー別サイン会","type":"fansign","winnersPer":"各メンバー50名","winnersTotal":400},{"label":"メンバー別ハートタッチ会（撮影OK）","type":"fanevent","winnersPer":"各メンバー120名","winnersTotal":960},{"label":"団体ハイタッチ会（撮影OK）","type":"fanevent","winnersTotal":400},{"label":"ATINY公式パパラッチ会（撮影OK）","type":"fanevent","winnersTotal":150}],"region":"JP","sourceUrl":"https://cdn.tixplus.jp/feature/ateez-goldenhourpart6/","store":"Universal Music Japan（シリアル抽選）","title":"GOLDEN HOUR: Part.6 発売記念オフラインイベント","tweetUrl":null,"winnersAnnounceDate":"2026-12-11","chip":"✍️✋ オフラインイベント","jpOfflineDay":true},{"announceDate":null,"category":"concert","date":"2027-02-02","endDate":"2027-02-03","id":"tour-tokyo-0202","lastChecked":"2026-12-20","location":"国立代々木競技場第一体育館","parts":[],"region":"JP","sourceUrl":"https://ateez.kqent.com/contents/6ac915ceb899027df4664814","store":null,"title":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN 東京公演（17:30開場／18:30開演）","tweetUrl":null,"entryStart":"2026-12-18T12:00+09:00","entryEnd":"2026-12-24T23:59+09:00","notes":"チケットはFC先行とWOWOW先行のみ。一般発売なし。WOWOW先行は2026-12-24 23:59まで 受付履歴: FC1次（11/06〜11/23、結果11/28）、FC2次（12/04〜12/13、結果12/18、入金〜12/21 23:59）、WOWOW先行（12/18 12:00〜12/24 23:59）。WOWOW当落日は未確認。","chip":"🎙️ 東京公演","sources":[{"name":"FC2次先行","url":"https://ateez-official.jp/contents/1131955"},{"name":"WOWOW先行","url":"https://cdn.wowow.co.jp/eventinfo/detail/event-1317.html"}]},{"album":"AIM FOR MORE","announceDate":null,"category":"release","date":"2027-02-10","id":"jp6-release-0210","lastChecked":"2026-12-20","parts":[],"region":"JP","sourceUrl":"https://ateez-official.jp/contents/1137365?tag=all","store":null,"title":"ATEEZ JAPAN 6TH SINGLE「AIM FOR MORE」発売","tweetUrl":null,"chip":"💿 AIM FOR MORE"},{"album":"AIM FOR MORE","announceDate":null,"date":"2027-02-10","id":"jp6-showcase-0210","lastChecked":"2026-12-20","location":"都内某所","parts":[{"label":"1部 ショーケース（誰でも応募可）","type":"fanevent","winnersPer":"事前抽選約1,000名＋当日抽選約100名","winnersTotal":1100},{"label":"2部 ショーケース","type":"fanevent","winnersPer":"事前抽選のみ約1,000名","winnersTotal":1000},{"label":"お見送り会（各部）","type":"fanevent","winnersPer":"各部 事前250名＋当日50名","winnersTotal":300}],"region":"JP","sourceUrl":"https://ateez-official.jp/contents/1137372?tag=all","store":"UNIVERSAL MUSIC STORE","title":"JAPAN 6TH SINGLE「AIM FOR MORE」発売記念ショーケース（2部制）","tweetUrl":null,"chip":"🎙️ ショーケース"},{"announceDate":null,"category":"concert","date":"2027-02-13","endDate":"2027-02-14","id":"tour-kobe-0213","lastChecked":"2026-12-20","location":"GLION ARENA KOBE","parts":[],"region":"JP","sourceUrl":"https://ateez.kqent.com/contents/6ac915ceb899027df4664814","store":null,"title":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN 神戸公演（13日17:30開演／14日15:30開演）","tweetUrl":null,"entryStart":"2026-12-18T12:00+09:00","entryEnd":"2026-12-24T23:59+09:00","notes":"チケットはFC先行とWOWOW先行のみ。一般発売なし。WOWOW先行は2026-12-24 23:59まで 受付履歴: FC1次（11/06〜11/23、結果11/28）、FC2次（12/04〜12/13、結果12/18、入金〜12/21 23:59）、WOWOW先行（12/18 12:00〜12/24 23:59）。WOWOW当落日は未確認。","chip":"🎙️ 神戸公演","sources":[{"name":"FC2次先行","url":"https://ateez-official.jp/contents/1131955"},{"name":"WOWOW先行","url":"https://cdn.wowow.co.jp/eventinfo/detail/event-1317.html"}]},{"announceDate":null,"category":"concert","date":"2027-03-31","endDate":"2027-04-17","id":"tour-europe-0331","lastChecked":"2026-12-20","location":"The O2 / LDLC Arena / Uber Arena / TAURON Arena Krakow / Ziggo Dome / Lanxess Arena / AFAS Dome","parts":[],"region":"overseas","sourceUrl":"https://ateez.kqent.com/contents/6b08e2805b2e672eba82c76c","store":null,"title":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（ロンドン3/31・4/1、リヨン4/4・4/5、ベルリン4/7・4/8、クラクフ4/10、アムステルダム4/12、ケルン4/15、アントワープ4/17）","tweetUrl":null,"chip":"🎙️ 欧州ツアー","notes":"追加公演：ロンドン4/1・ベルリン4/8・リヨン4/5。全10公演","sources":[{"name":"KQ追加告知","url":"https://ateez.kqent.com/contents/6b0d3d708390fb64e9256325"},{"name":"KQ追加告知","url":"https://ateez.kqent.com/contents/6b17d4dbb7b2ed0fb77b8298"},{"name":"LDLC Arena","url":"https://www.ldlcarena.com/en/evenement/ateez-lyon-april-2027/"}]},{"id":"sched-spotify-1216","date":"2026-12-16","announceDate":null,"store":null,"title":"Spotify Korea「Wrapped Fan Night」出演（1日目）","region":"KR","category":"fanevent","location":"LAYER Studio 11（ソウル）","parts":[],"sourceUrl":"https://www.seoulpulsenews.com/2026/12/ateez-spotify-wrapped-fan-night-seoul-europe-sold-out.html","tweetUrl":null,"lastChecked":"2026-12-20","chip":"🎉 Spotify Fan Night","time":"15:00-18:00"},{"id":"sched-amazingsat-1219","date":"2026-12-19","announceDate":null,"store":null,"title":"tvN「놀라운 토요일」出演（ソンファ・サン・ウヨン）","region":"KR","category":"broadcast","location":"tvN","members":["ソンファ","サン","ウヨン"],"parts":[],"sourceUrl":"https://www.mk.co.kr/en/broadcasting-service/12238446","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺🌟⛰️🦊 놀라운 토요일","time":"19:30","titleJa":"驚きの土曜日（Amazing Saturday）クリスマス特集"},{"id":"gh6-fromm-1201","date":"2026-12-01","announceDate":"2026-11-13","announceDateEstimated":false,"entryStart":"2026-11-13T11:00+09:00","entryEnd":"2026-11-17T23:59+09:00","winnersAnnounceDate":"2026-11-18","store":"FROMM STORE","album":"GOLDEN HOUR : Part.6","title":"1:1 PHOTO & VIDEO CALL FANSIGN（第1回）","region":"online","category":"videocall","location":"オンライン","parts":[{"type":"photo","label":"1:1フォト","winnersTotal":80,"winnersPer":"各メンバー10名"},{"type":"videocall","label":"1:1ヨントン","winnersTotal":120,"winnersPer":"各メンバー15名"}],"sourceUrl":"https://x.com/fromm_store/status/2121060478961037678","purchaseUrl":"https://vo.la/xeB3Yh","tweetUrl":"https://x.com/fromm_store/status/2121060478961037678","lastChecked":"2026-12-20","chip":"🤳☎️ FROMM STORE"},{"announceDate":"2026-12-10","announceDateEstimated":false,"entryStart":"2026-12-15T12:00+09:00","entryEnd":"2026-12-21T23:59+09:00","winnersAnnounceDate":"2026-12-25","category":"concert","region":"JP","store":null,"parts":[],"sourceUrl":"https://ateez-official.jp/contents/1135828","purchaseUrl":"https://ticket.tickebo.jp/session/login.html","tweetUrl":null,"lastChecked":"2026-12-20","notes":"対象はFC年間会員先行＜1次＞で当選・入金し、申込者・同行者ともに年間コース会員の人。料金は合計27,500円（通常16,500円＋差額11,000円、支払いはクレジットカード・PayPay・AEON Payのみ）。特典はアリーナ前方エリア確約・リハーサル観覧・VIPパス。結果確認は2026-12-25 20:00ごろ。告知日は受付開始日で代用（公式ページの掲載日は未確認）。","id":"tour-tokyo-upgrade","date":"2027-02-02","endDate":"2027-02-03","location":"国立代々木競技場第一体育館","title":"東京公演 アップグレードチケット抽選受付（FC年間会員先行＜1次＞購入者対象）","chip":"🎙️ 東京アップグレード"},{"announceDate":"2026-12-10","announceDateEstimated":false,"entryStart":"2026-12-15T12:00+09:00","entryEnd":"2026-12-21T23:59+09:00","winnersAnnounceDate":"2026-12-25","category":"concert","region":"JP","store":null,"parts":[],"sourceUrl":"https://ateez-official.jp/contents/1135828","purchaseUrl":"https://ticket.tickebo.jp/session/login.html","tweetUrl":null,"lastChecked":"2026-12-20","notes":"対象はFC年間会員先行＜1次＞で当選・入金し、申込者・同行者ともに年間コース会員の人。料金は合計27,500円（通常16,500円＋差額11,000円、支払いはクレジットカード・PayPay・AEON Payのみ）。特典はアリーナ前方エリア確約・リハーサル観覧・VIPパス。結果確認は2026-12-25 20:00ごろ。告知日は受付開始日で代用（公式ページの掲載日は未確認）。","id":"tour-kobe-upgrade","date":"2027-02-13","endDate":"2027-02-14","location":"GLION ARENA KOBE","title":"神戸公演 アップグレードチケット抽選受付（FC年間会員先行＜1次＞購入者対象）","chip":"🎙️ 神戸アップグレード"},{"id":"gh6-drip-1023","date":"2026-10-23","announceDate":null,"store":null,"title":"先行配信曲「Drip」音源・MV公開（13:00 KST）","region":"KR","category":"release","parts":[],"sourceUrl":"https://www.allkpop.com/article/2026/10/ateez-kick-off-comeback-with-intense-pre-release-track-drip-ahead-of-golden-hour-part6","tweetUrl":null,"lastChecked":"2026-12-20","chip":"🏴‍☠️ Drip MV公開","album":"GOLDEN HOUR: Part.6"},{"id":"sched-musicbank-drip-1030","date":"2026-10-30","announceDate":null,"store":null,"title":"KBS2「Music Bank」出演（「Drip」ステージ）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://sourceskpop.com/comebacks/ateez-drip","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 Music Bank","location":"KBS2"},{"id":"sched-musiccore-drip-1031","date":"2026-10-31","announceDate":null,"store":null,"title":"MBC「쇼! 음악중심」出演（「Drip」ステージ）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://sourceskpop.com/comebacks/ateez-drip","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 쇼! 음악중심","location":"MBC","titleJa":"ショー!音楽中心"},{"id":"sched-inkigayo-drip-1101","date":"2026-11-01","announceDate":null,"store":null,"title":"SBS「인기가요」出演（「Drip」ステージ）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://sourceskpop.com/comebacks/ateez-drip","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 인기가요","location":"SBS","titleJa":"人気歌謡"},{"id":"sched-hangul-1105","date":"2026-11-05","announceDate":null,"store":null,"title":"NHK Eテレ「ハングルッ!ナビ」11月マンスリーゲスト（23:00〜23:20）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/schedule","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 ハングルッ!ナビ","location":"NHK Eテレ"},{"id":"sched-kgma-1108","date":"2026-11-08","announceDate":null,"store":null,"title":"2026 KGMA（Korea Grand Music Awards）MUSIC DAY出演・Grand Record受賞","region":"KR","category":"festival","parts":[],"sourceUrl":"https://kgma-is.com/locales/jp/winner.html","tweetUrl":null,"lastChecked":"2026-12-20","chip":"🏆 KGMA 2026","location":"高尺スカイドーム（ソウル）","notes":"受賞: Grand Record／Best Music／Best Stage の3冠（KGMA公式）。"},{"id":"sched-hangul-1112","date":"2026-11-12","announceDate":null,"store":null,"title":"NHK Eテレ「ハングルッ!ナビ」11月マンスリーゲスト（23:00〜23:20）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/schedule","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 ハングルッ!ナビ","location":"NHK Eテレ"},{"id":"sched-musicbank-up-1113","date":"2026-11-13","announceDate":null,"store":null,"title":"KBS2「Music Bank」出演（「UP」カムバックステージ）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://www.2fastcloud.com/news/ateez-up-deoksugung-junghwajeon-mv-10-million/","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 Music Bank","location":"KBS2"},{"id":"sched-seasons-1113","date":"2026-11-13","announceDate":null,"store":null,"title":"KBS2「The Seasons」出演（「UP」ステージ）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://www.2fastcloud.com/news/ateez-up-deoksugung-junghwajeon-mv-10-million/","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 The Seasons","location":"KBS2"},{"id":"sched-musiccore-up-1114","date":"2026-11-14","announceDate":null,"store":null,"title":"MBC「쇼! 음악중심」出演（「UP」ステージ）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://www.2fastcloud.com/news/ateez-up-deoksugung-junghwajeon-mv-10-million/","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 쇼! 음악중심","location":"MBC","titleJa":"ショー!音楽中心"},{"id":"sched-mma-1114","date":"2026-11-14","announceDate":null,"store":null,"title":"MMA2026（Melon Music Awards）DAY1出演・Best Performance Male／Hot Trend受賞","region":"KR","category":"festival","parts":[],"sourceUrl":"https://www.melon.com/artist/detail.htm?artistId=2398260","tweetUrl":null,"lastChecked":"2026-12-20","chip":"🏆 MMA 2026","location":"高尺スカイドーム（ソウル）"},{"id":"sched-inkigayo-up-1115","date":"2026-11-15","announceDate":null,"store":null,"title":"SBS「인기가요」出演（「UP」ステージ）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://www.2fastcloud.com/news/ateez-up-deoksugung-junghwajeon-mv-10-million/","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 인기가요","location":"SBS","titleJa":"人気歌謡"},{"id":"sched-san-ost-1118","date":"2026-11-18","announceDate":null,"store":null,"title":"サン SBSドラマ「Nine to Six」OST Part.1「Not Like Lovin' Me」配信（18:00 KST）","region":"KR","category":"release","parts":[],"sourceUrl":"https://news.sbs.co.kr/english/article.do?news_id=N1008841668","tweetUrl":null,"lastChecked":"2026-12-20","chip":"💿⛰️ サン OST","members":["サン"],"notes":"サン初のドラマOST参加"},{"id":"sched-hangul-1119","date":"2026-11-19","announceDate":null,"store":null,"title":"NHK Eテレ「ハングルッ!ナビ」11月マンスリーゲスト（23:00〜23:20）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/schedule","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 ハングルッ!ナビ","location":"NHK Eテレ"},{"id":"sched-hangul-1126","date":"2026-11-26","announceDate":null,"store":null,"title":"NHK Eテレ「ハングルッ!ナビ」11月マンスリーゲスト（23:00〜23:20）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/schedule","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 ハングルッ!ナビ","location":"NHK Eテレ"},{"id":"sched-wooyoung-jtbc-1201","date":"2026-12-01","announceDate":"2026-11-30","store":null,"title":"ウヨン JTBCニュース「Morning&（아침&）」一日気象キャスター出演","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://www.youtube.com/embed/Jac5vN6mVRw","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺🦊 ウヨン JTBC","location":"JTBC","members":["ウヨン"]},{"id":"jp-live-bd-1202","date":"2026-12-02","announceDate":null,"store":null,"title":"ライブBlu-ray＆DVD『ATEEZ 2025 WORLD TOUR [IN YOUR FANTASY] IN JAPAN』発売","region":"JP","category":"release","parts":[],"sourceUrl":"https://store-annex.universal-music.co.jp/product/umxk1150/","tweetUrl":null,"lastChecked":"2026-12-20","chip":"💿 ライブ映像作品","notes":"ATINY盤（FC会員限定）／通常盤、DVD・Blu-ray全4形態"},{"id":"sched-hangul-1203","date":"2026-12-03","announceDate":null,"store":null,"title":"NHK Eテレ「ハングルッ!ナビ」12月マンスリーゲスト（23:00〜23:20）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/1133337?tag=all","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 ハングルッ!ナビ","location":"NHK Eテレ"},{"id":"sched-san-radiostar-1209","date":"2026-12-09","announceDate":null,"store":null,"title":"MBC「라디오스타」出演","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://ateez.kqent.com/schedule/2026/12?eventId=6b11390b67e6e34a18f0e19a","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺⛰️ 라디오스타","location":"MBC","members":["サン"],"time":"22:30","officialUrl":"https://ateez.kqent.com/schedule/2026/12?eventId=6b11390b67e6e34a18f0e19a","titleJa":"ラジオスター"},{"id":"sched-hangul-1210","date":"2026-12-10","announceDate":null,"store":null,"title":"NHK Eテレ「ハングルッ!ナビ」12月マンスリーゲスト（23:00〜23:20）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/schedule","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 ハングルッ!ナビ","location":"NHK Eテレ"},{"id":"sched-musicexpo-1211","date":"2026-12-11","announceDate":null,"store":null,"title":"NHK総合「MUSIC EXPO 2026 in TAIPEI ARENA」放送（22:30〜23:29）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/1133341?tag=all","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 MUSIC EXPO","location":"NHK総合"},{"id":"sched-hangul-1217","date":"2026-12-17","announceDate":null,"store":null,"title":"NHK Eテレ「ハングルッ!ナビ」12月マンスリーゲスト（23:00〜23:20）","region":"JP","category":"broadcast","parts":[],"sourceUrl":"https://ateez-official.jp/contents/schedule","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 ハングルッ!ナビ","location":"NHK Eテレ"},{"id":"sched-musicbank-broadcast-1229","date":"2026-12-29","announceDate":null,"store":null,"title":"「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」DAY1放送（KBS2 20:30〜23:20／Hulu疑似ライブ配信）","region":"KR","category":"broadcast","parts":[],"sourceUrl":"https://news.hulu.jp/2026MusicBankGlobalFestivalinJapan_day1/","tweetUrl":null,"lastChecked":"2026-12-20","chip":"📺 MUSIC BANK FES放送","location":"KBS2／Hulu","notes":"12月12日公演（ATEEZ出演DAY1）の収録放送 Hulu公式では12/29 20:30〜23:20配信。"},{"id":"sched-youtube-1203","date":"2026-12-03","time":"18:00","announceDate":null,"store":null,"title":"YouTube「순풍 선우용여」出演","region":"KR","category":"broadcast","location":"YouTube","members":["ホンジュン"],"parts":[],"chip":"📺🐿️ 순풍 선우용여","sourceUrl":"https://ateez.kqent.com/schedule/2026/12?eventId=6b113951bf25fc36da57e5d4","tweetUrl":null,"lastChecked":"2026-12-20","titleJa":"スンプン ソヌ・ヨンヨ（YouTube番組）"},{"id":"sched-youtube-1204","date":"2026-12-04","time":"18:00","announceDate":null,"store":null,"title":"YouTube「지켜츄 Chuu Can Do It」出演","region":"KR","category":"broadcast","location":"YouTube","members":["ソンファ"],"parts":[],"chip":"📺🌟 지켜츄","sourceUrl":"https://ateez.kqent.com/schedule/2026/12?eventId=6b12837f54632f21aa55deb1","tweetUrl":null,"lastChecked":"2026-12-20","titleJa":"ジキョチュ Chuu Can Do It（YouTube番組）"},{"id":"jp-bad-offline-1002","date":"2026-10-02","endDate":"2026-10-03","announceDate":null,"store":null,"title":"日本5thシングル「BAD」発売記念オフラインイベント","region":"JP","category":"fanevent","location":"東京","parts":[],"chip":"💝 東京オフラインイベント","jpOfflineDay":true,"sourceUrl":"https://www.youtube.com/watch?v=7eyFoMvHVsg","tweetUrl":null,"lastChecked":"2026-12-20","notes":"開催日はNewsen報道と空港記録で確認。イベント内容の詳細は要確認。"},{"id":"sched-82world-1017","date":"2026-10-17","endDate":"2026-10-18","announceDate":null,"store":null,"title":"82WORLD LA Festival 出演","region":"overseas","category":"festival","location":"ロサンゼルス","parts":[],"chip":"🪩 82WORLD LA","sourceUrl":"https://www.youtube.com/watch?v=Kq8pNwDY7EE","tweetUrl":null,"lastChecked":"2026-12-20"},{"id":"sched-musicexpo-taipei-1025","date":"2026-10-25","announceDate":null,"store":null,"title":"MUSIC EXPO LIVE in Taipei 出演","region":"overseas","category":"festival","location":"台北","parts":[],"chip":"🪩 MUSIC EXPO Taipei","sourceUrl":"https://www.youtube.com/watch?v=C_ZDLJ-4u1U","tweetUrl":null,"lastChecked":"2026-12-20"},{"id":"mv-1001-jp","date":"2026-10-01","announceDate":null,"store":null,"title":"日本に出国（金浦空港→東京）","region":"overseas","category":"travel","location":"金浦国際空港→東京","parts":[],"chip":"🛫🇯🇵 日本に出国","sourceUrl":"https://www.youtube.com/watch?v=7eyFoMvHVsg","sources":[{"name":"StarNews STARPLUS","url":"https://www.youtube.com/watch?v=7eyFoMvHVsg"},{"name":"RNX TV","url":"https://www.youtube.com/watch?v=Y1bL3fiypGM"}],"tweetUrl":null,"lastChecked":"2026-12-20","relatedEvent":"日本5thシングル「BAD」オフラインイベント（10/2〜3 東京）"},{"id":"mv-1003-kr","date":"2026-10-03","announceDate":null,"store":null,"title":"韓国に帰国（東京→金浦空港）","region":"overseas","category":"travel","location":"東京→金浦国際空港","parts":[],"chip":"🛬🇰🇷 韓国に帰国","sourceUrl":"https://www.youtube.com/watch?v=FiSPeK11blg","sources":[{"name":"Dispatch","url":"https://www.youtube.com/watch?v=FiSPeK11blg"}],"tweetUrl":null,"lastChecked":"2026-12-20"},{"id":"mv-1015-us","date":"2026-10-15","announceDate":null,"store":null,"title":"ロサンゼルスに出国（仁川空港→ロサンゼルス）","region":"overseas","category":"travel","location":"仁川国際空港→ロサンゼルス","parts":[],"chip":"🛫🇺🇸 ロサンゼルスに出国","sourceUrl":"https://www.youtube.com/watch?v=Kq8pNwDY7EE","sources":[{"name":"Dispatch","url":"https://www.youtube.com/watch?v=Kq8pNwDY7EE"},{"name":"StarNews STARPLUS","url":"https://www.youtube.com/watch?v=x12ldVvInFw"}],"tweetUrl":null,"lastChecked":"2026-12-20","relatedEvent":"82WORLD LA Festival（10/17〜18）"},{"id":"mv-1023-kr","date":"2026-10-23","announceDate":null,"store":null,"title":"韓国に帰国（ロサンゼルス→仁川空港）","region":"overseas","category":"travel","location":"ロサンゼルス→仁川国際空港","parts":[],"chip":"🛬🇰🇷 韓国に帰国","sourceUrl":"https://www.youtube.com/watch?v=DE9OLQu_mms","sources":[{"name":"Dispatch","url":"https://www.youtube.com/watch?v=DE9OLQu_mms"},{"name":"RNX TV","url":"https://www.youtube.com/watch?v=5pwo14laBD0"}],"tweetUrl":null,"lastChecked":"2026-12-20","notes":"Dispatch動画の説明文の「26日」は公開日・サムネイル（23日）と翌24日の台北出国記録から誤記と判断。"},{"id":"mv-1024-tw","date":"2026-10-24","announceDate":null,"store":null,"title":"台湾に出国（仁川空港T2→台北）","region":"overseas","category":"travel","location":"仁川国際空港第2ターミナル→台北","parts":[],"chip":"🛫🇹🇼 台湾に出国","sourceUrl":"https://www.youtube.com/watch?v=C_ZDLJ-4u1U","sources":[{"name":"Newsen","url":"https://www.youtube.com/watch?v=C_ZDLJ-4u1U"}],"tweetUrl":null,"lastChecked":"2026-12-20","relatedEvent":"MUSIC EXPO LIVE in Taipei（10/25）"},{"id":"mv-1026-kr","date":"2026-10-26","announceDate":null,"store":null,"title":"韓国に帰国（台北→仁川空港T2）","region":"overseas","category":"travel","location":"台北→仁川国際空港第2ターミナル","parts":[],"chip":"🛬🇰🇷 韓国に帰国","sourceUrl":"https://www.youtube.com/watch?v=7hO1mN-3w0k","sources":[{"name":"Dispatch","url":"https://www.youtube.com/watch?v=7hO1mN-3w0k"}],"tweetUrl":null,"lastChecked":"2026-12-20","notes":"ウヨン・サンは同日先行帰国の別動画もあり、同日内の到着便が分かれた可能性。"},{"id":"mv-1203-tw","date":"2026-12-03","announceDate":null,"store":null,"title":"台湾に出国（SGBAC→高雄）","region":"overseas","category":"travel","location":"金浦ビジネス航空センター（SGBAC）→高雄","parts":[],"chip":"🛫🇹🇼 台湾に出国","sourceUrl":"https://www.youtube.com/watch?v=TnlIkEv-W6k","sources":[{"name":"Dispatch","url":"https://www.youtube.com/watch?v=TnlIkEv-W6k"},{"name":"Newsen","url":"https://www.youtube.com/watch?v=3dq7lENhPAI"},{"name":"StarNews","url":"https://www.starnewskorea.com/music/2026/12/03/2026120317001082479"}],"tweetUrl":null,"lastChecked":"2026-12-20","relatedEvent":"AAA 2026（12/5〜6 高雄）"},{"id":"mv-1206-kr","date":"2026-12-06","announceDate":null,"store":null,"title":"韓国に帰国（高雄→SGBAC）","region":"overseas","category":"travel","location":"高雄→金浦ビジネス航空センター（SGBAC）","parts":[],"chip":"🛬🇰🇷 韓国に帰国","sourceUrl":"https://www.youtube.com/watch?v=m2VSJqXDA4g","sources":[{"name":"Dispatch","url":"https://www.youtube.com/watch?v=m2VSJqXDA4g"}],"tweetUrl":null,"lastChecked":"2026-12-20","notes":"この便のメンバー内訳はメディア説明文に明記なし（未確認）。"},{"id":"mv-1207-kr","date":"2026-12-07","announceDate":null,"store":null,"title":"韓国に帰国（高雄→SGBAC、ソンファ・ウヨン・ミンギ）","region":"overseas","category":"travel","location":"高雄→金浦ビジネス航空センター（SGBAC）","parts":[],"chip":"🛬🇰🇷 韓国に帰国","sourceUrl":"https://www.youtube.com/watch?v=4aNu2NhmD0w","sources":[{"name":"Dispatch","url":"https://www.youtube.com/watch?v=4aNu2NhmD0w"},{"name":"Dispatch LIVE","url":"https://www.youtube.com/watch?v=4y-Nh6M4rZc"}],"tweetUrl":null,"lastChecked":"2026-12-20","members":["ソンファ","ウヨン","ミンギ"]},{"id":"mv-1211-jp","date":"2026-12-11","announceDate":null,"store":null,"title":"日本に出国（金浦空港→日本）","region":"overseas","category":"travel","location":"金浦国際空港→日本","parts":[],"chip":"🛫🇯🇵 日本に出国","sourceUrl":"https://www.youtube.com/live/aQ2SSCc913g","sources":[{"name":"Dispatch LIVE","url":"https://www.youtube.com/live/aQ2SSCc913g"},{"name":"Newsen","url":"https://www.youtube.com/watch?v=v4biP3bBhhk"}],"tweetUrl":null,"lastChecked":"2026-12-20","notes":"日本側の空港名はメディア未明記。","relatedEvent":"2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN（12/12 東京）"},{"id":"mv-1213-kr","date":"2026-12-13","announceDate":null,"store":null,"title":"韓国に帰国（日本→金浦空港）","region":"overseas","category":"travel","location":"日本→金浦国際空港","parts":[],"chip":"🛬🇰🇷 韓国に帰国","sourceUrl":"https://www.youtube.com/watch?v=IEj5sZoYEbo","sources":[{"name":"Newsen","url":"https://www.youtube.com/watch?v=IEj5sZoYEbo"},{"name":"Dispatch","url":"https://www.youtube.com/watch?v=MuyXRs9-SGI"}],"tweetUrl":null,"lastChecked":"2026-12-20"}],"meta":{"lastChecked":"2026-12-20","notes":"tweetUrl は実投稿で確認できた販売店告知13件に設定済み（未確認のものは公式告知ページを引用元として表示）。announceDateEstimated=true のものは応募開始日で代用（告知日そのものは未確認）。当選者数は本抽選の枠のみ。特典抽選（サイン入りポラロイド等）は bonusDraw に分離。チケット抽選（FC先行・WOWOW先行・アップグレード抽選等）は公式案内で確認できた受付期間・結果確認日を載せる。 イベントに加え、出演情報（音楽番組・バラエティ・TV）やリリース・授賞式など他のスケジュールも公式X・公式サイトから随時抜粋して更新する。","siteTitle":"ATEEZ スケジュールカレンダー"},"sources":[{"name":"ATEEZ Official X","role":"出演・公演・リリース等の告知、販売店告知のリポスト元","url":"https://x.com/ATEEZofficial"},{"name":"ATEEZ JAPAN Official X","role":"日本向け速報","url":"https://x.com/ATEEZofficialjp"},{"name":"ATEEZ Official Platform (KQ)","role":"ツアー・リリース・出演等の一次情報","url":"https://ateez.kqent.com"},{"name":"ATEEZ JAPAN OFFICIAL SITE SCHEDULE","role":"日本スケジュール（EVENT/RELEASE/MEDIA）","url":"https://ateez-official.jp/contents/schedule"},{"name":"MAKESTAR X","role":"販売店告知","url":"https://x.com/Makestarcorp"},{"name":"FROMM STORE X","role":"販売店告知","url":"https://x.com/fromm_store"},{"name":"SOUNDWAVE X","role":"販売店告知","url":"https://x.com/soundwave_korea"},{"name":"EVERLINE X","role":"販売店告知","url":"https://x.com/EVERLINESHOP"},{"name":"hello82 X","role":"米国販売店告知","url":"https://x.com/hello82official"},{"name":"APPLEMUSIC X","role":"販売店告知","url":"https://x.com/applemusic_m"},{"name":"HELLOLIVE X","role":"販売店告知","url":"https://x.com/hellolivetv"},{"name":"KMSTATION X","role":"販売店告知","url":"https://x.com/KMStation"},{"name":"MUSICPLANT X","role":"販売店告知","url":"https://x.com/musicplant_kr"},{"name":"KPOPSTORE X","role":"販売店告知","url":"https://x.com/kpopstorecokr1"},{"name":"NY MUSIC X","role":"販売店告知","url":"https://x.com/nymusickr"},{"name":"MUVVE X","role":"販売店告知","url":"https://x.com/muvveshop"}],"lastUpdated":"2026-12-20","legend":[{"emoji":"📺","label":"出演情報（TV・配信）","proposed":false},{"emoji":"✍️","label":"ペンサ","proposed":false},{"emoji":"☎️","label":"ヨントン","proposed":false},{"emoji":"🤳","label":"ツーショット撮影会","proposed":false},{"emoji":"📸","label":"ポラロイド撮影会","proposed":false},{"emoji":"🏴‍☠️","label":"MV公開（カムバック）","proposed":false},{"emoji":"🎙️","label":"単独コンサート・ショーケース","proposed":false},{"emoji":"🪩","label":"合同コン","proposed":false},{"emoji":"🏆","label":"授賞式","proposed":false},{"emoji":"🛫","label":"出国（+行き先の国旗）","proposed":false},{"emoji":"🛬","label":"帰国・到着（+到着国の国旗）","proposed":false},{"emoji":"💿","label":"リリース（アルバム・シングル発売）","proposed":false},{"emoji":"🎂","label":"メンバー誕生日","proposed":false},{"emoji":"✋","label":"ハイタッチ会","proposed":false},{"emoji":"💗","label":"ハートタッチ会","proposed":false},{"emoji":"📷","label":"パパラッチ会","proposed":false},{"emoji":"👋","label":"お見送り会","proposed":false},{"emoji":"🎉","label":"ファンイベント","proposed":false},{"emoji":"📻","label":"ラジオ出演","proposed":false},{"emoji":"💝","label":"日本オフラインイベントの日","proposed":false}],"markerToggles":{"announce":{"label":"공지日","default":false},"entryDeadline":{"label":"申込締切","default":false},"winnersAnnounce":{"label":"当落発表","default":false},"note":"開催日は常時表示。공지日・申込締切・当落発表は個別にON/OFF可能（日本のイベントも同じトグル対象）。初期値はすべてOFF（非表示）。"},"memberEmoji":{"ホンジュン":"🐿️","ソンファ":"🌟","ユノ":"🐶","ヨサン":"👑","サン":"⛰️","ミンギ":"🐥","ウヨン":"🦊","ジョンホ":"🐻"},"markerColors":{"announce":"#B1BB84","deadline":"#F6C7CE","results":"#F6C7CE"},"categoryGroups":[{"label":"ペンサ・ヨントン・ツーショット","ids":["fansign","videocall","unitcall","photocall","twoshot"],"color":"#C995A0"}],"officialLinks":[{"name":"ATEEZ Official Platform","url":"https://ateez.kqent.com/"},{"name":"ATEEZ JAPAN Official","url":"https://ateez-official.jp"},{"name":"X","url":"https://x.com/ATEEZofficial"},{"name":"X JAPAN","url":"https://x.com/ATEEZofficialjp"},{"name":"Instagram","url":"https://instagram.com/ateez_official_"},{"name":"TikTok","url":"https://www.tiktok.com/@ateez_official_"},{"name":"YouTube","url":"https://www.youtube.com/@ATEEZofficial"},{"name":"Facebook","url":"https://facebook.com/ATEEZofficial"},{"name":"Threads","url":"https://www.threads.net/@ateez_official_"}]};
+var MEMBERS = ["ホンジュン","ソンファ","ユノ","ヨサン","サン","ミンギ","ウヨン","ジョンホ"];
+var MEMBER_NAMES = {
+  ja:["ホンジュン","ソンファ","ユノ","ヨサン","サン","ミンギ","ウヨン","ジョンホ"],
+  ko:["홍중","성화","윤호","여상","산","민기","우영","종호"],
+  en:["Hongjoong","Seonghwa","Yunho","Yeosang","San","Mingi","Wooyoung","Jongho"],
+  zh:["弘中","星化","润浩","吕尚","伞","旼琦","友荣","钟浩"]
+};
+var MEMBER_EMOJI = DATA.memberEmoji || {"ホンジュン":"🐿️","ソンファ":"🌟","ユノ":"🐶","ヨサン":"👑","サン":"⛰️","ミンギ":"🐥","ウヨン":"🦊","ジョンホ":"🐻"};
+
+/* ---------- language ---------- */
+function detectLang(){
+  try{
+    var m=/(?:^|[#&])lang=(ko|ja|en|zh)\b/.exec(location.hash||"");
+    if(m)return m[1];
+  }catch(e){}
+  var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];
+  for(var i=0;i<langs.length;i++){
+    var l=String(langs[i]||"").toLowerCase();
+    if(l.indexOf("ko")===0)return "ko";
+    if(l.indexOf("ja")===0)return "ja";
+    if(l.indexOf("zh")===0)return "zh";
+    if(l.indexOf("en")===0)return "en";
+  }
+  return "en";
+}
+var LANG = detectLang();
+
+var I18N = {
+ko:{today:"오늘",search:"검색",searchPh:"검색 (예: MAKESTAR, 우영)",category:"카테고리",region:"지역",member:"멤버",dates:"날짜",view:"표시",monthView:"월",listView:"리스트",rangeMonth:"이번 달",rangeWeek:"1주",rangeFuture:"이후",openOnly:"접수 중만",reset:"초기화",thisMonth:"이번 달",saveImage:"이미지 저장 →",prevMonth:"이전 달",nextMonth:"다음 달",deadlineHeading:"마감·접수 중",upcoming:"다가오는 일정",sources:"출처",footer:"본 사이트는 팬이 운영하는 비공식 스케줄 캘린더입니다. 모든 일정을 망라할 수는 없으니 양해 부탁드립니다. 정확한 정보는 공식 사이트와 각종 공식 계정에서 확인해 주세요.",legend:"범례",openLegend:"열기",closeLegend:"닫기",legendNote:"공지·마감·발표는 위에서 켤 수 있습니다.",allMembers:"전원",jpOffline:"일본 오프라인 이벤트",birthday:"생일",anniversaryYearly:"기념일 (매년)",emptyRange:"이 기간에는 일정이 없습니다.",emptyUpcoming:"이후 일정이 없습니다.",emptyOpen:"접수 중·예정인 일정이 없습니다.",searchResults:"검색 결과 {n}건",jumpMonth:"{month} 보기",noSearch:"「{q}」 결과가 없습니다.",nextEvent:"다음 일정",next:"다음 →",prev:"← 이전",officialLinks:"공식 링크",nextDeadline:"다음 마감",todayWord:"오늘",ongoing:"진행 중",eventDayWord:"개최일",daysLater:"일 후",inDays:"{n}일 후",todayDeadline:"오늘 마감",closed:"마감",openStatus:"접수 중",beforeStatus:"접수 전",entryDays:"마감까지 {n}일",more:"+{n}건",close:"닫기",monthCount:"{n}건",starts:"시작",ends:"종료",announceShort:"공지",deadlineShort:"마감",resultsShort:"발표",announceFull:"공지",deadlineFull:"응모 마감",resultsFull:"당첨 발표",dateLabel:"날짜",announceDate:"공지일",announceEstimated:"응모 시작일 기준",entryPeriod:"응모 기간 (KST)",winnersAnnounce:"당첨 발표",store:"판매처",album:"앨범",location:"장소",members:"멤버",related:"관련",notes:"비고",lastChecked:"최종 확인",winners:"당첨자 수",partType:"내용",total:"합계",breakdown:"내역",units:"유닛",bonus:"특전 추첨",unknown:"미확인",peopleUnit:"명",xPost:"X 포스트 →",video:"영상 →",officialNotice:"공식 공지 →",sourcePage:"출처 →",officialCalendar:"공식 캘린더 →",buyApply:"구매·응모 →",addCalendar:"캘린더에 추가 →",detailNote:"일정은 변경될 수 있습니다. 공식 공지를 확인해 주세요.",travelNote:"미디어 라이브·보도를 바탕으로 기록했습니다.",everyYear:"매년 {date}",birthdayNote:"매년 표시됩니다.",imageTitle:"이미지 저장",portrait:"세로",landscape:"가로",downloadPng:"PNG 다운로드 →",imageNote:"이미지를 길게 눌러 저장할 수도 있습니다.",imageAlt:"캘린더 이미지 미리보기",saveMonthImage:"{month} 이미지 저장",asOf:"{date} 기준",endedTitle:"수록 기간의 일정이 종료되었습니다.",eventOn:"개최 {date}",deadlineOn:"마감 {date}",updated:"업데이트 {date}",eventsCount:"{n}건",openCount:"접수 중 {n}건",groupFansign:"팬사인회·영상통화·투샷",filterAria:"필터",themeLight:"라이트",themeDark:"다크",detailAria:"상세",rangeAria:"범위",orientAria:"방향",themeAria:"테마"},
+ja:{today:"今日",search:"検索",searchPh:"検索（例：MAKESTAR、ウヨン）",category:"カテゴリ",region:"地域",member:"メンバー",dates:"日付",view:"表示",monthView:"月",listView:"リスト",rangeMonth:"今月",rangeWeek:"1週間",rangeFuture:"今後",openOnly:"受付中のみ",reset:"リセット",thisMonth:"今月",saveImage:"画像で保存 →",prevMonth:"前月",nextMonth:"翌月",deadlineHeading:"締切・受付中",upcoming:"今後の予定",sources:"情報源",footer:"本サイトはファンが運営する非公式のスケジュールカレンダーです。すべての日程を網羅できるものではありませんので、あらかじめご了承ください。正確な情報は、公式サイトや各種公式アカウントでご確認ください。",legend:"凡例",openLegend:"開く",closeLegend:"閉じる",legendNote:"告知・締切・当落は上で表示できます。",allMembers:"全員",jpOffline:"日本オフラインイベント",birthday:"誕生日",anniversaryYearly:"記念日（毎年）",emptyRange:"この範囲に予定はありません。",emptyUpcoming:"今後の予定はありません。",emptyOpen:"受付中・開始前の予定はありません。",searchResults:"検索結果 {n}件",jumpMonth:"{month}へ",noSearch:"「{q}」に一致する予定はありません。",nextEvent:"直近の予定",next:"次へ →",prev:"← 前へ",officialLinks:"公式リンク",nextDeadline:"次の締切",todayWord:"今日",ongoing:"開催中",eventDayWord:"開催日",daysLater:"日後",inDays:"あと{n}日",todayDeadline:"今日締切",closed:"締切済み",openStatus:"受付中",beforeStatus:"応募開始前",entryDays:"締切まであと{n}日",more:"+{n}件",close:"閉じる",monthCount:"{n}件",starts:"開始",ends:"終了",announceShort:"告知",deadlineShort:"締切",resultsShort:"当落",announceFull:"告知",deadlineFull:"応募締切",resultsFull:"当落発表",dateLabel:"日付",announceDate:"告知日",announceEstimated:"応募開始日をもとに表示",entryPeriod:"応募期間（KST）",winnersAnnounce:"当落発表",store:"販売店",album:"対象",location:"場所",members:"メンバー",related:"関連",notes:"備考",lastChecked:"最終確認",winners:"当選者数",partType:"内容",total:"合計",breakdown:"内訳",units:"ユニット",bonus:"特典抽選",unknown:"未確認",peopleUnit:"名",xPost:"X投稿 →",video:"動画 →",officialNotice:"公式告知 →",sourcePage:"出典 →",officialCalendar:"公式カレンダー →",buyApply:"購入・応募 →",addCalendar:"カレンダーに追加 →",detailNote:"日程は変更される場合があります。公式告知をご確認ください。",travelNote:"メディアのライブ配信・報道をもとに記録しています。",everyYear:"毎年 {date}",birthdayNote:"毎年表示しています。",imageTitle:"画像で保存",portrait:"縦長",landscape:"横長",downloadPng:"PNGをダウンロード →",imageNote:"画像を長押しして保存もできます。",imageAlt:"カレンダー画像のプレビュー",saveMonthImage:"{month}を画像で保存",asOf:"{date}時点",endedTitle:"収録範囲の予定は終了しました。",eventOn:"開催 {date}",deadlineOn:"締切 {date}",updated:"更新 {date}",eventsCount:"{n}件",openCount:"受付中 {n}件",groupFansign:"ペンサ・ヨントン・ツーショット",filterAria:"絞り込み",themeLight:"ライト",themeDark:"ダーク",detailAria:"詳細",rangeAria:"範囲",orientAria:"向き",themeAria:"テーマ"},
+en:{today:"Today",search:"Search",searchPh:"Search (e.g. MAKESTAR, Wooyoung)",category:"Category",region:"Region",member:"Member",dates:"Dates",view:"View",monthView:"Month",listView:"List",rangeMonth:"This month",rangeWeek:"1 week",rangeFuture:"Upcoming",openOnly:"Open only",reset:"Reset",thisMonth:"This month",saveImage:"Save image →",prevMonth:"Previous month",nextMonth:"Next month",deadlineHeading:"Deadlines",upcoming:"Upcoming",sources:"Sources",footer:"This is an unofficial schedule calendar run by fans. It may not cover every schedule, so please keep that in mind. For accurate information, please check the official website and official accounts.",legend:"Legend",openLegend:"Open",closeLegend:"Close",legendNote:"Toggle notices, deadlines and results above.",allMembers:"All",jpOffline:"Japan offline event",birthday:"Birthday",anniversaryYearly:"Anniversary (yearly)",emptyRange:"No events in this range.",emptyUpcoming:"No upcoming events.",emptyOpen:"Nothing open or upcoming.",searchResults:"{n} results",jumpMonth:"Go to {month}",noSearch:"No results for “{q}”.",nextEvent:"Next",next:"Next →",prev:"← Prev",officialLinks:"Official Links",nextDeadline:"Next deadline",todayWord:"Today",ongoing:"Live",eventDayWord:"Event day",daysLater:"days to go",inDays:"in {n} days",todayDeadline:"Closes today",closed:"Closed",openStatus:"Open",beforeStatus:"Not yet open",entryDays:"{n} days left",more:"+{n} more",close:"Close",monthCount:"{n} events",starts:"starts",ends:"ends",announceShort:"Notice",deadlineShort:"Deadline",resultsShort:"Results",announceFull:"Announcement",deadlineFull:"Entry deadline",resultsFull:"Winners announced",dateLabel:"Date",announceDate:"Announced",announceEstimated:"Based on entry start",entryPeriod:"Entry period (KST)",winnersAnnounce:"Winners announced",store:"Store",album:"Album",location:"Location",members:"Members",related:"Related",notes:"Notes",lastChecked:"Last checked",winners:"Winners",partType:"Type",total:"Total",breakdown:"Details",units:"Units",bonus:"Bonus draw",unknown:"TBA",peopleUnit:"",xPost:"X post →",video:"Video →",officialNotice:"Official notice →",sourcePage:"Source →",officialCalendar:"Official calendar →",buyApply:"Buy / Apply →",addCalendar:"Add to calendar →",detailNote:"Dates may change. Please check the official announcement.",travelNote:"Based on media livestreams and reports.",everyYear:"Every year, {date}",birthdayNote:"Shown every year.",imageTitle:"Save image",portrait:"Portrait",landscape:"Landscape",downloadPng:"Download PNG →",imageNote:"Long-press the image to save it.",imageAlt:"Calendar image preview",saveMonthImage:"Save {month} as image",asOf:"As of {date}",endedTitle:"All listed events have ended.",eventOn:"Event {date}",deadlineOn:"Deadline {date}",updated:"Updated {date}",eventsCount:"{n} events",openCount:"{n} open",groupFansign:"Fansign · Video Call · 2-Shot",filterAria:"Filters",themeLight:"Light",themeDark:"Dark",detailAria:"Details",rangeAria:"Range",orientAria:"Orientation",themeAria:"Theme"},
+zh:{today:"今天",search:"搜索",searchPh:"搜索（例：MAKESTAR、友荣）",category:"类别",region:"地区",member:"成员",dates:"日期",view:"显示",monthView:"月",listView:"列表",rangeMonth:"本月",rangeWeek:"1周",rangeFuture:"今后",openOnly:"仅报名中",reset:"重置",thisMonth:"本月",saveImage:"保存图片 →",prevMonth:"上个月",nextMonth:"下个月",deadlineHeading:"截止·报名中",upcoming:"即将到来",sources:"信息来源",footer:"本站是由粉丝运营的非官方日程日历，无法涵盖全部日程，敬请谅解。准确信息请查看官方网站及各官方账号。",legend:"图例",openLegend:"展开",closeLegend:"收起",legendNote:"可在上方显示公告、截止与公布。",allMembers:"全员",jpOffline:"日本线下活动",birthday:"生日",anniversaryYearly:"纪念日（每年）",emptyRange:"此范围内暂无日程。",emptyUpcoming:"暂无即将到来的日程。",emptyOpen:"暂无报名中或即将开始的日程。",searchResults:"搜索结果 {n}件",jumpMonth:"前往{month}",noSearch:"未找到“{q}”。",nextEvent:"下一个日程",next:"下一个 →",prev:"← 上一个",officialLinks:"官方链接",nextDeadline:"下一个截止",todayWord:"今天",ongoing:"进行中",eventDayWord:"活动日",daysLater:"天后",inDays:"{n}天后",todayDeadline:"今日截止",closed:"已截止",openStatus:"报名中",beforeStatus:"未开始",entryDays:"距截止{n}天",more:"+{n}件",close:"收起",monthCount:"{n}件",starts:"开始",ends:"结束",announceShort:"公告",deadlineShort:"截止",resultsShort:"公布",announceFull:"公告",deadlineFull:"报名截止",resultsFull:"中奖公布",dateLabel:"日期",announceDate:"公告日",announceEstimated:"以报名开始日为准",entryPeriod:"报名期间（KST）",winnersAnnounce:"中奖公布",store:"店铺",album:"专辑",location:"地点",members:"成员",related:"相关",notes:"备注",lastChecked:"最后确认",winners:"中奖人数",partType:"内容",total:"总计",breakdown:"明细",units:"组合",bonus:"特典抽选",unknown:"未确认",peopleUnit:"人",xPost:"X帖子 →",video:"视频 →",officialNotice:"官方公告 →",sourcePage:"来源 →",officialCalendar:"官方日历 →",buyApply:"购买·报名 →",addCalendar:"加入日历 →",detailNote:"日程可能变更，请确认官方公告。",travelNote:"根据媒体直播与报道记录。",everyYear:"每年{date}",birthdayNote:"每年显示。",imageTitle:"保存图片",portrait:"竖版",landscape:"横版",downloadPng:"下载PNG →",imageNote:"也可长按图片保存。",imageAlt:"日历图片预览",saveMonthImage:"将{month}保存为图片",asOf:"截至{date}",endedTitle:"已收录日程已结束。",eventOn:"活动 {date}",deadlineOn:"截止 {date}",updated:"更新 {date}",eventsCount:"{n}件",openCount:"报名中 {n}件",groupFansign:"签售·视频通话·合影",filterAria:"筛选",themeLight:"浅色",themeDark:"深色",detailAria:"详情",rangeAria:"范围",orientAria:"方向",themeAria:"主题"}
+};
+/* footer note, broken at the same clause in every language:
+   "すべての日程を網羅できるものではありませんので、/ あらかじめご了承ください。" */
+var FOOTER_LINES={
+  ja:["本サイトはファンが運営する非公式のスケジュールカレンダーです。",
+      "すべての日程を網羅できるものではありませんので、",
+      "あらかじめご了承ください。",
+      "正確な情報は、公式サイトや各種公式アカウントでご確認ください。"],
+  ko:["본 사이트는 팬이 운영하는 비공식 스케줄 캘린더입니다.",
+      "모든 일정을 망라할 수는 없으니",
+      "양해 부탁드립니다.",
+      "정확한 정보는 공식 사이트와 각종 공식 계정에서 확인해 주세요."],
+  en:["This is an unofficial schedule calendar run by fans.",
+      "It may not cover every schedule,",
+      "so please keep that in mind.",
+      "For accurate information, please check the official website and official accounts."],
+  zh:["本站是由粉丝运营的非官方日程日历，",
+      "无法涵盖全部日程，",
+      "敬请谅解。",
+      "准确信息请查看官方网站及各官方账号。"]
+};
+function t(key,vars){
+  var s=(I18N[LANG]&&I18N[LANG][key])||I18N.ja[key]||key;
+  if(vars)Object.keys(vars).forEach(function(k){s=s.split("{"+k+"}").join(vars[k]);});
+  if(LANG==="en"&&vars&&vars.n===1)s=s.replace("days","day").replace("events","event");
+  return s;
+}
+var CAT_LABELS = {
+  fansign:{ko:"팬사인회",ja:"ペンサ",en:"Fansign",zh:"签售会"},
+  videocall:{ko:"영상통화",ja:"ヨントン",en:"Video Call",zh:"视频通话"},
+  unitcall:{ko:"유닛 영상통화",ja:"ユニットヨントン",en:"Unit Video Call",zh:"组合视频通话"},
+  photocall:{ko:"투샷+영상통화",ja:"ツーショット＋ヨントン",en:"2-Shot + Video Call",zh:"双人合影+视频通话"},
+  twoshot:{ko:"투샷",ja:"2ショット",en:"2-Shot",zh:"双人合影"},
+  photo:{ko:"포토",ja:"フォト",en:"Photo",zh:"照片"},
+  fanevent:{ko:"팬 이벤트",ja:"ファンイベント",en:"Fan Event",zh:"粉丝活动"},
+  concert:{ko:"공연",ja:"公演",en:"Concert",zh:"演出"},
+  festival:{ko:"시상식·페스티벌",ja:"授賞式・フェス",en:"Awards & Festivals",zh:"颁奖典礼·音乐节"},
+  broadcast:{ko:"방송 출연",ja:"放送出演",en:"Broadcast",zh:"节目出演"},
+  release:{ko:"발매",ja:"リリース",en:"Release",zh:"发行"},
+  announce:{ko:"공지",ja:"告知",en:"Announcement",zh:"公告"},
+  deadline:{ko:"응모 마감·당첨",ja:"応募締切・当落",en:"Deadlines & Results",zh:"报名截止·中奖"},
+  birthday:{ko:"기념일",ja:"記念日",en:"Anniversary",zh:"纪念日"},
+  travel:{ko:"출입국",ja:"入出国",en:"Travel",zh:"出入境"}
+};
+function catLabel(id){var c=CAT_LABELS[id];return c?(c[LANG]||c.ja):id;}
+var REGION_LABELS = {
+  JP:{ko:"일본",ja:"日本",en:"Japan",zh:"日本"},
+  KR:{ko:"한국",ja:"韓国",en:"Korea",zh:"韩国"},
+  overseas:{ko:"해외",ja:"海外",en:"Overseas",zh:"海外"},
+  online:{ko:"온라인",ja:"オンライン",en:"Online",zh:"在线"}
+};
+function regionLabel(r){var x=REGION_LABELS[r];return x?(x[LANG]||x.ja):r;}
+var DOW = {
+  ko:["일","월","화","수","목","금","토"],
+  ja:["日","月","火","水","木","金","土"],
+  en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+  zh:["日","一","二","三","四","五","六"]
+};
+var MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MONTHS_EN_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function memberName(jaName){
+  var i=MEMBERS.indexOf(jaName);
+  return i>=0?MEMBER_NAMES[LANG][i]:jaName;
+}
+function memberLabel(jaName){return (MEMBER_EMOJI[jaName]||"")+memberName(jaName);}
+function replaceMemberNames(text){
+  if(LANG==="ja")return String(text);
+  var out=String(text);
+  MEMBERS.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(m){
+    out=out.split(m).join(memberName(m));
+  });
+  return out;
+}
+function emojiMembers(text){
+  var out=String(text);
+  MEMBERS.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(m,i){
+    out=out.split(m).join("\u0001"+i+"\u0002");
+  });
+  MEMBERS.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(m,i){
+    out=out.split("\u0001"+i+"\u0002").join(memberLabel(m));
+  });
+  return out;
+}
+
+
+/* ---------- concise titles: surface shows the title only;
+   session types / winners live in the detail sheet ---------- */
+var TITLE_SHORT = {
+  "jp-bad-offline-1002":"日本5thシングル「BAD」オフラインイベント",
+  "sched-82world-1017":"82WORLD LA Festival",
+  "gh6-drip-1023":"「Drip」音源・MV公開 (13:00 KST)",
+  "sched-musicexpo-taipei-1025":"MUSIC EXPO LIVE in Taipei",
+  "sched-musicbank-drip-1030":"KBS2「Music Bank」—「Drip」",
+  "sched-musiccore-drip-1031":"MBC「쇼! 음악중심」—「Drip」",
+  "sched-inkigayo-drip-1101":"SBS「인기가요」—「Drip」",
+  "sched-hangul-1105":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-hangul-1112":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-hangul-1119":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-hangul-1126":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-hangul-1203":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-hangul-1210":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-hangul-1217":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-hangul-1224":"NHK Eテレ「ハングルッ!ナビ」23:00–23:20",
+  "sched-kgma-1108":"2026 KGMA MUSIC DAY",
+  "gh6-release-1113":"15TH MINI ALBUM [GOLDEN HOUR: Part.6]「UP」",
+  "sched-musicbank-up-1113":"KBS2「Music Bank」—「UP」",
+  "sched-seasons-1113":"KBS2「The Seasons」—「UP」",
+  "sched-mma-1114":"MMA2026 DAY1",
+  "sched-musiccore-up-1114":"MBC「쇼! 음악중심」—「UP」",
+  "sched-inkigayo-up-1115":"SBS「인기가요」—「UP」",
+  "gh6-jp-release-1118":"GOLDEN HOUR: Part.6 日本公式輸入盤",
+  "sched-san-ost-1118":"サン「Not Like Lovin' Me」OST",
+  "gh6-soundwave-1122":"SOUNDWAVE",
+  "gh6-fromm-1201":"FROMM STORE 1:1 PHOTO & VIDEO CALL FANSIGN #1",
+  "sched-wooyoung-jtbc-1201":"ウヨン JTBC「Morning&」気象キャスター",
+  "jp-live-bd-1202":"『ATEEZ 2025 WORLD TOUR [IN YOUR FANTASY] IN JAPAN』Blu-ray＆DVD",
+  "sched-youtube-1203":"YouTube「순풍 선우용여」",
+  "sched-youtube-1204":"YouTube「지켜츄 Chuu Can Do It」",
+  "sched-aaa-1205":"Asia Artist Awards 2026",
+  "sched-san-radiostar-1209":"MBC「라디오스타」",
+  "sched-musicexpo-1211":"NHK総合「MUSIC EXPO 2026 in TAIPEI ARENA」22:30–23:29",
+  "sched-musicbank-1212":"2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN DAY1",
+  "gh6-muvve-1214":"MUVVE",
+  "gh6-nymusic-1216":"NY MUSIC",
+  "sched-spotify-1216":"Spotify Korea「Wrapped Fan Night」DAY1",
+  "gh6-kpopstore-1217":"KPOPSTORE DIY EVENT — ROUND 1/2",
+  "gh6-applemusic-1219":"APPLEMUSIC",
+  "sched-amazingsat-1219":"tvN「놀라운 토요일」",
+  "gh6-fromm-1221":"FROMM STORE #2",
+  "gh6-musicplant-1221":"MUSICPLANT",
+  "gh6-fromm-1223":"FROMM STORE 1:1 VIDEO CALL FANSIGN EVENT #3",
+  "gh6-kmstation-1223":"KMSTATION",
+  "gh6-makestar-1224-offline":"MAKESTAR 1:1 SPECIAL OFFLINE EVENT",
+  "gh6-makestar-1224-photo":"MAKESTAR FIRST 1:1 ONLINE PHOTO&CALL EVENT",
+  "sched-sbs-1225":"2026 SBS Gayo Daejeon DAY2 · 17:30 KST",
+  "sched-musicbank-broadcast-1229":"「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」DAY1",
+  "sched-mbc-1231":"2026 MBC Gayo Daejejeon: SHOUT OUT · 20:50 KST",
+  "sched-musicexpo-0103":"NHK BS「MUSIC EXPO 2026 in TAIPEI ARENA SPECIAL EDETION」0:00–1:59",
+  "tour-incheon-0122":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN INCHEON",
+  "gh6-jp-offline-0131":"GOLDEN HOUR: Part.6 オフラインイベント",
+  "gh6-jp-twoshot-0131":"GOLDEN HOUR: Part.6 2ショット撮影会",
+  "tour-tokyo-0202":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN 東京",
+  "tour-tokyo-upgrade":"東京公演 アップグレード抽選",
+  "jp6-release-0210":"ATEEZ JAPAN 6TH SINGLE「AIM FOR MORE」",
+  "jp6-showcase-0210":"「AIM FOR MORE」ショーケース",
+  "tour-kobe-0213":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN 神戸",
+  "tour-kobe-upgrade":"神戸公演 アップグレード抽選",
+  "tour-europe-0331":"2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE"
+};
+var TRAVEL_TITLES = {
+  "mv-1001-jp":{ko:"일본 출국",ja:"日本に出国",en:"Depart for Japan",zh:"出发前往日本"},
+  "mv-1003-kr":{ko:"한국 귀국",ja:"韓国に帰国",en:"Return to Korea",zh:"返回韩国"},
+  "mv-1015-us":{ko:"로스앤젤레스 출국",ja:"ロサンゼルスに出国",en:"Depart for Los Angeles",zh:"出发前往洛杉矶"},
+  "mv-1023-kr":{ko:"한국 귀국",ja:"韓国に帰国",en:"Return to Korea",zh:"返回韩国"},
+  "mv-1024-tw":{ko:"대만 출국",ja:"台湾に出国",en:"Depart for Taiwan",zh:"出发前往台湾"},
+  "mv-1026-kr":{ko:"한국 귀국",ja:"韓国に帰国",en:"Return to Korea",zh:"返回韩国"},
+  "mv-1203-tw":{ko:"대만 출국",ja:"台湾に出国",en:"Depart for Taiwan",zh:"出发前往台湾"},
+  "mv-1206-kr":{ko:"한국 귀국",ja:"韓国に帰国",en:"Return to Korea",zh:"返回韩国"},
+  "mv-1207-kr":{ko:"한국 귀국",ja:"韓国に帰国",en:"Return to Korea",zh:"返回韩国"},
+  "mv-1211-jp":{ko:"일본 출국",ja:"日本に出国",en:"Depart for Japan",zh:"出发前往日本"},
+  "mv-1213-kr":{ko:"한국 귀국",ja:"韓国に帰国",en:"Return to Korea",zh:"返回韩国"}
+};
+function isTravel(e){return e.category==="travel"||e.category==="departure"||e.category==="arrival";}
+function simplifyTitle(title){
+  /* fallback for future data: drop katakana session-type additions */
+  return String(title)
+    .replace(/\s*(団体)?ペンサ＋(1:1)?ヨントン/g,"")
+    .replace(/\s*ペンサ＋ヨントン/g,"")
+    .replace(/\s*ユニットヨントン（[^）]*）/g,"")
+    .replace(/\s*第(\d+)回\s*1:1ヨントン/g," #$1")
+    .replace(/\s*1:1ヨントン/g,"")
+    .replace(/（ペンサ[^）]*）/g,"")
+    .trim();
+}
+function localizePlaceWords(text){
+  if(LANG==="ja")return String(text);
+  var pairs={
+    ko:[["東京公演 アップグレード抽選","도쿄 공연 업그레이드 추첨"],["神戸公演 アップグレード抽選","고베 공연 업그레이드 추첨"],["シリアル封入は日本国内購入分のみ","시리얼은 일본 국내 구매분만"],["日本公式輸入盤","일본 공식 수입반"],["オフラインイベント","오프라인 이벤트"],["2ショット撮影会","투샷 촬영회"],["マンスリーゲスト","먼슬리 게스트"],["一日気象キャスター","일일 기상캐스터"],["クリスマスイブ","크리스마스 이브"],["アップグレード抽選","업그레이드 추첨"],["日本5thシングル","일본 5th 싱글"],["音源・MV公開","음원·MV 공개"],["カムバックステージ","컴백 스테이지"],["ショーケース","쇼케이스"],["東京公演","도쿄 공연"],["神戸公演","고베 공연"],["気象キャスター","기상캐스터"],["発売記念","발매 기념"],["NHK総合","NHK 종합"],["ロンドン","런던"],["リヨン","리옹"],["ベルリン","베를린"],["クラクフ","크라쿠프"],["アムステルダム","암스테르담"],["ケルン","쾰른"],["アントワープ","안트베르펜"],["ステージ","스테이지"],["ドラマ","드라마"],["出演","출연"],["発売","발매"],["配信","송출"],["放送","방송"],["開始","시작"],["開場","입장"],["開演","공연 시작"],["公演","공연"],["2部制","2부제"],["韓国","한국"],["東京","도쿄"],["神戸","고베"]],
+    en:[["東京公演 アップグレード抽選","Tokyo Upgrade Lottery"],["神戸公演 アップグレード抽選","Kobe Upgrade Lottery"],["シリアル封入は日本国内購入分のみ","serial code in Japan purchases only"],["日本公式輸入盤","Japan Import"],["オフラインイベント","Offline Event"],["2ショット撮影会","2-Shot Photo"],["マンスリーゲスト","Monthly Guest"],["一日気象キャスター","One-day Weather Caster"],["クリスマスイブ","Christmas Eve"],["アップグレード抽選","Upgrade Lottery"],["日本5thシングル","Japan 5th Single"],["音源・MV公開","Audio & MV"],["カムバックステージ","Comeback Stage"],["ショーケース","Showcase"],["東京公演","Tokyo"],["神戸公演","Kobe"],["気象キャスター","Weather Caster"],["発売記念","Release"],["NHK総合","NHK General"],["ロンドン","London"],["リヨン","Lyon"],["ベルリン","Berlin"],["クラクフ","Krakow"],["アムステルダム","Amsterdam"],["ケルン","Cologne"],["アントワープ","Antwerp"],["ステージ","Stage"],["ドラマ","Drama"],["出演","Appearance"],["発売","Release"],["配信","Release"],["放送","Broadcast"],["開始","Starts"],["開場","Doors"],["開演","Show"],["公演","Concert"],["2部制","2 sessions"],["韓国","Korea"],["東京","Tokyo"],["神戸","Kobe"]],
+    zh:[["東京公演 アップグレード抽選","东京演出升级抽选"],["神戸公演 アップグレード抽選","神户演出升级抽选"],["シリアル封入は日本国内購入分のみ","序列号仅限日本国内购买"],["日本公式輸入盤","日本引进版"],["オフラインイベント","线下活动"],["2ショット撮影会","双人合影拍摄"],["マンスリーゲスト","月度嘉宾"],["一日気象キャスター","一日天气预报员"],["クリスマスイブ","圣诞夜"],["アップグレード抽選","升级抽选"],["日本5thシングル","日本第5张单曲"],["音源・MV公開","音源·MV公开"],["カムバックステージ","回归舞台"],["ショーケース","Showcase"],["東京公演","东京演出"],["神戸公演","神户演出"],["気象キャスター","天气预报员"],["発売記念","发行纪念"],["NHK総合","NHK综合"],["ロンドン","伦敦"],["リヨン","里昂"],["ベルリン","柏林"],["クラクフ","克拉科夫"],["アムステルダム","阿姆斯特丹"],["ケルン","科隆"],["アントワープ","安特卫普"],["ステージ","舞台"],["ドラマ","电视剧"],["出演","出演"],["発売","发行"],["配信","发行"],["放送","播出"],["開始","开始"],["開場","入场"],["開演","开演"],["公演","演出"],["2部制","2场"],["韓国","韩国"],["東京","东京"],["神戸","神户"]]
+  }[LANG]||[];
+  var out=String(text);
+  pairs.slice().sort(function(a,b){return b[0].length-a[0].length;})
+    .forEach(function(p){out=out.split(p[0]).join(p[1]);});
+  return out;
+}
+function displayTitle(e){
+  if(isTravel(e)&&TRAVEL_TITLES[e.id])return TRAVEL_TITLES[e.id][LANG]||TRAVEL_TITLES[e.id].ja;
+  var base=TITLE_SHORT[e.id]||simplifyTitle(e.title);
+  return localizePlaceWords(replaceMemberNames(base));
+}
+function detailTitle(e){
+  if(isTravel(e))return displayTitle(e);
+  /* detail keeps the fuller original, minus session-type additions
+     that the parts table already explains */
+  if(TITLE_SHORT[e.id]&&/ペンサ|ヨントン/.test(e.title))return displayTitle(e);
+  var full=simplifyTitle(e.title).replace(/（第(\d+)回）/g," #$1").replace(/第(\d+)回/g,"#$1");
+  return localizePlaceWords(replaceMemberNames(full));
+}
+
+/* ---------- localized detail text ---------- */
+function applyPairs(text,pairs){
+  var out=String(text);
+  pairs.slice().sort(function(a,b){return b[0].length-a[0].length;})
+    .forEach(function(p){out=out.split(p[0]).join(p[1]);});
+  return out;
+}
+var PLACE_PAIRS={
+  ko:[["金浦ビジネス航空センター（SGBAC）","김포 비즈니스 항공센터 (SGBAC)"],["仁川国際空港第2ターミナル","인천국제공항 제2터미널"],["仁川国際空港","인천국제공항"],["金浦国際空港","김포국제공항"],["Kaohsiung National Stadium（台湾・高雄）","Kaohsiung National Stadium (대만·가오슝)"],["MUFGスタジアム（国立競技場）","MUFG 스타디움 (국립경기장)"],["国立代々木競技場第一体育館","국립 요요기 경기장 제1체육관"],["高尺スカイドーム（ソウル）","고척스카이돔 (서울)"],["KINTEX（韓国・一山）","KINTEX (한국·일산)"],["LAYER Studio 11（ソウル）","LAYER Studio 11 (서울)"],["NAVER ARENA at INSPIRE（仁川）","NAVER ARENA at INSPIRE (인천)"],["東京都内","도쿄도 내"],["都内某所","도쿄 어딘가"],["ロサンゼルス","로스앤젤레스"],["オンライン","온라인"],["未公表","미공개"],["NHK総合","NHK 종합"],["高雄","가오슝"],["台北","타이베이"],["東京","도쿄"],["日本","일본"]],
+  en:[["金浦ビジネス航空センター（SGBAC）","Gimpo Business Aviation Center (SGBAC)"],["仁川国際空港第2ターミナル","Incheon Intl Airport T2"],["仁川国際空港","Incheon Intl Airport"],["金浦国際空港","Gimpo Intl Airport"],["Kaohsiung National Stadium（台湾・高雄）","Kaohsiung National Stadium (Kaohsiung, Taiwan)"],["MUFGスタジアム（国立競技場）","MUFG Stadium (National Stadium)"],["国立代々木競技場第一体育館","Yoyogi National Gymnasium"],["高尺スカイドーム（ソウル）","Gocheok Sky Dome (Seoul)"],["KINTEX（韓国・一山）","KINTEX (Ilsan, Korea)"],["LAYER Studio 11（ソウル）","LAYER Studio 11 (Seoul)"],["NAVER ARENA at INSPIRE（仁川）","NAVER ARENA at INSPIRE (Incheon)"],["東京都内","Tokyo"],["都内某所","Somewhere in Tokyo"],["ロサンゼルス","Los Angeles"],["オンライン","Online"],["未公表","TBA"],["NHK総合","NHK General"],["高雄","Kaohsiung"],["台北","Taipei"],["東京","Tokyo"],["日本","Japan"]],
+  zh:[["金浦ビジネス航空センター（SGBAC）","金浦商务航空中心 (SGBAC)"],["仁川国際空港第2ターミナル","仁川国际机场2号航站楼"],["仁川国際空港","仁川国际机场"],["金浦国際空港","金浦国际机场"],["Kaohsiung National Stadium（台湾・高雄）","Kaohsiung National Stadium（台湾·高雄）"],["MUFGスタジアム（国立競技場）","MUFG体育场（国立竞技场）"],["国立代々木競技場第一体育館","国立代代木竞技场第一体育馆"],["高尺スカイドーム（ソウル）","高尺天空巨蛋（首尔）"],["KINTEX（韓国・一山）","KINTEX（韩国·一山）"],["LAYER Studio 11（ソウル）","LAYER Studio 11（首尔）"],["NAVER ARENA at INSPIRE（仁川）","NAVER ARENA at INSPIRE（仁川）"],["東京都内","东京都内"],["都内某所","东京某处"],["ロサンゼルス","洛杉矶"],["オンライン","在线"],["未公表","未公布"],["NHK総合","NHK综合"],["高雄","高雄"],["台北","台北"],["東京","东京"],["日本","日本"]]
+};
+function localizeLocation(loc){
+  if(!loc)return "";
+  if(LANG==="ja")return loc;
+  return applyPairs(loc,PLACE_PAIRS[LANG]||[]);
+}
+function localizeAlbum(album){
+  if(!album||LANG==="ja")return album||"";
+  var pairs={ko:[["日本公式輸入盤","일본 공식 수입반"],["日本盤","일본반"]],
+    en:[["日本公式輸入盤","Japan import edition"],["日本盤","Japan edition"]],
+    zh:[["日本公式輸入盤","日本引进版"],["日本盤","日本版"]]}[LANG]||[];
+  return applyPairs(album,pairs);
+}
+function localizeStore(store){
+  if(!store||LANG==="ja")return store||"";
+  var pairs={ko:[["FC限定カート","FC 한정 카트"],["シリアル抽選","시리얼 추첨"]],
+    en:[["FC限定カート","FC-only cart"],["シリアル抽選","serial-number lottery"]],
+    zh:[["FC限定カート","FC限定购物车"],["シリアル抽選","序列号抽选"]]}[LANG]||[];
+  return applyPairs(store,pairs);
+}
+var RELATED_I18N={
+  "日本5thシングル「BAD」オフラインイベント（10/2〜3 東京）":{ko:"일본 5th 싱글 「BAD」 오프라인 이벤트 (10/2–3 도쿄)",en:"Japan 5th single “BAD” offline event (Oct 2–3, Tokyo)",zh:"日本第5张单曲「BAD」线下活动（10/2–3 东京）"},
+  "AAA 2026（12/5〜6 高雄）":{ko:"AAA 2026 (12/5–6 가오슝)",en:"AAA 2026 (Dec 5–6, Kaohsiung)",zh:"AAA 2026（12/5–6 高雄）"},
+  "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN（12/12 東京）":{ko:"2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN (12/12 도쿄)",en:"2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN (Dec 12, Tokyo)",zh:"2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN（12/12 东京）"}
+};
+function localizeRelated(rel){
+  if(!rel||LANG==="ja")return rel||"";
+  var m=RELATED_I18N[rel];
+  return m?(m[LANG]||rel):rel;
+}
+var PART_PAIRS={
+  ko:[["1:1オンラインツーショット＋ヨントン","1:1 온라인 투샷+영상통화"],["プレミアム団体サイン会","프리미엄 단체 사인회"],["メンバー別ハートタッチ会","멤버별 하트터치회"],["ATINY公式パパラッチ会","ATINY 공식 파파라치회"],["メンバー別サイン会","멤버별 사인회"],["団体ハイタッチ会","단체 하이터치회"],["2ショット撮影会","투샷 촬영회"],["ユニットヨントン","유닛 영상통화"],["希望メンバー選択可","희망 멤버 선택 가능"],["誰でも応募可","누구나 응모 가능"],["ワンデークラス","원데이 클래스"],["団体ペンサ","단체 팬사인회"],["DIYペンサ","DIY 팬사인회"],["お見送り会","배웅회"],["ショーケース","쇼케이스"],["ペンサ","팬사인회"],["ヨントン","영상통화"],["ツーショット","투샷"],["サイン会","사인회"],["フォト","포토"],["対面","대면"],["アプリ","앱"],["撮影OK","촬영 가능"],["約90秒","약 90초"],["3分","3분"]],
+  en:[["1:1オンラインツーショット＋ヨントン","1:1 Online 2-Shot + Video Call"],["プレミアム団体サイン会","Premium Group Signing"],["メンバー別ハートタッチ会","Per-member Heart Touch"],["ATINY公式パパラッチ会","Official ATINY Paparazzi"],["メンバー別サイン会","Per-member Signing"],["団体ハイタッチ会","Group High Touch"],["2ショット撮影会","2-Shot Photo"],["ユニットヨントン","Unit Video Call"],["希望メンバー選択可","Choose your member"],["誰でも応募可","Open to all"],["ワンデークラス","One-day class"],["団体ペンサ","Group Fansign"],["DIYペンサ","DIY Fansign"],["お見送り会","Send-off"],["ショーケース","Showcase"],["ペンサ","Fansign"],["ヨントン","Video Call"],["ツーショット","2-Shot"],["サイン会","Signing"],["フォト","Photo"],["対面","In person"],["アプリ","app"],["撮影OK","photos OK"],["約90秒","~90 sec"],["3分","3 min"]],
+  zh:[["1:1オンラインツーショット＋ヨントン","1:1在线双人合影+视频通话"],["プレミアム団体サイン会","高级团体签名会"],["メンバー別ハートタッチ会","成员爱心击掌会"],["ATINY公式パパラッチ会","ATINY官方跟拍会"],["メンバー別サイン会","成员签名会"],["団体ハイタッチ会","团体击掌会"],["2ショット撮影会","双人合影拍摄"],["ユニットヨントン","组合视频通话"],["希望メンバー選択可","可选择成员"],["誰でも応募可","所有人可报名"],["ワンデークラス","一日课程"],["団体ペンサ","团体签售会"],["DIYペンサ","DIY签售会"],["お見送り会","送别会"],["ショーケース","Showcase"],["ペンサ","签售会"],["ヨントン","视频通话"],["ツーショット","双人合影"],["サイン会","签名会"],["フォト","照片"],["対面","线下"],["アプリ","应用"],["撮影OK","可拍照"],["約90秒","约90秒"],["3分","3分钟"]]
+};
+function partLabel(p){
+  if(LANG==="ja")return p.label;
+  var out=applyPairs(p.label,PART_PAIRS[LANG]||[]);
+  out=out.replace(/([12])部/g,LANG==="ko"?"$1부":LANG==="en"?"Part $1":"第$1场");
+  out=replaceMemberNames(out);
+  out=out.replace(/（/g," (").replace(/）/g,")").replace(/・/g," · ").replace(/\s+/g," ").trim();
+  return out;
+}
+function winnersPerLabel(s){
+  if(!s)return "—";
+  if(LANG==="ja")return s;
+  var exact={
+    "事前抽選約1,000名＋当日抽選約100名":{ko:"사전 추첨 약 1,000명+당일 추첨 약 100명",en:"~1,000 advance + ~100 same-day",zh:"事前抽选约1,000人+当日抽选约100人"},
+    "事前抽選のみ約1,000名":{ko:"사전 추첨만 약 1,000명",en:"~1,000 advance only",zh:"仅事前抽选约1,000人"},
+    "各部 事前250名＋当日50名":{ko:"각 부 사전 250명+당일 50명",en:"250 advance + 50 same-day per session",zh:"每场事前250人+当日50人"}
+  }[s];
+  if(exact)return exact[LANG]||s;
+  var out=s;
+  out=out.replace(/各メンバー(\d+)名/g,LANG==="ko"?"멤버당 $1명":LANG==="en"?"$1 per member":"每位成员$1人");
+  out=out.replace(/各ユニット(\d+)名/g,LANG==="ko"?"유닛당 $1명":LANG==="en"?"$1 per unit":"每组$1人");
+  out=out.replace(/合計(\d+)名/g,LANG==="ko"?"총 $1명":LANG==="en"?"$1 total":"共$1人");
+  out=out.replace(/（合計は計算値）/g,LANG==="ko"?" (합계는 계산값)":LANG==="en"?" (total calculated)":"（总计为计算值）");
+  return out;
+}
+var BONUS_I18N={
+  "サイン入りポラロイド各部8名（各メンバー1名）":{ko:"사인 폴라로이드 각 부 8명 (멤버당 1명)",en:"Signed Polaroid: 8 per session (1 per member)",zh:"签名拍立得每场8人（每位成员1人）"},
+  "ヒドゥンスパイミッション成功でサイン入りポラロイド（対面8名／ユニット4名）":{ko:"히든 스파이 미션 성공 시 사인 폴라로이드 (대면 8명 / 유닛 4명)",en:"Signed Polaroid for hidden-spy mission success (8 in person / 4 unit)",zh:"隐藏间谍任务成功可获签名拍立得（线下8人 / 组合4人）"},
+  "サイン入りポラロイド抽選8名":{ko:"사인 폴라로이드 추첨 8명",en:"Signed Polaroid draw: 8 winners",zh:"签名拍立得抽选8人"},
+  "スペシャル3分ヨントン16名（各2名）／指定ポーズポラロイド16名":{ko:"스페셜 3분 영상통화 16명 (각 2명) / 지정 포즈 폴라로이드 16명",en:"Special 3-min video call: 16 (2 each) / designated-pose Polaroid: 16",zh:"特别3分钟视频通话16人（各2人）/ 指定姿势拍立得16人"},
+  "サイン入りポラロイド8名":{ko:"사인 폴라로이드 8명",en:"Signed Polaroid: 8 winners",zh:"签名拍立得8人"},
+  "スペシャル3分ヨントン16名（各2名）／サイン入りポラロイド8名":{ko:"스페셜 3분 영상통화 16명 (각 2명) / 사인 폴라로이드 8명",en:"Special 3-min video call: 16 (2 each) / Signed Polaroid: 8",zh:"特别3分钟视频通话16人（各2人）/ 签名拍立得8人"},
+  "サイン入りチェキ8名（各メンバー1名）":{ko:"사인 체키 8명 (멤버당 1명)",en:"Signed instant photo: 8 (1 per member)",zh:"签名拍立得照片8人（每位成员1人）"},
+  "サイン入りポラロイド8名（各1名）。当選者全員にクリスマスver.音声メッセージ＋宛名入りサイン紙":{ko:"사인 폴라로이드 8명 (각 1명). 당첨자 전원에게 크리스마스 ver. 음성 메시지+수신인명 사인 종이",en:"Signed Polaroid: 8 (1 each). All winners receive a Christmas voice message and a personalized signed card.",zh:"签名拍立得8人（各1人）。所有中奖者获圣诞版语音留言+署名签名纸。"}
+};
+function localizeBonus(s){
+  if(!s||LANG==="ja")return s||"";
+  var m=BONUS_I18N[s];
+  return m?(m[LANG]||s):s;
+}
+var NOTES_I18N={
+  "ペンサはワンデークラス形式。":{ko:"팬사인회는 원데이 클래스 형식입니다.",en:"The fansign is a one-day class.",zh:"签售会为一日课程形式。"},
+  "ATEEZ公式Xのリポスト画面で告知確認（2026-12-04時点）":{ko:"ATEEZ 공식 X 리포스트로 공지 확인 (2026-12-04 기준)",en:"Confirmed via ATEEZ official X repost (as of Dec 4, 2026).",zh:"已通过ATEEZ官方X转发确认公告（截至2026年12月4日）。"},
+  "告知日はfromm store公式投稿日（2026-12-16）で確認。X投稿URLは実投稿で確認済み":{ko:"공지일은 fromm store 공식 게시일(2026-12-16)로 확인. X 게시물 URL 확인 완료",en:"Announcement date confirmed from the fromm store post (Dec 16, 2026); X post URL verified.",zh:"公告日以fromm store官方帖子日期（2026年12月16日）确认，X帖子链接已核实。"},
+  "告知日はMAKESTAR公式投稿日（2026-12-18）で確認。X投稿URLは実投稿で確認済み":{ko:"공지일은 MAKESTAR 공식 게시일(2026-12-18)로 확인. X 게시물 URL 확인 완료",en:"Announcement date confirmed from the MAKESTAR post (Dec 18, 2026); X post URL verified.",zh:"公告日以MAKESTAR官方帖子日期（2026年12月18日）确认，X帖子链接已核实。"},
+  "5日はグループステージ、6日はソンファ・ミンギ・ウヨンのソロステージ":{ko:"5일은 그룹 스테이지, 6일은 성화·민기·우영 솔로 스테이지",en:"Group stage on the 5th; Seonghwa, Mingi and Wooyoung solo stages on the 6th.",zh:"5日为团体舞台，6日为星化、旼琦、友荣个人舞台。"},
+  "11月・12月のマンスリーゲスト。各放送日を個別に掲載":{ko:"11월·12월 먼슬리 게스트. 방송일별로掲載",en:"Monthly guest for November and December; each broadcast listed separately.",zh:"11月·12月月度嘉宾，各播出日分别列出。"},
+  "応募は2回（10/26〜11/01、11/06〜11/13）":{ko:"응모 2회 (10/26–11/01, 11/06–11/13)",en:"Two entry rounds (Oct 26–Nov 1, Nov 6–13).",zh:"报名共2轮（10/26–11/01、11/06–11/13）。"},
+  "応募3回制（回ごとに対象イベントと当落日が異なる）。合計1,970名":{ko:"응모 3회제 (회차별 대상 이벤트·당첨 발표일 상이). 총 1,970명",en:"Three entry rounds (events and result dates vary by round). 1,970 winners total.",zh:"报名共3轮（每轮对应活动与公布日不同），共1,970人。"},
+  "追加公演：ロンドン4/1・ベルリン4/8・リヨン4/5。全10公演":{ko:"추가 공연: 런던 4/1, 베를린 4/8, 리옹 4/5. 총 10회 공연",en:"Added shows: London Apr 1, Berlin Apr 8, Lyon Apr 5. 10 shows total.",zh:"新增演出：伦敦4/1、柏林4/8、里昂4/5，共10场。"},
+  "受賞: Grand Record／Best Music／Best Stage の3冠（KGMA公式）。":{ko:"수상: Grand Record / Best Music / Best Stage 3관왕 (KGMA 공식).",en:"Won Grand Record, Best Music and Best Stage (KGMA official).",zh:"获Grand Record、Best Music、Best Stage三项大奖（KGMA官方）。"},
+  "サン初のドラマOST参加":{ko:"산의 첫 드라마 OST 참여",en:"San's first drama OST.",zh:"伞首次参与电视剧OST。"},
+  "ATINY盤（FC会員限定）／通常盤、DVD・Blu-ray全4形態":{ko:"ATINY반 (FC 회원 한정) / 일반반, DVD·Blu-ray 총 4종",en:"ATINY edition (FC members only) / regular edition; 4 DVD/Blu-ray versions total.",zh:"ATINY版（FC会员限定）/通常版，DVD·Blu-ray共4种。"},
+  "12月12日公演（ATEEZ出演DAY1）の収録放送 Hulu公式では12/29 20:30〜23:20配信。":{ko:"12월 12일 공연 (ATEEZ 출연 DAY1) 녹화 방송. Hulu에서는 12/29 20:30–23:20 송출.",en:"Recorded broadcast of the Dec 12 show (ATEEZ DAY1). Hulu streams Dec 29, 20:30–23:20.",zh:"12月12日演出（ATEEZ出演DAY1）录播，Hulu于12/29 20:30–23:20播出。"},
+  "開催日はNewsen報道と空港記録で確認。イベント内容の詳細は要確認。":{ko:"개최일은 Newsen 보도와 공항 기록으로 확인. 이벤트 상세는 확인 필요.",en:"Date confirmed via Newsen and airport records; event details TBA.",zh:"日期已通过Newsen报道与机场记录确认，活动详情待确认。"},
+  "Dispatch動画の説明文の「26日」は公開日・サムネイル（23日）と翌24日の台北出国記録から誤記と判断。":{ko:"Dispatch 영상 설명의 '26일'은 공개일·썸네일(23일)과 다음 날 타이베이 출국 기록을 근거로 오기로 판단.",en:"The “26th” in the Dispatch video description appears to be an error, based on the publish date/thumbnail (23rd) and the Taipei departure record the next day.",zh:"Dispatch视频说明中的“26日”应为误记，依据为发布日·缩略图（23日）及次日台北出境记录。"},
+  "ウヨン・サンは同日先行帰国の別動画もあり、同日内の到着便が分かれた可能性。":{ko:"우영·산은 같은 날 먼저 귀국한 별도 영상도 있어 도착편이 나뉘었을 가능성.",en:"A separate video shows Wooyoung and San returning earlier the same day, so arrivals may have been split.",zh:"另有友荣、伞同日先行回国的视频，到达航班可能分为两批。"},
+  "この便のメンバー内訳はメディア説明文に明記なし（未確認）。":{ko:"이 편의 멤버 구성은 미디어 설명에 명시 없음 (미확인).",en:"Member breakdown for this flight is not stated in media descriptions (TBA).",zh:"媒体说明未注明该航班成员构成（未确认）。"},
+  "日本側の空港名はメディア未明記。":{ko:"일본 측 공항명은 미디어에 명시 없음.",en:"The Japanese airport is not named in media reports.",zh:"媒体未注明日本机场名称。"}
+};
+var TOUR_NOTE_JA="チケットはFC先行とWOWOW先行のみ。一般発売なし。WOWOW先行は2026-12-24 23:59まで 受付履歴: FC1次（11/06〜11/23、結果11/28）、FC2次（12/04〜12/13、結果12/18、入金〜12/21 23:59）、WOWOW先行（12/18 12:00〜12/24 23:59）。WOWOW当落日は未確認。";
+NOTES_I18N[TOUR_NOTE_JA]={ko:"티켓은 FC 선행과 WOWOW 선행만 있으며 일반 판매는 없습니다. WOWOW 선행은 2026-12-24 23:59까지. 접수 이력: FC 1차(11/06–11/23, 결과 11/28), FC 2차(12/04–12/13, 결과 12/18, 입금 ~12/21 23:59), WOWOW 선행(12/18 12:00–12/24 23:59). WOWOW 당첨 발표일은 미확인.",en:"Tickets are FC and WOWOW presale only; no general sale. WOWOW presale ends Dec 24, 2026 at 23:59. History: FC round 1 (Nov 6–23, results Nov 28), FC round 2 (Dec 4–13, results Dec 18, payment by Dec 21 23:59), WOWOW presale (Dec 18 12:00–Dec 24 23:59). WOWOW result date TBA.",zh:"门票仅限FC与WOWOW先行，无一般售票。WOWOW先行截至2026年12月24日23:59。记录：FC第1轮（11/06–11/23，结果11/28）、FC第2轮（12/04–12/13，结果12/18，付款截至12/21 23:59）、WOWOW先行（12/18 12:00–12/24 23:59）。WOWOW公布日未确认。"};
+var UPGRADE_NOTE_JA="対象はFC年間会員先行＜1次＞で当選・入金し、申込者・同行者ともに年間コース会員の人。料金は合計27,500円（通常16,500円＋差額11,000円、支払いはクレジットカード・PayPay・AEON Payのみ）。特典はアリーナ前方エリア確約・リハーサル観覧・VIPパス。結果確認は2026-12-25 20:00ごろ。告知日は受付開始日で代用（公式ページの掲載日は未確認）。";
+NOTES_I18N[UPGRADE_NOTE_JA]={ko:"대상은 FC 연간회원 선행 <1차>에 당첨·입금하고 신청자·동행자 모두 연간 코스 회원인 분. 요금은 총 27,500엔 (일반 16,500엔+차액 11,000엔, 신용카드·PayPay·AEON Pay만 가능). 특전은 아레나 앞쪽 구역 보장, 리허설 관람, VIP 패스. 결과 확인은 2026-12-25 20:00경. 공지일은 접수 시작일로 대체 (공식 페이지 게시일 미확인).",en:"For FC annual-member presale round 1 winners who paid, where both applicant and companion are annual members. Total ¥27,500 (¥16,500 + ¥11,000 difference; credit card, PayPay or AEON Pay only). Benefits: guaranteed front arena area, rehearsal viewing and VIP pass. Results around Dec 25, 2026 at 20:00. Announcement date uses entry start (official page date TBA).",zh:"面向FC年会员先行＜第1轮＞中选并已付款，且报名者与同行者均为年会员者。总价27,500日元（通常16,500日元+差额11,000日元，仅限信用卡、PayPay、AEON Pay）。特典包括竞技场前排区域保证、彩排观览与VIP通行证。结果约于2026年12月25日20:00确认。公告日以报名开始日代替（官方页面发布日未确认）。"};
+function localizeNotes(s){
+  if(!s||LANG==="ja")return s||"";
+  var m=NOTES_I18N[s];
+  return m?(m[LANG]||s):replaceMemberNames(s);
+}
+var LEGEND_I18N={
+  "出演情報（TV・配信）":{ko:"출연 정보 (TV·스트리밍)",en:"TV / Streaming",zh:"节目出演（TV·直播）"},
+  "ペンサ":{ko:"팬사인회",en:"Fansign",zh:"签售会"},
+  "ヨントン":{ko:"영상통화",en:"Video Call",zh:"视频通话"},
+  "ツーショット撮影会":{ko:"투샷 촬영회",en:"2-Shot Photo",zh:"双人合影拍摄"},
+  "ポラロイド撮影会":{ko:"폴라로이드 촬영회",en:"Polaroid Photo",zh:"拍立得拍摄"},
+  "MV公開（カムバック）":{ko:"MV 공개 (컴백)",en:"MV Release (Comeback)",zh:"MV公开（回归）"},
+  "単独コンサート・ショーケース":{ko:"단독 콘서트·쇼케이스",en:"Solo Concert / Showcase",zh:"个人演唱会·Showcase"},
+  "合同コン":{ko:"합동 콘서트",en:"Joint Concert",zh:"拼盘演唱会"},
+  "授賞式":{ko:"시상식",en:"Awards",zh:"颁奖典礼"},
+  "出国（+行き先の国旗）":{ko:"출국 (+목적지 국기)",en:"Departure (+ flag)",zh:"出境（+目的地国旗）"},
+  "帰国・到着（+到着国の国旗）":{ko:"귀국·도착 (+도착국 국기)",en:"Return / Arrival (+ flag)",zh:"回国·到达（+到达国国旗）"},
+  "リリース（アルバム・シングル発売）":{ko:"발매 (앨범·싱글)",en:"Release (Album / Single)",zh:"发行（专辑·单曲）"},
+  "メンバー誕生日":{ko:"멤버 생일",en:"Member Birthday",zh:"成员生日"},
+  "ハイタッチ会":{ko:"하이터치회",en:"High Touch",zh:"击掌会"},
+  "ハートタッチ会":{ko:"하트터치회",en:"Heart Touch",zh:"爱心击掌会"},
+  "パパラッチ会":{ko:"파파라치회",en:"Paparazzi",zh:"跟拍会"},
+  "お見送り会":{ko:"배웅회",en:"Send-off",zh:"送别会"},
+  "ファンイベント":{ko:"팬 이벤트",en:"Fan Event",zh:"粉丝活动"},
+  "ラジオ出演":{ko:"라디오 출연",en:"Radio",zh:"电台出演"},
+  "日本オフラインイベントの日":{ko:"일본 오프라인 이벤트",en:"Japan Offline Event",zh:"日本线下活动"}
+};
+function legendLabel(jaLabel){
+  if(LANG==="ja")return jaLabel;
+  var m=LEGEND_I18N[jaLabel];
+  return m?(m[LANG]||jaLabel):jaLabel;
+}
+function chipTextLocalize(text){
+  if(LANG==="ja")return text;
+  var pairs={
+    ko:[["日本公式輸入盤","일본 공식 수입반"],["東京オフラインイベント","도쿄 오프라인"],["オフラインイベント","오프라인 이벤트"],["2ショット撮影会","투샷 촬영회"],["ライブ映像作品","라이브 영상"],["MUSIC BANK FES放送","MUSIC BANK FES 방송"],["欧州ツアー","유럽 투어"],["仁川公演","인천 공연"],["東京公演","도쿄 공연"],["神戸公演","고베 공연"],["東京アップグレード","도쿄 업그레이드"],["神戸アップグレード","고베 업그레이드"],["ショーケース","쇼케이스"],["MV公開","MV 공개"]],
+    en:[["日本公式輸入盤","JP Import"],["東京オフラインイベント","Tokyo Offline"],["オフラインイベント","Offline Event"],["2ショット撮影会","2-Shot"],["ライブ映像作品","Live Blu-ray & DVD"],["MUSIC BANK FES放送","MUSIC BANK FES Broadcast"],["欧州ツアー","Europe Tour"],["仁川公演","Incheon"],["東京公演","Tokyo"],["神戸公演","Kobe"],["東京アップグレード","Tokyo Upgrade"],["神戸アップグレード","Kobe Upgrade"],["ショーケース","Showcase"],["MV公開","MV"]],
+    zh:[["日本公式輸入盤","日本引进版"],["東京オフラインイベント","东京线下"],["オフラインイベント","线下活动"],["2ショット撮影会","双人合影"],["ライブ映像作品","现场影像"],["MUSIC BANK FES放送","MUSIC BANK FES播出"],["欧州ツアー","欧洲巡演"],["仁川公演","仁川演出"],["東京公演","东京演出"],["神戸公演","神户演出"],["東京アップグレード","东京升级"],["神戸アップグレード","神户升级"],["ショーケース","Showcase"],["MV公開","MV公开"]]
+  }[LANG]||[];
+  return applyPairs(replaceMemberNames(text),pairs);
+}
+
+
+/* ---------- core ---------- */
+var catMap = {}; DATA.categories.forEach(function(c){catMap[c.id]=c;});
+var MARKER_COLORS = DATA.markerColors || {announce:"#B1BB84",deadline:"#F6C7CE",results:"#F6C7CE"};
+var FILTER_CATS = DATA.categories.filter(function(c){return c.id!=="announce"&&c.id!=="deadline";});
+var MIN = {y:2026,m:9}, MAX = {y:2027,m:3}; /* 2026-10 .. 2027-04 */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function parseD(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function jstTodayKey(){
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function keyOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function today0(){return parseD(jstTodayKey());}
+function daysUntil(d){return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-today0())/86400000);}
+function fmtD(d){
+  var y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate(),wd=DOW[LANG][d.getDay()];
+  if(LANG==="ko")return y+"년 "+m+"월 "+day+"일 ("+wd+")";
+  if(LANG==="en")return wd+", "+MONTHS_EN_SHORT[m-1]+" "+day+", "+y;
+  if(LANG==="zh")return y+"年"+m+"月"+day+"日（周"+wd+"）";
+  return y+"年"+m+"月"+day+"日（"+wd+"）";
+}
+function fmtDS(s){return fmtD(parseD(s));}
+function fmtDT(s){
+  var m=/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(s);
+  if(m)return fmtDS(m[1])+" "+m[2];
+  return fmtD(new Date(s));
+}
+function fmtMonth(y,m){
+  if(LANG==="ko")return y+"년 "+(m+1)+"월";
+  if(LANG==="en")return MONTHS_EN[m]+" "+y;
+  return y+"年"+(m+1)+"月";
+}
+function fmtShortDate(d){
+  var wd=DOW[LANG][d.getDay()];
+  if(LANG==="ko")return (d.getMonth()+1)+"/"+d.getDate()+" ("+wd+")";
+  if(LANG==="en")return MONTHS_EN_SHORT[d.getMonth()]+" "+d.getDate()+" ("+wd+")";
+  if(LANG==="zh")return (d.getMonth()+1)+"/"+d.getDate()+"（周"+wd+"）";
+  return (d.getMonth()+1)+"/"+d.getDate()+"（"+wd+"）";
+}
+var _initMonth=(function(){var p=jstTodayKey().split("-"),y=+p[0],m=+p[1]-1;
+  if(y<MIN.y||(y===MIN.y&&m<MIN.m)){y=MIN.y;m=MIN.m;}
+  if(y>MAX.y||(y===MAX.y&&m>MAX.m)){y=MAX.y;m=MAX.m;}
+  return{y:y,m:m};})();
+var state = {
+  year:_initMonth.y, month:_initMonth.m,
+  view:"cal", range:"month",
+  cats:{}, regions:{JP:true,KR:true,overseas:true,online:true},
+  member:"all", markers:{event:true,announce:false,deadline:false,winners:false},
+  openOnly:false, q:"", expanded:{}, cdIndex:0
+};
+FILTER_CATS.forEach(function(c){state.cats[c.id]=true;});
+var legendOpen=false, currentModal=null;
+
+function normCat(c){return c==="photo"?"twoshot":c;}
+function primaryCat(e){
+  if(e.category)return normCat(e.category);
+  if(e.parts&&e.parts.length)return normCat(e.parts[0].type);
+  return "fanevent";
+}
+function eventCats(e){
+  var set={};
+  if(e.category)set[normCat(e.category)]=true;
+  (e.parts||[]).forEach(function(p){set[normCat(p.type)]=true;});
+  return Object.keys(set);
+}
+function winnersBadge(e){
+  if(!e.parts||!e.parts.length)return "";
+  var known=0,unknown=false,any=false;
+  e.parts.forEach(function(p){
+    if(p.winnersTotal!=null){known+=p.winnersTotal;any=true;}else unknown=true;
+  });
+  if(!any)return t("unknown");
+  return known.toLocaleString()+t("peopleUnit")+(unknown?"+"+t("unknown"):"");
+}
+function chipLabel(e){
+  if(isTravel(e)&&e.chip){
+    var flag=(e.chip.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u)||[""])[0];
+    var arrow=e.chip.indexOf("🛬")>=0?"🛬":"🛫";
+    return arrow+flag+" "+displayTitle(e);
+  }
+  if(e.chip)return chipTextLocalize(e.chip);
+  var EM={fansign:"✍️",videocall:"☎️",unitcall:"☎️",photocall:"🤳☎️",twoshot:"🤳",
+    fanevent:"🎉",concert:"🎙️",festival:"🏆",broadcast:"📺",release:"💿",birthday:"🎂",travel:"🛫",photo:"🤳"};
+  var ems=[];
+  (e.parts||[]).forEach(function(p){var em=EM[p.type];if(em&&ems.indexOf(em)<0)ems.push(em);});
+  if(!ems.length&&e.category&&EM[e.category])ems.push(EM[e.category]);
+  if(e.members&&e.members.length&&e.members.length<MEMBERS.length)
+    ems.push(e.members.map(function(m){return MEMBER_EMOJI[m]||"";}).join(""));
+  var name=displayTitle(e);
+  if(name.length>22)name=name.slice(0,22)+"…";
+  return (ems.join("")?ems.join("")+" ":"")+name;
+}
+function splitChip(label){
+  var gs=graphemes(String(label||"")),emoji="",i=0;
+  while(i<gs.length&&/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/u.test(gs[i])){emoji+=gs[i];i++;}
+  while(i<gs.length&&gs[i]===" ")i++;
+  return{emoji:emoji,name:gs.slice(i).join("").trim()};
+}
+function chipParts(m){
+  if(m.kind==="birthday")return{emoji:"🎂"+(m.b.emoji||MEMBER_EMOJI[m.b.member]||""),
+    name:memberName(m.b.member),tag:"",color:catColor("birthday")};
+  var e=m.e,p=splitChip(chipLabel(e));
+  var tag=m.kind==="announce"?t("announceShort"):m.kind==="deadline"?t("deadlineShort")
+        :m.kind==="winners"?t("resultsShort"):"";
+  var color=m.kind==="announce"?markerColor("announce")
+        :m.kind==="deadline"?markerColor("deadline")
+        :m.kind==="winners"?markerColor("results"):catColor(primaryCat(e));
+  /* travel is emoji only in the calendar; its title stays in the
+     list, the detail sheet and this chip's tooltip / label */
+  var name=isTravel(e)?"":p.name+(m.suffix?" ("+m.suffix+")":"");
+  return{emoji:p.emoji,name:name,tag:tag,color:color};
+}
+function chipInnerHTML(p){
+  return '<span class="chip-top">'
+    +(p.emoji?'<span class="chip-emoji" aria-hidden="true">'+esc(p.emoji)+"</span>":"")
+    +'<span class="chip-bar" style="background:'+p.color+'"></span></span>'
+    +((p.tag||p.name)?'<span class="chip-name">'
+      +(p.tag?'<span class="tag">'+esc(p.tag)+"</span>"+(p.name?" "+esc(p.name):""):esc(p.name))
+      +"</span>":"");
+}
+function entryStatus(e){
+  if(!e.entryStart&&!e.entryEnd)return null;
+  var now=new Date();
+  var s=e.entryStart?new Date(e.entryStart):null,en=e.entryEnd?new Date(e.entryEnd):null;
+  if(s&&now<s)return{k:"before",label:t("beforeStatus")+" ("+fmtDT(e.entryStart)+"–)"};
+  if(en&&now>en)return{k:"closed",label:t("closed")};
+  var left=e.entryEnd?Math.round((parseD(e.entryEnd.slice(0,10))-today0())/86400000):null;
+  return{k:"open",label:t("openStatus")+(left!=null?" · "+(left<=0?t("todayDeadline"):t("entryDays",{n:left})):"")};
+}
+function matches(e){
+  var cats=eventCats(e);
+  if(cats.length&&!cats.some(function(c){return state.cats[c];}))return false;
+  if(e.region&&!state.regions[e.region])return false;
+  if(state.member!=="all"){
+    var ms=e.members;
+    if(ms&&ms.length&&ms.indexOf(state.member)<0)return false;
+  }
+  if(state.openOnly){var st=entryStatus(e);if(!st||st.k!=="open")return false;}
+  if(state.q){
+    var memberNames=(e.members||[]).map(function(m){
+      var i=MEMBERS.indexOf(m);
+      return i>=0?MEMBER_NAMES.ja[i]+" "+MEMBER_NAMES.ko[i]+" "+MEMBER_NAMES.en[i]+" "+MEMBER_NAMES.zh[i]:m;
+    }).join(" ");
+    var hay=[e.title,displayTitle(e),detailTitle(e),e.titleJa||"",e.store||"",localizeStore(e.store),
+      e.album||"",localizeAlbum(e.album),e.location||"",localizeLocation(e.location),
+      e.notes||"",localizeNotes(e.notes),e.relatedEvent||"",localizeRelated(e.relatedEvent),
+      e.chip||"",chipLabel(e),
+      (e.sources||[]).map(function(s){return s.name;}).join(" "),
+      (e.members||[]).join(" "),(e.members||[]).map(memberName).join(" "),memberNames,
+      cats.map(catLabel).join(" "),cats.map(function(c){return CAT_LABELS[c]?CAT_LABELS[c].ja:"";}).join(" "),
+      e.region?regionLabel(e.region):"",
+      (e.parts||[]).map(function(p){return p.label+" "+partLabel(p)+" "+(p.units||[]).join(" ")+" "+(p.units||[]).map(emojiMembers).join(" ");}).join(" ")
+    ].join(" ").toLowerCase();
+    if(hay.indexOf(state.q.toLowerCase())<0)return false;
+  }
+  return true;
+}
+function buildMarkers(){
+  var out=[];
+  DATA.events.filter(matches).forEach(function(e){
+    if(state.markers.event){
+      var start=parseD(e.date),end=e.endDate?parseD(e.endDate):start;
+      var span=Math.round((end-start)/86400000);
+      if(span<=4){for(var i=0;i<=span;i++){var d=new Date(start);d.setDate(d.getDate()+i);
+        out.push({key:keyOf(d),kind:"event",e:e});}}
+      else{out.push({key:keyOf(start),kind:"event",e:e,suffix:t("starts")});
+           out.push({key:keyOf(end),kind:"event",e:e,suffix:t("ends")});}
+    }
+    if(state.markers.announce&&e.announceDate)out.push({key:e.announceDate,kind:"announce",e:e});
+    if(state.markers.deadline&&e.entryEnd)out.push({key:e.entryEnd.slice(0,10),kind:"deadline",e:e});
+    if(state.markers.winners&&e.winnersAnnounceDate)out.push({key:e.winnersAnnounceDate,kind:"winners",e:e});
+  });
+  if(state.markers.event&&state.cats.birthday&&!state.openOnly){
+    DATA.birthdays.forEach(function(b){
+      if(state.member!=="all"&&state.member!==b.member)return;
+      if(state.q){
+        var hay=(b.member+" "+memberName(b.member)+" "+t("birthday")+" 誕生日 생일 Birthday 生日").toLowerCase();
+        if(hay.indexOf(state.q.toLowerCase())<0)return;
+      }
+      [2026,2027].forEach(function(y){out.push({key:y+"-"+b.date,kind:"birthday",b:b});});
+    });
+  }
+  var order={event:0,birthday:1,announce:2,deadline:3,winners:4};
+  out.sort(function(a,b){return order[a.kind]-order[b.kind];});
+  return out;
+}
+function chipHTML(m){
+  var p=chipParts(m);
+  if(m.kind==="birthday"){
+    var label=p.name+" "+t("birthday");
+    return '<button class="chip" data-birthday="'+esc(m.b.member)+'" title="'+esc(label)
+      +'" aria-label="'+esc(label)+'">'+chipInnerHTML(p)+"</button>";
+  }
+  var e=m.e,cls=m.kind==="event"?"chip":"chip "+m.kind;
+  return '<button class="'+cls+'" data-id="'+e.id+'" title="'+esc(displayTitle(e))
+    +'" aria-label="'+esc(displayTitle(e))+'">'+chipInnerHTML(p)+"</button>";
+}
+function renderCalendar(){
+  var y=state.year,m=state.month;
+  var first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
+  var markers=buildMarkers(),byKey={};
+  markers.forEach(function(mk){(byKey[mk.key]=byKey[mk.key]||[]).push(mk);});
+  var monthCount=DATA.events.filter(matches).filter(function(e){
+    var d=parseD(e.date);return d.getFullYear()===y&&d.getMonth()===m;}).length;
+  $("monthTitle").innerHTML=esc(fmtMonth(y,m))+"<small>"+esc(t("monthCount",{n:monthCount}))+"</small>";
+  $("prevM").disabled=(y===MIN.y&&m===MIN.m);
+  $("nextM").disabled=(y===MAX.y&&m===MAX.m);
+  var html="",todayKey=keyOf(today0());
+  for(var i=0;i<42;i++){
+    var d=new Date(start);d.setDate(start.getDate()+i);
+    var k=keyOf(d),inMonth=d.getMonth()===m;
+    if(i>=35&&d.getMonth()!==m&&d.getDay()===0)break;
+    var list=byKey[k]||[];
+    var expanded=state.expanded[k];
+    var shown=expanded?list:list.slice(0,3);
+    var jpDay=list.some(function(mk){return mk.kind==="event"&&mk.e&&mk.e.jpOfflineDay;});
+    html+='<div class="cell'+(inMonth?"":" out")+(k===todayKey?" today":"")+'">'
+      +'<div class="drow"><div class="dnum">'+d.getDate()+"</div>"
+      +(jpDay?'<span class="jp-mark" title="'+esc(t("jpOffline"))+'" aria-label="'+esc(t("jpOffline"))+'">💝</span>':"")
+      +"</div>"+shown.map(chipHTML).join("");
+    if(list.length>3)
+      html+='<button class="more" data-expand="'+k+'">'+esc(expanded?t("close"):t("more",{n:list.length-3}))+"</button>";
+    html+="</div>";
+  }
+  $("grid").innerHTML=html;
+  fitChipEmoji();
+}
+/* every chip name uses the same font size: a name that does not
+   fit wraps to a second line (a long word such as MAKESTAR breaks
+   by character) and anything beyond two lines ends in "…" via
+   line-clamp. Only the emoji row may shrink, so a wide emoji run
+   still leaves room for the colour line. */
+function fitChipEmoji(){
+  var chips=$("grid").querySelectorAll(".chip");
+  Array.prototype.forEach.call(chips,function(chip){
+    var cs=window.getComputedStyle(chip);
+    var base=parseFloat(cs.fontSize)||11;
+    var avail=chip.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    if(avail<=0)return;
+    var emojiEl=chip.querySelector(".chip-emoji");
+    if(emojiEl){
+      var ew=emojiEl.getBoundingClientRect().width;
+      var room=avail-14; /* gap + a stub of the colour line */
+      if(ew>room&&ew>0){
+        var es=parseFloat(window.getComputedStyle(emojiEl).fontSize)||base;
+        emojiEl.style.fontSize=Math.max(6,Math.floor(es*room/ew*4)/4)+"px";
+      }
+    }
+  });
+}
+function listRowHTML(m){
+  if(m.kind==="birthday"){
+    var bd=m.key?parseD(m.key):null;
+    return '<button class="lrow" data-birthday="'+esc(m.b.member)+'">'
+      +(bd?'<span class="ldate">'+esc(fmtShortDate(bd))+"</span>":"")
+      +'<span class="dot" style="background:'+catColor("birthday")+'"></span>'
+      +'<span class="lmain"><span class="lt">'+esc("🎂"+(m.b.emoji||MEMBER_EMOJI[m.b.member]||"")+" "+memberName(m.b.member))+" "+esc(t("birthday"))+"</span>"
+      +'<div class="lm">'+esc(t("anniversaryYearly"))+"</div></span><span class=\"arrow\">→</span></button>";
+  }
+  var e=m.e,color=catColor(primaryCat(e));
+  if(m.kind==="announce")color=markerColor("announce");
+  else if(m.kind==="deadline")color=markerColor("deadline");
+  else if(m.kind==="winners")color=markerColor("results");
+  var tag=m.kind==="announce"?'<span class="kindtag announce">'+esc(t("announceShort"))+"</span>"
+        :m.kind==="deadline"?'<span class="kindtag deadline">'+esc(t("deadlineShort"))+"</span>"
+        :m.kind==="winners"?'<span class="kindtag winners">'+esc(t("resultsShort"))+"</span>":"";
+  var meta=[];
+  if(m.kind==="deadline"&&e.entryEnd)meta.push(t("deadlineOn",{date:fmtDT(e.entryEnd)+" KST"}));
+  else if(m.kind==="announce")meta.push(t("eventOn",{date:fmtDS(e.date)}));
+  else{
+    if(e.time)meta.push(e.time);
+    if(e.location)meta.push(localizeLocation(e.location));
+    else if(e.album&&displayTitle(e)===e.store)meta.push(localizeAlbum(e.album));
+    var st=entryStatus(e);
+    if(st&&st.k==="open")meta.push(st.label);
+  }
+  var rd=parseD(m.key||e.date);
+  return '<button class="lrow" data-id="'+e.id+'">'
+    +'<span class="ldate">'+esc(fmtShortDate(rd))+"</span>"
+    +'<span class="dot" style="background:'+color+'"></span>'
+    +'<span class="lmain"><span class="lt">'+tag+esc(displayTitle(e))+"</span>"
+    +(meta.length?'<div class="lm">'+esc(meta.join(" · "))+"</div>":"")
+    +'</span><span class="arrow">→</span></button>';
+}
+function renderList(){
+  var markers=buildMarkers(),today=today0();
+  var from,to;
+  if(state.range==="month"){from=new Date(state.year,state.month,1);to=new Date(state.year,state.month+1,0);}
+  else if(state.range==="week"){from=today;to=new Date(today);to.setDate(to.getDate()+6);}
+  else{from=today;to=new Date(2027,11,31);}
+  var inRange=markers.filter(function(mk){
+    var d=parseD(mk.key);return d>=from&&d<=to;});
+  inRange.sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:0;});
+  if(!inRange.length){$("listView").innerHTML='<div class="empty">'+esc(t("emptyRange"))+"</div>";return;}
+  var html="",cur="";
+  inRange.forEach(function(mk){
+    if(mk.key!==cur){cur=mk.key;var d=parseD(cur);
+      var jpDay=inRange.some(function(x){return x.key===cur&&x.kind==="event"&&x.e&&x.e.jpOfflineDay;});
+      html+='<div class="listgroup"><h3>'+esc(fmtD(d))
+        +(jpDay?'<span class="jp-day-label">💝 '+esc(t("jpOffline"))+"</span>":"")+"</h3></div>";}
+    html+=listRowHTML(mk);
+  });
+  $("listView").innerHTML=html;
+}
+function renderSearch(){
+  var box=$("searchRes");
+  if(!state.q){box.innerHTML="";return;}
+  var hits=DATA.events.filter(matches).sort(function(a,b){return a.date<b.date?-1:1;});
+  if(!hits.length){box.innerHTML='<div class="empty">'+esc(t("noSearch",{q:state.q}))+"</div>";return;}
+  box.innerHTML='<div class="cd-label" style="margin:6px 0 8px">'+esc(t("searchResults",{n:hits.length}))+"</div>"
+    +hits.map(function(e){
+      var d=parseD(e.date);
+      return '<div style="display:flex;gap:8px;align-items:stretch">'
+        +'<div style="flex:1;min-width:0">'+listRowHTML({kind:"event",e:e})+"</div>"
+        +'<button class="btn jump" data-jump="'+d.getFullYear()+"-"+d.getMonth()+'">'
+        +esc(t("jumpMonth",{month:fmtMonth(d.getFullYear(),d.getMonth())}))+"</button></div>";
+    }).join("");
+}
+function renderCountdown(){
+  var today=today0(),tk=keyOf(today),now=new Date();
+  /* Paging is by day, not by event: every main event on the shown day
+     is stacked as its own card, and 前へ / 次へ move between days that
+     have events. Every deadline closing today is listed under the
+     card, otherwise the single next deadline is shown. */
+  var upcoming=DATA.events.filter(function(e){return !isTravel(e)&&parseD(e.endDate||e.date)>=today;})
+    .sort(function(a,b){return a.date<b.date?-1:1;});
+  var dlToday=DATA.events.filter(function(e){
+    return e.entryEnd&&e.entryEnd.slice(0,10)===tk;})
+    .sort(function(a,b){return new Date(a.entryEnd)-new Date(b.entryEnd);});
+  var deadlines=DATA.events.filter(function(x){return x.entryEnd&&new Date(x.entryEnd)>=now;})
+    .sort(function(a,b){return new Date(a.entryEnd)-new Date(b.entryEnd);});
+  function deadlineLine(x,isToday){
+    var time=/T(\d{2}:\d{2})/.exec(x.entryEnd),tag,when;
+    if(isToday){
+      tag=t("todayDeadline");
+      when=(time?time[1]+" KST":fmtDT(x.entryEnd)+" KST")
+        +(new Date(x.entryEnd)<now?" · "+t("closed"):"");
+    }else{
+      var l=Math.round((parseD(x.entryEnd.slice(0,10))-today)/86400000);
+      tag=t("nextDeadline");
+      when=fmtDT(x.entryEnd)+" KST · "+t("inDays",{n:l});
+    }
+    return '<button class="cd-deadline" data-id="'+x.id+'">'
+      +'<span class="cd-dl-tag">'+esc(tag)+"</span>"+esc(displayTitle(x))
+      +' <span class="cd-dl-time">'+esc(when)+"</span></button>";
+  }
+  var dlHTML=dlToday.length
+    ?'<div class="cd-deadlines">'+dlToday.map(function(x){return deadlineLine(x,true);}).join("")+"</div>"
+    :(deadlines.length?'<div class="cd-deadlines">'+deadlineLine(deadlines[0],false)+"</div>":"");
+  var box=$("countdown");
+  if(!upcoming.length){
+    box.innerHTML='<div class="cd"><div class="cd-main"><div class="cd-label">'+esc(t("nextEvent"))+"</div>"
+      +'<div class="cd-title">'+esc(t("endedTitle"))+"</div>"
+      +'<div class="cd-sub">'+esc(t("detailNote"))+"</div></div>"+dlHTML+"</div>";
+    return;
+  }
+  var days=[],byDay={};
+  upcoming.forEach(function(e){
+    if(!byDay[e.date]){byDay[e.date]=[];days.push(e.date);}
+    byDay[e.date].push(e);
+  });
+  if(state.cdIndex>=days.length)state.cdIndex=days.length-1;
+  if(state.cdIndex<0)state.cdIndex=0;
+  var dayKey=days[state.cdIndex],d=parseD(dayKey),left=daysUntil(d);
+  var ongoing=left<0;
+  var cards=byDay[dayKey].map(function(e){
+    return '<div class="cd-event"><div class="cd-title" data-id="'+e.id+'" role="button" tabindex="0">'
+      +esc(displayTitle(e))+"</div>"
+      +'<div class="cd-sub">'+esc(fmtDS(e.date)+(e.endDate?" – "+fmtDS(e.endDate):"")+(e.time?" · "+e.time:"")
+        +(e.location?" · "+localizeLocation(e.location):""))+"</div></div>";
+  }).join("");
+  box.innerHTML='<div class="cd"><div class="cd-head"><div class="cd-days"><b>'+esc(ongoing?t("ongoing"):left===0?t("todayWord"):String(left))+"</b><span>"
+    +esc(ongoing||left===0?t("eventDayWord"):t("daysLater"))+"</span></div>"
+    +'<div class="cd-nav"><button class="btn" id="cdPrev"'+(state.cdIndex===0?" disabled":"")+">"+esc(t("prev"))+"</button>"
+    +'<button class="btn" id="cdNext"'+(state.cdIndex>=days.length-1?" disabled":"")+">"+esc(t("next"))+"</button></div></div>"
+    +'<div class="cd-main"><div class="cd-label">'+esc(t("nextEvent"))+" "+(state.cdIndex+1)+" / "+days.length+"</div>"
+    +'<div class="cd-events">'+cards+"</div></div>"+dlHTML+"</div>";
+  $("cdPrev").onclick=function(){if(state.cdIndex>0){state.cdIndex--;renderCountdown();}};
+  $("cdNext").onclick=function(){if(state.cdIndex<days.length-1){state.cdIndex++;renderCountdown();}};
+}
+function renderSideLists(){
+  var now=new Date();
+  var open=DATA.events.filter(function(e){return e.entryEnd&&new Date(e.entryEnd)>=now;})
+    .sort(function(a,b){return new Date(a.entryEnd)-new Date(b.entryEnd);});
+  $("openList").innerHTML=open.length?open.map(function(e){
+    var st=entryStatus(e);
+    var dd=parseD(e.entryEnd.slice(0,10));
+    return '<button class="lrow" data-id="'+e.id+'">'
+      +'<span class="ldate">'+esc(fmtShortDate(dd))+"<br>"+esc(t("deadlineShort"))+"</span>"
+      +'<span class="dot" style="background:var(--marker-deadline)"></span>'
+      +'<span class="lmain"><span class="lt">'+esc(displayTitle(e))+'</span><div class="lm">'
+      +esc((e.entryStart?fmtDT(e.entryStart)+" – ":"")+fmtDT(e.entryEnd)+" KST")
+      +(st?" · <b>"+esc(st.label)+"</b>":"")+"</div></span>"
+      +'<span class="arrow">→</span></button>';
+  }).join(""):'<div class="empty">'+esc(t("emptyOpen"))+"</div>";
+
+  var today=today0();
+  var up=DATA.events.filter(function(e){return !isTravel(e)&&parseD(e.endDate||e.date)>=today;})
+    .sort(function(a,b){return a.date<b.date?-1:1;}).slice(0,10);
+  $("upcomingList").innerHTML=up.length?up.map(function(e){
+    var d=parseD(e.date),left=daysUntil(d);
+    return '<button class="lrow" data-id="'+e.id+'">'
+      +'<span class="ldate">'+esc(fmtShortDate(d))+"</span>"
+      +'<span class="dot" style="background:'+catColor(primaryCat(e))+'"></span>'
+      +'<span class="lmain"><span class="lt">'+esc(displayTitle(e))+"</span>"
+      +'<div class="lm">'+esc(fmtDS(e.date)+(e.endDate?" – "+fmtDS(e.endDate):"")+(e.time?" · "+e.time:"")
+        +(e.location?" · "+localizeLocation(e.location):"")
+        +" · "+(left<=0?t("ongoing"):t("inDays",{n:left})))+"</div></span>"
+      +'<span class="arrow">→</span></button>';
+  }).join(""):'<div class="empty">'+esc(t("emptyUpcoming"))+"</div>";
+
+  var openCount=DATA.events.filter(function(e){var s=entryStatus(e);return s&&s.k==="open";}).length;
+  $("statUpdated").innerHTML="<b>"+esc(t("updated",{date:fmtDS(DATA.lastUpdated||"2026-12-20")}))+"</b>";
+  $("statCount").textContent=t("eventsCount",{n:DATA.events.length});
+  $("statOpen").textContent=t("openCount",{n:openCount});
+}
+function renderOfficialLinks(){
+  $("officialLinks").innerHTML=(DATA.officialLinks||[]).map(function(s){
+    return '<a class="official-link" href="'+esc(s.url)+'" target="_blank" rel="noopener"><span>'
+      +esc(s.name)+'</span><span class="arrow" aria-hidden="true">→</span></a>';
+  }).join("");
+}
+
+
+/* ---------- detail modal ---------- */
+var lastFocused=null;
+function rememberFocus(){if(document.activeElement&&document.activeElement!==document.body)lastFocused=document.activeElement;}
+function restoreFocus(){if(lastFocused&&document.contains(lastFocused))lastFocused.focus();lastFocused=null;}
+function trapTab(ev,box){
+  if(ev.key!=="Tab")return;
+  var f=box.querySelectorAll('button,a[href],input,[tabindex]:not([tabindex="-1"])');
+  f=Array.prototype.filter.call(f,function(x){return !x.disabled&&x.offsetParent!==null;});
+  if(!f.length)return;
+  var first=f[0],last=f[f.length-1];
+  if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}
+  else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}
+}
+function openEvent(id){
+  rememberFocus();
+  var e=DATA.events.filter(function(x){return x.id===id;})[0];
+  if(!e)return;
+  currentModal={type:"event",id:id};
+  var cats=eventCats(e);
+  var badges=cats.map(function(c){
+    return '<span class="badge2"><span class="dot" style="background:'+catColor(c)+'"></span>'+esc(catLabel(c))+"</span>";
+  }).join("")+(e.region?'<span class="badge2">'+esc(regionLabel(e.region))+"</span>":"")
+    +(e.store?'<span class="badge2">'+esc(localizeStore(e.store))+"</span>":"");
+  var st=entryStatus(e);
+  var rows="";
+  function row(k,v){if(v)rows+="<dt>"+esc(k)+"</dt><dd>"+v+"</dd>";}
+  row(t("dateLabel"),esc(fmtDS(e.date)+(e.endDate?" – "+fmtDS(e.endDate):"")+(e.time?" · "+e.time:"")));
+  if(e.announceDate)row(t("announceDate"),esc(fmtDS(e.announceDate))
+    +(e.announceDateEstimated?' <span class="note">('+esc(t("announceEstimated"))+")</span>":""));
+  if(e.entryStart||e.entryEnd)row(t("entryPeriod"),
+    esc((e.entryStart?fmtDT(e.entryStart):"")+" – "+(e.entryEnd?fmtDT(e.entryEnd):""))
+    +(st?' <span class="'+(st.k==="open"?"open-tag":"closed-tag")+'">'+esc(st.label)+"</span>":""));
+  if(e.winnersAnnounceDate)row(t("winnersAnnounce"),esc(fmtDS(e.winnersAnnounceDate)));
+  row(t("store"),e.store?esc(localizeStore(e.store)):"");
+  row(t("album"),e.album?esc(localizeAlbum(e.album)):"");
+  row(t("location"),e.location?esc(localizeLocation(e.location)):"");
+  row(t("members"),e.members&&e.members.length?esc(e.members.map(memberLabel).join(" · ")):"");
+  row(t("related"),e.relatedEvent?esc(localizeRelated(e.relatedEvent)):"");
+  row(t("notes"),e.notes?'<span class="note">'+esc(localizeNotes(e.notes))+"</span>":"");
+  row(t("lastChecked"),e.lastChecked?esc(fmtDS(e.lastChecked)):"");
+
+  var parts="";
+  if(e.parts&&e.parts.length){
+    parts='<h3 class="parts-title">'+esc(t("winners"))+"</h3>"
+      +'<table class="parts"><tr><th>'+esc(t("partType"))+"</th><th>"+esc(t("total"))+"</th><th>"+esc(t("breakdown"))+"</th></tr>"
+      +e.parts.map(function(p){
+        return "<tr><td>"+esc(partLabel(p))
+          +(p.units?'<div class="note">'+esc(t("units"))+": "+esc(p.units.map(emojiMembers).join(" / "))+"</div>":"")
+          +'</td><td class="num">'+esc(p.winnersTotal!=null?p.winnersTotal.toLocaleString()+t("peopleUnit"):t("unknown"))+"</td>"
+          +"<td>"+esc(winnersPerLabel(p.winnersPer))+"</td></tr>";
+      }).join("")+"</table>";
+  }
+  var bonus=e.bonusDraw?'<div class="bonus"><b>'+esc(t("bonus"))+"</b><br>"+esc(localizeBonus(e.bonusDraw))+"</div>":"";
+  var OFFICIAL_HOSTS=["ateez-official.jp","ateez.kqent.com","kgma-is.com","www.melon.com","news.hulu.jp","store-annex.universal-music.co.jp","www.universal-music.co.jp","www.asiaartistawards.com","www.makestar.com","hellolive.tv","cdn.wowow.co.jp","www.ldlcarena.com"];
+  function srcLabel(url){
+    if(url.indexOf("youtube.com")>=0)return t("video");
+    if(url.indexOf("x.com/")>=0)return t("xPost");
+    if(OFFICIAL_HOSTS.some(function(host){return url.indexOf("://"+host)>=0;}))return t("officialNotice");
+    return t("sourcePage");
+  }
+  var seenUrls={},srcBtn="";
+  function srcLink(url,label,gold){
+    if(!url||seenUrls[url])return "";
+    seenUrls[url]=true;
+    return '<a class="btn'+(gold?" gold":"")+'" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+"</a>";
+  }
+  if(e.tweetUrl)srcBtn+=srcLink(e.tweetUrl,t("xPost"),true);
+  if(e.sourceUrl)srcBtn+=srcLink(e.sourceUrl,srcLabel(e.sourceUrl),!srcBtn);
+  if(e.sources&&e.sources.length){
+    srcBtn+=e.sources.map(function(s){return srcLink(s.url,s.name+" →",false);}).join("");
+  }
+  if(e.officialUrl&&e.officialUrl!==e.sourceUrl&&e.officialUrl!==e.tweetUrl)
+    srcBtn+=srcLink(e.officialUrl,t("officialCalendar"),false);
+  var buyBtn=e.purchaseUrl&&e.purchaseUrl!==e.sourceUrl&&e.purchaseUrl!==e.tweetUrl
+    ?'<a class="btn primary" href="'+esc(e.purchaseUrl)+'" target="_blank" rel="noopener">'+esc(t("buyApply"))+"</a>":"";
+
+  $("sheet").innerHTML='<button class="close" id="closeBtn" aria-label="'+esc(t("close"))+'">✕</button>'
+    +'<div class="badges">'+badges+"</div><h2>"+esc(detailTitle(e))+"</h2>"
+    +(LANG==="ja"&&e.titleJa?'<p class="title-ja">'+esc(e.titleJa)+"</p>":"")
+    +'<dl class="kv">'+rows+"</dl>"+parts+bonus
+    +'<div class="actions">'+srcBtn+buyBtn
+    +'<button class="btn" id="icsBtn">'+esc(t("addCalendar"))+"</button></div>"
+    +'<p class="note" style="margin-top:12px">'+esc(isTravel(e)?t("travelNote"):t("detailNote"))+"</p>";
+  $("backdrop").classList.add("open");
+  $("closeBtn").onclick=closeModal;
+  $("icsBtn").onclick=function(){downloadICS(e);};
+  $("closeBtn").focus();
+}
+function openBirthday(member){
+  rememberFocus();
+  var b=DATA.birthdays.filter(function(x){return x.member===member;})[0];
+  if(!b)return;
+  currentModal={type:"birthday",member:member};
+  var p=b.date.split("-");
+  var d=new Date(2026,+p[0]-1,+p[1]);
+  var dateStr=LANG==="en"?MONTHS_EN_SHORT[+p[0]-1]+" "+(+p[1])
+    :LANG==="ko"?(+p[0])+"월 "+(+p[1])+"일":(+p[0])+"月"+(+p[1])+"日";
+  $("sheet").innerHTML='<button class="close" id="closeBtn" aria-label="'+esc(t("close"))+'">✕</button>'
+    +'<div class="badges"><span class="badge2"><span class="dot" style="background:'+catColor("birthday")+'"></span>'+esc(catLabel("birthday"))+"</span></div>"
+    +"<h2>"+esc(memberLabel(member))+" "+esc(t("birthday"))+"</h2>"
+    +'<dl class="kv"><dt>'+esc(t("dateLabel"))+"</dt><dd>"+esc(t("everyYear",{date:dateStr}))+"</dd></dl>"
+    +'<p class="note">'+esc(t("birthdayNote"))+"</p>";
+  $("backdrop").classList.add("open");
+  $("closeBtn").onclick=closeModal;
+  $("closeBtn").focus();
+}
+function closeModal(){
+  if(!$("backdrop").classList.contains("open"))return;
+  $("backdrop").classList.remove("open");currentModal=null;restoreFocus();
+}
+$("backdrop").addEventListener("click",function(ev){if(ev.target===this)closeModal();});
+$("backdrop").addEventListener("keydown",function(ev){trapTab(ev,this);});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"){closeModal();closeImageModal();}
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.classList&&ev.target.classList.contains("cd-title")){
+    ev.preventDefault();openEvent(ev.target.getAttribute("data-id"));
+  }
+});
+function downloadICS(e){
+  function dt(s){return s.replace(/-/g,"");}
+  function escICS(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+  function fold(line){
+    var out=[],cur="",bytes=0;
+    Array.from(line).forEach(function(ch){
+      var b=ch.codePointAt(0)<128?1:ch.codePointAt(0)<2048?2:ch.codePointAt(0)<65536?3:4;
+      if(bytes+b>73){out.push(cur);cur=" "+ch;bytes=1+b;}
+      else{cur+=ch;bytes+=b;}
+    });
+    out.push(cur);return out.join("\r\n");
+  }
+  var desc=[e.store?t("store")+": "+localizeStore(e.store):"",e.album?t("album")+": "+localizeAlbum(e.album):"",
+    e.entryEnd?t("deadlineFull")+": "+fmtDT(e.entryEnd)+" KST":"",
+    winnersBadge(e)?t("winners")+": "+winnersBadge(e):"",
+    e.relatedEvent?t("related")+": "+localizeRelated(e.relatedEvent):"",
+    e.notes?t("notes")+": "+localizeNotes(e.notes):"",
+    (e.sources||[]).map(function(s){return t("sources")+": "+s.name+" "+s.url;}).join("\n"),
+    e.tweetUrl?t("xPost").replace(" →","")+": "+e.tweetUrl:"",
+    e.sourceUrl&&e.sourceUrl!==e.tweetUrl?t("sources")+": "+e.sourceUrl:""].filter(Boolean).join("\n");
+  var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ATEEZ fan calendar//"+LANG.toUpperCase(),"BEGIN:VEVENT",
+    "UID:"+e.id+"@ateez-fan-calendar",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")];
+  var tm=e.time?/(\d{1,2}):(\d{2})(?:\s*[-〜~]\s*(\d{1,2}):(\d{2}))?/.exec(e.time):null;
+  if(tm){
+    var sh=String(+tm[1]).padStart(2,"0"),sm=tm[2];
+    var eh=tm[3]?String(+tm[3]).padStart(2,"0"):String((+tm[1]+1)%24).padStart(2,"0"),em=tm[4]||sm;
+    var endKey=e.endDate||e.date;
+    if(!tm[3]&&+tm[1]===23){var nd=parseD(endKey);nd.setDate(nd.getDate()+1);endKey=keyOf(nd);}
+    lines.push("DTSTART;TZID=Asia/Tokyo:"+dt(e.date)+"T"+sh+sm+"00",
+               "DTEND;TZID=Asia/Tokyo:"+dt(endKey)+"T"+eh+em+"00");
+  }else{
+    var endD=parseD(e.endDate||e.date);endD.setDate(endD.getDate()+1);
+    lines.push("DTSTART;VALUE=DATE:"+dt(e.date),"DTEND;VALUE=DATE:"+dt(keyOf(endD)));
+  }
+  lines.push("SUMMARY:"+escICS(displayTitle(e)));
+  if(e.location)lines.push("LOCATION:"+escICS(localizeLocation(e.location)));
+  if(desc)lines.push("DESCRIPTION:"+escICS(desc));
+  lines.push("END:VEVENT","END:VCALENDAR");
+  var ics=lines.map(fold).join("\r\n")+"\r\n";
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download=e.id+".ics";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function renderLegend(){
+  var items=(DATA.legend||[]).map(function(l){
+    return '<span class="li"><span class="em">'+esc(l.emoji)+"</span>"+esc(legendLabel(l.label))+"</span>";
+  }).join("");
+  var memberItems=MEMBERS.map(function(m){
+    return '<span class="li"><span class="em">'+esc(MEMBER_EMOJI[m]||"")+"</span>"+esc(memberName(m))+"</span>";
+  }).join("");
+  $("legendBox").innerHTML='<button class="legend-toggle" id="legendToggle" aria-expanded="'+legendOpen+'" aria-controls="legendBody">'
+    +"<span>"+esc(t("legend"))+'</span><span class="chev" id="legendChev">'
+    +(legendOpen?"− "+esc(t("closeLegend")):"＋ "+esc(t("openLegend")))+"</span></button>"
+    +'<div class="legend-body" id="legendBody"'+(legendOpen?"":" hidden")+">"
+    +'<div class="legend-grid">'+items+"</div>"
+    +'<div class="legend-title" style="margin-top:14px">'+esc(t("member"))+"</div>"
+    +'<div class="legend-grid">'+memberItems+"</div>"
+    +'<div class="marker-legend"><span class="sw"></span>'+esc(t("eventDayWord"))
+    +' <span class="sw announce"></span>'+esc(t("announceDate"))
+    +' <span class="sw deadline"></span>'+esc(t("deadlineFull"))
+    +' <span class="sw winners"></span>'+esc(t("resultsFull"))
+    +" · "+esc(t("legendNote"))+"</div></div>";
+  $("legendToggle").onclick=function(){
+    legendOpen=!legendOpen;
+    $("legendBody").hidden=!legendOpen;
+    this.setAttribute("aria-expanded",legendOpen);
+    $("legendChev").textContent=legendOpen?"− "+t("closeLegend"):"＋ "+t("openLegend");
+  };
+}
+
+/* ---------- controls ---------- */
+function pill(label,pressed,onclick,dotColor){
+  var b=document.createElement("button");
+  b.className="pill";b.setAttribute("aria-pressed",pressed?"true":"false");
+  b.innerHTML=(dotColor?'<span class="dot" style="background:'+dotColor+'"></span>':"")+esc(label);
+  b.onclick=function(){onclick(b);};
+  return b;
+}
+function clearRow(id){
+  var row=$(id);
+  Array.prototype.slice.call(row.children).forEach(function(ch){
+    if(!ch.classList.contains("ctrl-label"))row.removeChild(ch);
+  });
+}
+function buildControls(){
+  ["catRow","regionRow","memberRow","markerRow"].forEach(clearRow);
+  var CAT_EM={fansign:"✍️ ",videocall:"☎️ ",unitcall:"☎️ ",photocall:"🤳☎️ ",twoshot:"🤳 ",
+    fanevent:"🎉 ",concert:"🎙️ ",festival:"🏆🪩 ",broadcast:"📺 ",release:"💿 ",birthday:"🎂 ",travel:"🛫🛬 "};
+  var groupedIds={};
+  (DATA.categoryGroups||[]).forEach(function(g){
+    g.ids.forEach(function(id){groupedIds[id]=true;});
+    var pressed=g.ids.every(function(id){return state.cats[id];});
+    $("catRow").appendChild(pill("✍️☎️🤳 "+t("groupFansign"),pressed,function(b){
+      var next=!g.ids.every(function(id){return state.cats[id];});
+      g.ids.forEach(function(id){state.cats[id]=next;});
+      b.setAttribute("aria-pressed",next);render();
+    },catColor("fansign")));
+  });
+  FILTER_CATS.filter(function(c){return !groupedIds[c.id];}).forEach(function(c){
+    $("catRow").appendChild(pill((CAT_EM[c.id]||"")+catLabel(c.id),!!state.cats[c.id],function(b){
+      state.cats[c.id]=!state.cats[c.id];
+      b.setAttribute("aria-pressed",state.cats[c.id]);render();
+    },catColor(c.id)));
+  });
+  Object.keys(REGION_LABELS).forEach(function(r){
+    $("regionRow").appendChild(pill(regionLabel(r),!!state.regions[r],function(b){
+      state.regions[r]=!state.regions[r];
+      b.setAttribute("aria-pressed",state.regions[r]);render();
+    }));
+  });
+  ["all"].concat(MEMBERS).forEach(function(m){
+    var b=pill(m==="all"?t("allMembers"):memberLabel(m),state.member===m,function(){
+      state.member=m;
+      Array.prototype.forEach.call($("memberRow").querySelectorAll(".pill"),function(x){
+        x.setAttribute("aria-pressed",x.getAttribute("data-member")===m);});
+      render();
+    });
+    b.setAttribute("data-member",m);
+    $("memberRow").appendChild(b);
+  });
+  [["announce",t("announceDate"),markerColor("announce")],["deadline",t("deadlineFull"),markerColor("deadline")],
+   ["winners",t("resultsFull"),markerColor("results")]].forEach(function(pair){
+    $("markerRow").appendChild(pill(pair[1],!!state.markers[pair[0]],function(b){
+      state.markers[pair[0]]=!state.markers[pair[0]];
+      b.setAttribute("aria-pressed",state.markers[pair[0]]);render();
+    },pair[2]));
+  });
+}
+function render(){
+  $("calView").hidden=state.view!=="cal";
+  $("listView").hidden=state.view!=="list";
+  $("rangeSeg").hidden=state.view!=="list";
+  $("viewCal").setAttribute("aria-pressed",state.view==="cal");
+  $("viewList").setAttribute("aria-pressed",state.view==="list");
+  Array.prototype.forEach.call($("rangeSeg").querySelectorAll("button"),function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-range")===state.range);});
+  $("openOnly").setAttribute("aria-pressed",state.openOnly);
+  renderCalendar();
+  if(state.view==="list")renderList();
+  renderSearch();
+}
+function fadeCal(){var v=state.view==="cal"?$("calView"):$("listView");
+  v.classList.remove("fade");void v.offsetWidth;v.classList.add("fade");}
+$("prevM").onclick=function(){state.month--;if(state.month<0){state.month=11;state.year--;}render();fadeCal();};
+$("nextM").onclick=function(){state.month++;if(state.month>11){state.month=0;state.year++;}render();fadeCal();};
+$("thisM").onclick=function(){
+  var p=jstTodayKey().split("-"),y=+p[0],m=+p[1]-1;
+  if(y<MIN.y||(y===MIN.y&&m<MIN.m)){y=MIN.y;m=MIN.m;}
+  if(y>MAX.y||(y===MAX.y&&m>MAX.m)){y=MAX.y;m=MAX.m;}
+  state.year=y;state.month=m;render();fadeCal();
+};
+$("viewCal").onclick=function(){state.view="cal";render();};
+$("viewList").onclick=function(){state.view="list";render();};
+Array.prototype.forEach.call($("rangeSeg").querySelectorAll("button"),function(b){
+  b.onclick=function(){state.range=b.getAttribute("data-range");render();};
+});
+$("openOnly").onclick=function(){state.openOnly=!state.openOnly;render();};
+$("q").addEventListener("input",function(){state.q=this.value.trim();render();});
+$("resetBtn").onclick=function(){
+  FILTER_CATS.forEach(function(c){state.cats[c.id]=true;});
+  Object.keys(state.regions).forEach(function(r){state.regions[r]=true;});
+  state.member="all";
+  state.markers={event:true,announce:false,deadline:false,winners:false};
+  state.openOnly=false;state.q="";$("q").value="";state.expanded={};
+  buildControls();render();
+};
+document.addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-id],[data-birthday],[data-expand],[data-jump]");
+  if(!el)return;
+  if(el.hasAttribute("data-expand")){
+    var k=el.getAttribute("data-expand");
+    state.expanded[k]=!state.expanded[k];renderCalendar();return;
+  }
+  if(el.hasAttribute("data-jump")){
+    var p=el.getAttribute("data-jump").split("-");
+    state.year=+p[0];state.month=+p[1];state.view="cal";render();
+    window.scrollTo({top:$("calView").offsetTop-10,behavior:"smooth"});return;
+  }
+  if(el.hasAttribute("data-birthday")){openBirthday(el.getAttribute("data-birthday"));return;}
+  openEvent(el.getAttribute("data-id"));
+});
+
+
+/* ---------- theme ---------- */
+var THEME=(function(){
+  var attr=document.documentElement.getAttribute("data-theme");
+  if(attr==="dark"||attr==="light")return attr;
+  return (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+})();
+var langManual=/(?:^|[#&])lang=(ko|ja|en|zh)\b/.test(location.hash||"");
+var themeManual=/(?:^|[#&])theme=(light|dark)\b/.test(location.hash||"");
+function updateHash(){
+  var parts=[];
+  if(langManual)parts.push("lang="+LANG);
+  if(themeManual)parts.push("theme="+THEME);
+  try{history.replaceState(null,"",parts.length?"#"+parts.join("&"):"#");}catch(e){}
+}
+var DARK_CAT_COLORS={fansign:"#D8A7B2",videocall:"#D8A7B2",unitcall:"#D8A7B2",photocall:"#D8A7B2",
+  twoshot:"#D8A7B2",fanevent:"#C9854F",concert:"#E05A74",festival:"#D1D1D1",broadcast:"#9DB4FF",
+  release:"#BDBDBD",announce:"#C3CE9B",deadline:"#F6C7CE",birthday:"#E3D189",travel:"#D0DEE7"};
+function catColor(id){
+  if(THEME==="dark"&&DARK_CAT_COLORS[id])return DARK_CAT_COLORS[id];
+  return (catMap[id]||{}).color||"#666666";
+}
+function markerColor(kind){
+  if(THEME==="dark")return kind==="announce"?"#C3CE9B":"#F6C7CE";
+  return MARKER_COLORS[kind]||"#999999";
+}
+function palette(){
+  return THEME==="dark"
+    ?{bg:"#0d0d0d",ink:"#f2f2f2",sub:"#a3a3a3",line:"#2b2b2b",chipBg:"#161616",today:"#1c1c1c",out:"#6b6b6b"}
+    :{bg:"#ffffff",ink:"#111111",sub:"#767676",line:"#e3e3e3",chipBg:"#fafafa",today:"#f2f2f2",out:"#a3a3a3"};
+}
+
+/* ---------- save calendar as PNG (follows language + theme) ---------- */
+var imgOrient="portrait";
+function graphemes(s){
+  if(window.Intl&&Intl.Segmenter){
+    return Array.from(new Intl.Segmenter(LANG==="zh"?"zh-CN":LANG,{granularity:"grapheme"}).segment(s),function(x){return x.segment;});
+  }
+  return Array.from(s);
+}
+function wrapLines(ctx,text,maxW,maxLines){
+  var lines=[],cur="";
+  function pushCur(){if(cur.trim())lines.push(cur.trim());cur="";}
+  String(text).split(/(\s+)/).forEach(function(tok){
+    if(!tok)return;
+    if(/^\s+$/.test(tok)){if(cur&&ctx.measureText(cur+" ").width<=maxW)cur+=" ";return;}
+    if(ctx.measureText(tok).width>maxW){
+      /* one long word (or spaceless CJK): break by grapheme */
+      graphemes(tok).forEach(function(g){
+        if(cur&&ctx.measureText(cur+g).width>maxW){pushCur();cur=g;}
+        else cur+=g;
+      });
+      return;
+    }
+    if(cur&&ctx.measureText(cur+tok).width>maxW){pushCur();cur=tok;}
+    else cur+=tok;
+  });
+  pushCur();
+  if(lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    var last=lines[maxLines-1].trim();
+    while(last&&ctx.measureText(last+"…").width>maxW)last=graphemes(last).slice(0,-1).join("");
+    lines[maxLines-1]=last+"…";
+  }
+  return lines.length?lines:[""];
+}
+function markerChip(m){
+  var P=palette(),p=chipParts(m);
+  var out={emoji:p.emoji,name:p.name,tag:p.tag,bar:p.color,ink:P.ink,bg:P.chipBg};
+  if(m.kind==="announce"){out.ink=P.sub;out.bg=P.bg;out.border=P.line;}
+  else if(m.kind==="deadline"){out.bg=P.bg;}
+  else if(m.kind==="winners"){out.ink=P.sub;out.bg=P.bg;}
+  return out;
+}
+function drawCalendarImage(){
+  var y=state.year,mo=state.month,P=palette();
+  var land=imgOrient==="landscape";
+  var W=land?1680:1200,M=land?64:56,inner=W-M*2,colW=inner/7;
+  var FONT='"Zen Kaku Gothic New","Noto Sans KR","Noto Sans SC","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';
+  var chipFont="700 20px "+FONT,lineH=25,topH=24,chipPadY=6,chipGap=6,cellPad=10,dateH=34;
+  var first=new Date(y,mo,1),start=new Date(y,mo,1-first.getDay());
+  var markers=buildMarkers(),byKey={};
+  markers.forEach(function(mk){(byKey[mk.key]=byKey[mk.key]||[]).push(mk);});
+  var dates=[];
+  for(var i=0;i<42;i++){
+    var d=new Date(start);d.setDate(start.getDate()+i);
+    if(i>=35&&d.getMonth()!==mo&&d.getDay()===0)break;
+    dates.push(d);
+  }
+  var weeks=Math.ceil(dates.length/7);
+  var meas=document.createElement("canvas").getContext("2d");
+  try{meas.letterSpacing="0px";}catch(e){}
+  meas.font=chipFont;
+  var cells=dates.map(function(d){
+    var k=keyOf(d),list=byKey[k]||[];
+    var chips=list.map(function(mk){
+      var c=markerChip(mk);
+      var nameText=(c.tag?c.tag+" ":"")+c.name,maxTextW=colW-cellPad*2-16;
+      /* same font size for every chip name, as on screen: wrap to
+         two lines (long words break by character), then "…" */
+      meas.font=chipFont;
+      c.lines=(c.tag||c.name)?wrapLines(meas,nameText,maxTextW,2):[];
+      c.h=chipPadY*2+topH+(c.lines.length?2+c.lines.length*lineH:0);
+      return c;
+    });
+    var h=dateH+chips.reduce(function(a,c){return a+c.h+chipGap;},0)+cellPad;
+    return{d:d,k:k,inMonth:d.getMonth()===mo,chips:chips,
+      jpDay:list.some(function(mk){return mk.kind==="event"&&mk.e&&mk.e.jpOfflineDay;}),h:Math.max(h,118)};
+  });
+  var rowH=[];
+  for(var r=0;r<weeks;r++){
+    rowH.push(Math.max.apply(null,cells.slice(r*7,r*7+7).map(function(c){return c.h;})));
+  }
+  var headH=196,dowH=44,footH=196;
+  var H=headH+dowH+rowH.reduce(function(a,b){return a+b;},0)+footH;
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var ctx=cv.getContext("2d");
+  try{ctx.letterSpacing="0px";}catch(e){}
+  ctx.fillStyle=P.bg;ctx.fillRect(0,0,W,H);
+  ctx.textBaseline="alphabetic";
+  var today=today0(),todayKey=keyOf(today);
+  var genDate=t("asOf",{date:fmtD(today)});
+  /* header: ATEEZ / SCHEDULE, same size, shared baseline */
+  ctx.fillStyle=P.ink;ctx.font="italic 900 56px "+FONT;
+  ctx.fillText("ATEEZ",M,84);
+  ctx.font="900 56px "+FONT;ctx.textAlign="right";
+  ctx.fillText("SCHEDULE",W-M,84);ctx.textAlign="left";
+  ctx.font="900 44px "+FONT;ctx.fillStyle=P.ink;
+  ctx.fillText(fmtMonth(y,mo),M,152);
+  ctx.font="700 21px "+FONT;ctx.fillStyle=P.sub;ctx.textAlign="right";
+  ctx.fillText(genDate,W-M,152);ctx.textAlign="left";
+  ctx.fillStyle=P.ink;ctx.fillRect(M,headH-2,inner,2);
+  ctx.font="700 18px "+FONT;ctx.fillStyle=P.sub;
+  DOW[LANG].forEach(function(w,i){ctx.fillText(w,M+i*colW+cellPad,headH+dowH-14);});
+  ctx.fillStyle=P.line;ctx.fillRect(M,headH+dowH-1,inner,1);
+  var top=headH+dowH;
+  cells.forEach(function(c,idx){
+    var col=idx%7,row=Math.floor(idx/7);
+    var x=M+col*colW;
+    var yy=top+rowH.slice(0,row).reduce(function(a,b){return a+b;},0);
+    var h=rowH[row];
+    if(c.k===todayKey){ctx.fillStyle=P.today;ctx.fillRect(x,yy,colW,h);}
+    ctx.strokeStyle=P.line;ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(x+.5,yy);ctx.lineTo(x+.5,yy+h);
+    if(col===6){ctx.moveTo(x+colW-.5,yy);ctx.lineTo(x+colW-.5,yy+h);}
+    ctx.moveTo(x,yy+h-.5);ctx.lineTo(x+colW,yy+h-.5);
+    ctx.stroke();
+    if(c.k===todayKey){ctx.strokeStyle=P.ink;ctx.lineWidth=3;ctx.strokeRect(x+1.5,yy+1.5,colW-3,h-3);}
+    ctx.font=(c.k===todayKey?"900":"500")+" 21px "+FONT;
+    ctx.fillStyle=c.inMonth?P.ink:P.out;
+    ctx.fillText(String(c.d.getDate()),x+cellPad,yy+28);
+    if(c.jpDay){
+      ctx.font="20px "+FONT;
+      ctx.fillText("💝",x+cellPad+ctx.measureText(String(c.d.getDate())).width+34,yy+28);
+    }
+    var cy=yy+dateH;
+    ctx.globalAlpha=c.inMonth?1:.45;
+    c.chips.forEach(function(ch){
+      var cx=x+cellPad,cw=colW-cellPad*2;
+      ctx.fillStyle=ch.bg;ctx.fillRect(cx,cy,cw,ch.h);
+      if(ch.border){ctx.strokeStyle=ch.border;ctx.strokeRect(cx+.5,cy+.5,cw-1,ch.h-1);}
+      var padX=8,topY=cy+chipPadY,barX=cx+padX;
+      ctx.font=chipFont;ctx.fillStyle=ch.ink;
+      if(ch.emoji){
+        ctx.fillText(ch.emoji,barX,topY+19);
+        barX+=ctx.measureText(ch.emoji).width+8;
+      }
+      ctx.fillStyle=ch.bar;
+      ctx.fillRect(barX,topY+10,Math.max(10,cx+cw-padX-barX),4);
+      ctx.font=chipFont;ctx.fillStyle=ch.ink;
+      ch.lines.forEach(function(ln,li){
+        ctx.fillText(ln,cx+padX,topY+topH+22+li*lineH);
+      });
+      cy+=ch.h+chipGap;
+    });
+    ctx.globalAlpha=1;
+  });
+  var fy=H-footH+38;
+  ctx.font="500 18px "+FONT;ctx.fillStyle=P.sub;
+  var footLines=(FOOTER_LINES[LANG]||[t("footer")]).reduce(function(acc,ln){
+    return acc.concat(ctx.measureText(ln).width>inner?wrapLines(ctx,ln,inner,2):[ln]);
+  },[]);
+  ctx.textAlign="center";
+  footLines.forEach(function(ln,li){ctx.fillText(ln,W/2,fy+li*26);});
+  ctx.font="italic 500 18px "+FONT;
+  ctx.fillStyle=P.out;
+  ctx.fillText("@tona_ateez_hwa",W/2,H-36);
+  ctx.textAlign="left";
+  return cv;
+}
+function refreshImagePreview(){
+  var cv=drawCalendarImage();
+  var url=cv.toDataURL("image/png");
+  $("imgPreview").src=url;
+  var dl=$("imgDownload");
+  dl.href=url;
+  dl.download="ateez-"+state.year+"-"+String(state.month+1).padStart(2,"0")+".png";
+  $("imgTitle").textContent=t("saveMonthImage",{month:fmtMonth(state.year,state.month)});
+  $("imgPortrait").setAttribute("aria-pressed",imgOrient==="portrait");
+  $("imgLandscape").setAttribute("aria-pressed",imgOrient==="landscape");
+}
+function openImageModal(){
+  rememberFocus();
+  $("imgBackdrop").classList.add("open");
+  $("imgClose").focus();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refreshImagePreview);
+  else refreshImagePreview();
+}
+$("saveImg").onclick=openImageModal;
+function closeImageModal(){
+  if(!$("imgBackdrop").classList.contains("open"))return;
+  $("imgBackdrop").classList.remove("open");restoreFocus();
+}
+$("imgClose").onclick=closeImageModal;
+$("imgBackdrop").addEventListener("click",function(ev){if(ev.target===this)closeImageModal();});
+$("imgBackdrop").addEventListener("keydown",function(ev){trapTab(ev,this);});
+$("imgPortrait").onclick=function(){imgOrient="portrait";refreshImagePreview();};
+$("imgLandscape").onclick=function(){imgOrient="landscape";refreshImagePreview();};
+
+/* ---------- language / theme switching ---------- */
+function applyStatic(){
+  document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
+  document.title="ATEEZ SCHEDULE";
+  $("todaySection").setAttribute("aria-label",t("nextEvent"));
+  $("filterPanel").setAttribute("aria-label",t("filterAria"));
+  $("searchLabel").textContent=t("search");
+  $("q").placeholder=t("searchPh");
+  $("q").setAttribute("aria-label",t("search"));
+  $("catLabel").textContent=t("category");
+  $("regionLabel").textContent=t("region");
+  $("memberLabel").textContent=t("member");
+  $("markerLabel").textContent=t("dates");
+  $("viewLabel").textContent=t("view");
+  $("viewSeg").setAttribute("aria-label",t("view"));
+  $("viewCal").textContent=t("monthView");
+  $("viewList").textContent=t("listView");
+  $("rangeSeg").setAttribute("aria-label",t("rangeAria"));
+  var rangeLabels={month:t("rangeMonth"),week:t("rangeWeek"),future:t("rangeFuture")};
+  Array.prototype.forEach.call($("rangeSeg").querySelectorAll("button"),function(b){
+    b.textContent=rangeLabels[b.getAttribute("data-range")];});
+  $("openOnly").textContent=t("openOnly");
+  $("resetBtn").textContent=t("reset");
+  $("prevM").setAttribute("aria-label",t("prevMonth"));
+  $("nextM").setAttribute("aria-label",t("nextMonth"));
+  $("thisM").textContent=t("thisMonth");
+  $("saveImg").textContent=t("saveImage");
+  $("dowRow").innerHTML=DOW[LANG].map(function(w){return "<div>"+esc(w)+"</div>";}).join("");
+  $("legendBox").setAttribute("aria-label",t("legend"));
+  $("deadlineHeading").textContent=t("deadlineHeading");
+  $("upcomingHeading").textContent=t("upcoming");
+  $("officialLinksHeading").textContent=t("officialLinks");
+  var footLines=FOOTER_LINES[LANG]||[t("footer")];
+  $("footerText").innerHTML=footLines.map(function(s){
+    return "<span>"+esc(s)+"</span>";}).join("");
+  $("backdrop").setAttribute("aria-label",t("detailAria"));
+  $("imgBackdrop").setAttribute("aria-label",t("imageTitle"));
+  $("imgClose").setAttribute("aria-label",t("close"));
+  $("imgTitle").textContent=t("imageTitle");
+  $("imgOrientSeg").setAttribute("aria-label",t("orientAria"));
+  $("imgPortrait").textContent=t("portrait");
+  $("imgLandscape").textContent=t("landscape");
+  $("imgDownload").textContent=t("downloadPng");
+  $("imgPreview").alt=t("imageAlt");
+  $("imgNote").textContent=t("imageNote");
+  Array.prototype.forEach.call($("langSeg").querySelectorAll("button"),function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lang")===LANG);});
+  $("themeSeg").setAttribute("aria-label",t("themeAria"));
+  $("themeLabel").textContent=t("themeAria");
+  $("sparkleBtn").setAttribute("aria-label","Language / "+t("themeAria"));
+  Array.prototype.forEach.call($("themeSeg").querySelectorAll("button"),function(b){
+    var v=b.getAttribute("data-theme-value");
+    b.textContent=v==="dark"?t("themeDark"):t("themeLight");
+    b.setAttribute("aria-pressed",v===THEME);});
+}
+function refreshAll(){
+  applyStatic();
+  buildControls();
+  renderLegend();
+  renderCountdown();
+  renderSideLists();
+  renderOfficialLinks();
+  render();
+  if(currentModal&&$("backdrop").classList.contains("open")){
+    if(currentModal.type==="event")openEvent(currentModal.id);
+    else openBirthday(currentModal.member);
+  }
+  if($("imgBackdrop").classList.contains("open"))refreshImagePreview();
+}
+function setLang(lang){
+  if(!I18N[lang])return;
+  LANG=lang;langManual=true;updateHash();
+  refreshAll();
+}
+function setTheme(theme){
+  if(theme!=="dark"&&theme!=="light")return;
+  THEME=theme;themeManual=true;
+  document.documentElement.setAttribute("data-theme",theme);
+  var meta=document.querySelector('meta[name="color-scheme"]');
+  if(meta)meta.setAttribute("content",theme);
+  updateHash();
+  refreshAll();
+}
+Array.prototype.forEach.call($("langSeg").querySelectorAll("button"),function(b){
+  b.onclick=function(){setLang(b.getAttribute("data-lang"));};
+});
+Array.prototype.forEach.call($("themeSeg").querySelectorAll("button"),function(b){
+  b.onclick=function(){setTheme(b.getAttribute("data-theme-value"));};
+});
+/* sparkle menu: toggle, outside tap and Esc close it */
+(function(){
+  var btn=$("sparkleBtn"),panel=$("sparklePanel"),menu=$("sparkleMenu");
+  function setOpen(open){
+    panel.hidden=!open;
+    btn.setAttribute("aria-expanded",open?"true":"false");
+  }
+  btn.addEventListener("click",function(){setOpen(panel.hidden);});
+  document.addEventListener("pointerdown",function(ev){
+    if(!panel.hidden&&!menu.contains(ev.target))setOpen(false);
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&!panel.hidden){setOpen(false);btn.focus();}
+  });
+})();
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme: dark)");
+  var onScheme=function(ev){
+    if(themeManual)return;
+    THEME=ev.matches?"dark":"light";
+    document.documentElement.setAttribute("data-theme",THEME);
+    var meta=document.querySelector('meta[name="color-scheme"]');
+    if(meta)meta.setAttribute("content",THEME);
+    refreshAll();
+  };
+  if(mq.addEventListener)mq.addEventListener("change",onScheme);
+  else if(mq.addListener)mq.addListener(onScheme);
+}
+
+document.documentElement.setAttribute("data-theme",THEME);
+applyStatic();
+buildControls();
+renderLegend();
+renderCountdown();
+renderSideLists();
+renderOfficialLinks();
+render();
+
+</script>
+</body>
+</html>
