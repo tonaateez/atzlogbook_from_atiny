@@ -1213,7 +1213,9 @@ function fitChipEmoji(){
     var emojiEl=chip.querySelector(".chip-emoji");
     if(emojiEl){
       var ew=emojiEl.getBoundingClientRect().width;
-      var room=avail-14; /* gap + a stub of the colour line */
+      var tagEl=chip.querySelector(".newtag");
+      var tagW=tagEl?tagEl.getBoundingClientRect().width+6:0;
+      var room=avail-14-tagW; /* gaps + a stub of the colour line + the NEW tag */
       if(ew>room&&ew>0){
         var es=parseFloat(window.getComputedStyle(emojiEl).fontSize)||base;
         emojiEl.style.fontSize=Math.max(6,Math.floor(es*room/ew*4)/4)+"px";
