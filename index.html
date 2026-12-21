@@ -970,7 +970,7 @@ function chipTextLocalize(text){
 var catMap = {}; DATA.categories.forEach(function(c){catMap[c.id]=c;});
 var MARKER_COLORS = DATA.markerColors || {announce:"#B1BB84",deadline:"#F6C7CE",results:"#F6C7CE"};
 var FILTER_CATS = DATA.categories.filter(function(c){return c.id!=="announce"&&c.id!=="deadline";});
-var MIN = {y:2026,m:9}, MAX = {y:2027,m:3}; /* 2026-10 .. 2027-04 */
+var MIN = {y:2026,m:9}, MAX = {y:2027,m:4}; /* 2026-10 .. 2027-05 */
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
