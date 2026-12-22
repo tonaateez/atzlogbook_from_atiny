@@ -1,0 +1,33 @@
+name: unpack-today-photos (temporary)
+# Temporary helper for the 2026-12-22 big update: the photo thumbnails
+# (3,186 TODAY ATEEZ + 24 member photos) are uploaded as three zip packs
+# through the GitHub web UI because snapshot push is UTF-8 only.
+# This workflow unpacks them into assets/today/ and member-photos/,
+# then removes the packs and itself in the same commit.
+on:
+  push:
+    paths:
+      - "today-photos-pack-*.zip"
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack photo packs
+        run: |
+          set -euo pipefail
+          for z in today-photos-pack-*.zip; do unzip -o -q "$z"; done
+          today_count=$(find assets/today -type f -name '*.jpg' | wc -l)
+          member_count=$(find member-photos -type f -name '*.jpg' | wc -l)
+          echo "today=$today_count member=$member_count"
+          test "$today_count" -eq 3186
+          test "$member_count" -eq 24
+          rm -f today-photos-pack-*.zip
+          rm -f .github/workflows/unpack-today-photos.yml
+          git config user.name "tonaateez"
+          git config user.email "tona.ateez@gmail.com"
+          git add -A
+          git commit -m "Add TODAY ATEEZ photo thumbnails (3,186) and member photos (24)"
+          git push
