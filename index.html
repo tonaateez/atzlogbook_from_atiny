@@ -3161,8 +3161,8 @@ function renderToday(){
               /* first photo of the day: lazy src. The rest wait in
                  data-src until the cell is swiped (initTodayStrips),
                  so a month view never downloads every photo up front */
-              +'<img '+(j===0?'src="'+esc(todayPhotoUrl(ph.file))+'+'"'
-                          :'data-src="'+esc(todayPhotoUrl(ph.file))+'+'"')
+              +'<img '+(j===0?'src="'+esc(todayPhotoUrl(ph.file))+'"'
+                          :'data-src="'+esc(todayPhotoUrl(ph.file))+'"')
               +' width="256" height="320" alt="'
               +esc(pt("todayPhotoAlt",{date:fmtDS(ph.date),title:ph.title}))+'"'
               +' loading="lazy" decoding="async" draggable="false"></a>';
