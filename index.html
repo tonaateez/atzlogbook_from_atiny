@@ -263,7 +263,7 @@ section.block>h2{font-size:20px;font-weight:900;margin:0 0 8px}
   text-decoration:none;font-size:14px;font-weight:700;background:var(--bg);color:var(--ink)}
 .official-link .arrow{flex:none;font-weight:700}
 .official-link:hover{background:var(--ink);color:var(--bg)}
-footer{margin-top:52px;color:var(--sub);font-size:11px;line-height:1.85;
+footer.wrap{margin-top:52px;color:var(--sub);font-size:11px;line-height:1.85;
   border-top:1px solid var(--line);padding-top:59px;text-align:center}
 footer p{margin:0}
 #footerText{max-width:680px;margin:0 auto;text-wrap:balance}
@@ -2558,7 +2558,7 @@ function drawCalendarImage(){
   for(var r=0;r<weeks;r++){
     rowH.push(Math.max.apply(null,cells.slice(r*7,r*7+7).map(function(c){return c.h;})));
   }
-  var headH=196,dowH=44,footH=196;
+  var headH=196,dowH=44,footH=248;
   var H=headH+dowH+rowH.reduce(function(a,b){return a+b;},0)+footH;
   var cv=document.createElement("canvas");cv.width=W;cv.height=H;
   var ctx=cv.getContext("2d");
@@ -2630,7 +2630,7 @@ function drawCalendarImage(){
     });
     ctx.globalAlpha=1;
   });
-  var fy=H-footH+38;
+  var fy=H-footH+90;
   ctx.font="500 18px "+FONT;ctx.fillStyle=P.sub;
   var footLines=(FOOTER_LINES[LANG]||[t("footer")]).reduce(function(acc,ln){
     return acc.concat(ctx.measureText(ln).width>inner?wrapLines(ctx,ln,inner,2):[ln]);
