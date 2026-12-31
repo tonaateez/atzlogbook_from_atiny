@@ -860,6 +860,49 @@ html.splash-lock{overflow:hidden}
   .sparkle-btn{transition:none}
   .sparkle-btn:hover{transform:none}
 }
+
+/* ---------- letter: a letter to the site operator ---------- */
+.letter-form{max-width:760px;margin-top:64px}
+.letter-field{margin-top:40px}
+.letter-field:first-child{margin-top:0}
+.letter-label{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;
+  color:var(--sub);text-transform:uppercase;margin-bottom:16px}
+.letter-input,.letter-textarea{width:100%;border:1px solid var(--line);border-radius:2px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.letter-input{min-height:52px;padding:0 16px}
+.letter-textarea{display:block;min-height:288px;padding:6px 16px 14px;resize:vertical;
+  line-height:32px;
+  background-image:linear-gradient(transparent 31px,var(--line) 31px);
+  background-size:100% 32px;background-position:0 6px;background-attachment:local}
+.letter-input::placeholder,.letter-textarea::placeholder{color:var(--faint)}
+.letter-input:focus,.letter-textarea:focus{outline:1px solid var(--ink);
+  outline-offset:0;border-color:var(--ink)}
+.letter-textarea[aria-invalid="true"]{border-color:var(--marker-deadline)}
+.letter-kind{display:flex;flex-wrap:wrap;gap:8px}
+.letter-kind button{border:1px solid var(--line);border-radius:2px;background:var(--bg);
+  color:var(--sub);padding:12px 20px;min-height:48px;font-size:14px;font-weight:700;
+  transition:background .18s ease,color .18s ease,border-color .18s ease}
+.letter-kind button:hover{color:var(--ink);border-color:var(--ink)}
+.letter-kind button[aria-pressed="true"]{background:var(--ink);color:var(--bg);
+  border-color:var(--ink)}
+.letter-note{margin:24px 0 0;font-size:12px;color:var(--sub);line-height:1.8;max-width:620px}
+.letter-submit{width:100%;background:var(--bg);color:var(--ink);font:inherit;
+  font-size:16px;text-align:left;cursor:pointer}
+.letter-submit:disabled{opacity:.4;cursor:default}
+.letter-submit:disabled:hover{background:var(--bg);color:var(--ink)}
+.letter-status{margin:24px 0 0;font-size:13.5px;line-height:1.8;color:var(--sub);min-height:24px}
+.letter-status.is-error{color:var(--marker-deadline);font-weight:700}
+.letter-done{max-width:760px;margin-top:64px;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:64px 0;text-align:center}
+.letter-done svg{width:22px;height:22px;fill:var(--ink);display:block;margin:0 auto}
+.letter-done h2{margin:24px 0 0;font-size:clamp(26px,5vw,36px);font-weight:900;line-height:1.2}
+.letter-done p{margin:16px 0 0;font-size:14px;color:var(--sub);line-height:1.9}
+.letter-again{margin-top:40px;border:none;background:none;padding:8px 4px;min-height:44px;
+  font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}
+.letter-again:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){
+  .letter-kind button{transition:none}
+}
 </style>
 <!-- atzlogbook-pwa -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -956,6 +999,7 @@ if ("serviceWorker" in navigator) {
         <a data-route-link="chart" href="#/chart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg><span>Chart</span></a>
         <a data-route-link="north-star" href="#/north-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg><span>North Star</span></a>
         <a data-route-link="treasure" href="#/treasure"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg><span>Treasure</span></a>
+        <a data-route-link="letter" href="#/letter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg><span>Letter</span></a>
       </nav>
     </div>
     <div class="lang">
@@ -1055,6 +1099,12 @@ if ("serviceWorker" in navigator) {
         <h2>Treasure</h2>
         <p class="lyric" data-lyric="chart"></p>
         <a class="more-btn" href="#/treasure"><span>More</span><span class="more-arrow" aria-hidden="true"></span></a>
+      </section>
+
+      <section class="main-section reveal">
+        <h2>Letter</h2>
+        <p class="lyric" data-lyric="letter" lang="ko"></p>
+        <a class="more-btn" href="#/letter"><span>More</span><span class="more-arrow" aria-hidden="true"></span></a>
       </section>
 
       <section class="block main-official">
@@ -1229,6 +1279,41 @@ if ("serviceWorker" in navigator) {
       <p class="page-lead" id="treasureLead"></p>
     </div>
     <div id="treasureBox"></div>
+  </div>
+
+  <!-- ===== letter ===== -->
+  <div class="view wrap" data-view="letter" hidden>
+    <div class="page-head">
+      <div class="page-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg><span>Letter</span></div>
+      <h1 class="page-title"><span class="it">Letter</span></h1>
+      <p class="page-lead" data-pt="letterLead">運営へのメッセージや、このサイトに搭載してほしいことを送れる場所です。手紙のように、気軽にどうぞ。</p>
+    </div>
+    <form class="letter-form" id="letterForm" novalidate>
+      <div class="letter-field">
+        <label class="letter-label" id="letterNameLabel" for="letterName">お名前（任意）</label>
+        <input class="letter-input" id="letterName" type="text" autocomplete="nickname" maxlength="100">
+      </div>
+      <div class="letter-field">
+        <span class="letter-label" id="letterKindLabel">種類</span>
+        <div class="letter-kind" role="group" aria-labelledby="letterKindLabel">
+          <button type="button" id="letterKindMessage" aria-pressed="true">メッセージ</button>
+          <button type="button" id="letterKindRequest" aria-pressed="false">搭載してほしいこと</button>
+        </div>
+      </div>
+      <div class="letter-field">
+        <label class="letter-label" id="letterBodyLabel" for="letterBody">本文</label>
+        <textarea class="letter-textarea" id="letterBody" rows="9" maxlength="5000"></textarea>
+      </div>
+      <p class="letter-note" data-pt="letterNote">匿名で送れます。返信はできませんのでご了承ください。いただいた内容は運営が読みます。</p>
+      <button class="more-btn letter-submit" id="letterSubmit" type="submit"><span id="letterSendLabel">送信する</span><span class="more-arrow" aria-hidden="true"></span></button>
+      <p class="letter-status" id="letterStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="letter-done" id="letterDone" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg>
+      <h2 id="letterDoneTitle">送信しました</h2>
+      <p id="letterDoneSub">ありがとうございます。大切に読みます。</p>
+      <button class="letter-again" id="letterAgain" type="button">もう一通書く →</button>
+    </div>
   </div>
 
   <footer class="wrap">
@@ -2797,12 +2882,13 @@ if(window.matchMedia){
 
 /* ---------- pages: hash routing (#/ #/who #/schedule #/today
    #/logbook #/chart #/north-star, params as ?lang=ja&theme=dark) ---------- */
-var ROUTES=["main","who","schedule","today","logbook","chart","north-star","treasure"];
+var ROUTES=["main","who","schedule","today","logbook","chart","north-star","treasure","letter"];
 var ROUTE="main";
 var PAGE_TITLES={main:"ATEEZ — atzlogbook",who:"WHO IS ATEEZ — atzlogbook",
   schedule:"ATEEZ SCHEDULE — atzlogbook",today:"TODAY ATEEZ — atzlogbook",
   logbook:"LOGBOOK — atzlogbook",chart:"CHART — atzlogbook",
-  "north-star":"NORTH STAR — atzlogbook",treasure:"TREASURE — atzlogbook"};
+  "north-star":"NORTH STAR — atzlogbook",treasure:"TREASURE — atzlogbook",
+  letter:"LETTER — atzlogbook"};
 function routePath(r){return (!r||r==="main")?"/":"/"+r;}
 function parseRoute(){
   var m=/^#\/([a-z-]*)(?:\/([a-z-]+))?/.exec(location.hash||"");
@@ -2871,7 +2957,17 @@ ja:{mainLead:"ATEEZとATINYの航海日誌。スケジュールと記録を、�
   awardsHeading:"受賞",releasesHeading:"リリース",
   northLead:"ATINY向けのガイドを準備中です。迷ったときに見上げる星のようなページを目指します。",
   comingSoon:"準備中",northNote:"それまでは、公式リンクから最新情報をご確認ください。",
-  northItem1:"はじめてのATINYへ",northItem2:"応援のしかた",northItem3:"用語集"},
+  northItem1:"はじめてのATINYへ",northItem2:"応援のしかた",northItem3:"用語集",
+  letterLead:"運営へのメッセージや、このサイトに搭載してほしいことを送れる場所です。手紙のように、気軽にどうぞ。",
+  letterName:"お名前（任意）",letterNamePh:"匿名でも送れます",
+  letterKind:"種類",letterKindMessage:"メッセージ",letterKindRequest:"搭載してほしいこと",
+  letterBody:"本文",letterBodyPh:"ここに書いてください",
+  letterSend:"送信する",letterSending:"送信しています…",
+  letterDone:"送信しました",letterDoneSub:"ありがとうございます。大切に読みます。",
+  letterAgain:"もう一通書く →",
+  letterError:"送信できませんでした。通信環境を確認して、もう一度お試しください。",
+  letterEmpty:"本文を書いてから送信してください。",
+  letterNote:"匿名で送れます。返信はできませんのでご了承ください。いただいた内容は運営が読みます。"},
 ko:{mainLead:"ATEEZ와 ATINY의 항해일지. 스케줄과 기록을 이곳에 조금씩 모아갑니다.",
   viewToday:"today ateez 보기 →",viewSchedule:"schedule 보기 →",nearestDeadlines:"다가오는 마감",
   whoDesc:"8명의 멤버와 생일",schedDesc:"월간 캘린더·검색·마감",
@@ -2896,7 +2992,17 @@ ko:{mainLead:"ATEEZ와 ATINY의 항해일지. 스케줄과 기록을 이곳에 �
   awardsHeading:"수상",releasesHeading:"발매",
   northLead:"ATINY를 위한 가이드를 준비 중입니다. 길을 잃었을 때 올려다보는 별 같은 페이지를 지향합니다.",
   comingSoon:"준비 중",northNote:"그때까지는 공식 링크에서 최신 정보를 확인해 주세요.",
-  northItem1:"처음인 ATINY에게",northItem2:"응원하는 방법",northItem3:"용어집"},
+  northItem1:"처음인 ATINY에게",northItem2:"응원하는 방법",northItem3:"용어집",
+  letterLead:"운영자에게 보내는 메시지나, 이 사이트에 추가되었으면 하는 것을 보낼 수 있는 곳입니다. 편지처럼 편하게 보내 주세요.",
+  letterName:"이름 (선택)",letterNamePh:"익명으로도 보낼 수 있어요",
+  letterKind:"종류",letterKindMessage:"메시지",letterKindRequest:"추가되었으면 하는 것",
+  letterBody:"내용",letterBodyPh:"여기에 적어 주세요",
+  letterSend:"보내기",letterSending:"보내는 중…",
+  letterDone:"보냈습니다",letterDoneSub:"감사합니다. 소중히 읽을게요.",
+  letterAgain:"한 통 더 쓰기 →",
+  letterError:"보내지 못했습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
+  letterEmpty:"내용을 적은 뒤 보내 주세요.",
+  letterNote:"익명으로 보낼 수 있습니다. 답장은 드릴 수 없으니 양해 부탁드립니다. 보내 주신 내용은 운영자가 읽습니다."},
 en:{mainLead:"A logbook of ATEEZ and ATINY — schedules and records, gathered here little by little.",
   viewToday:"View today ateez →",viewSchedule:"View schedule →",nearestDeadlines:"Upcoming deadlines",
   whoDesc:"The eight members and their birthdays",schedDesc:"Monthly calendar, search and deadlines",
@@ -2921,7 +3027,17 @@ en:{mainLead:"A logbook of ATEEZ and ATINY — schedules and records, gathered h
   awardsHeading:"Awards",releasesHeading:"Releases",
   northLead:"A guide for ATINY is on its way — a star to look up to when you feel lost.",
   comingSoon:"Coming soon",northNote:"Until then, please check the official links for the latest information.",
-  northItem1:"New to ATINY",northItem2:"How to cheer",northItem3:"Glossary"},
+  northItem1:"New to ATINY",northItem2:"How to cheer",northItem3:"Glossary",
+  letterLead:"A place to send a message to the person behind this site, or tell us what you would like to see added. Write it like a letter.",
+  letterName:"Name (optional)",letterNamePh:"You can stay anonymous",
+  letterKind:"Type",letterKindMessage:"Message",letterKindRequest:"Something to add",
+  letterBody:"Your letter",letterBodyPh:"Write here",
+  letterSend:"Send",letterSending:"Sending…",
+  letterDone:"Sent",letterDoneSub:"Thank you — it will be read with care.",
+  letterAgain:"Write another →",
+  letterError:"Could not send. Please check your connection and try again.",
+  letterEmpty:"Please write something before sending.",
+  letterNote:"You can send anonymously. Replies are not possible — thank you for understanding. Everything sent is read by the site operator."},
 zh:{mainLead:"ATEEZ与ATINY的航海日志。日程与记录，会一点点收集在这里。",
   viewToday:"查看 today ateez →",viewSchedule:"查看 schedule →",nearestDeadlines:"近期截止",
   whoDesc:"8位成员与生日",schedDesc:"月历·搜索·截止",
@@ -2946,7 +3062,17 @@ zh:{mainLead:"ATEEZ与ATINY的航海日志。日程与记录，会一点点收�
   awardsHeading:"获奖",releasesHeading:"发行",
   northLead:"面向ATINY的指南正在准备中。希望它成为迷路时抬头可见的那颗星。",
   comingSoon:"准备中",northNote:"在此之前，请通过官方链接确认最新信息。",
-  northItem1:"给新ATINY",northItem2:"应援方式",northItem3:"术语表"}
+  northItem1:"给新ATINY",northItem2:"应援方式",northItem3:"术语表",
+  letterLead:"这里可以给运营者留言，也可以告诉我们希望网站新增的内容。像写信一样，轻松写下就好。",
+  letterName:"名字（可选）",letterNamePh:"也可以匿名发送",
+  letterKind:"类型",letterKindMessage:"留言",letterKindRequest:"希望新增的内容",
+  letterBody:"正文",letterBodyPh:"请写在这里",
+  letterSend:"发送",letterSending:"发送中…",
+  letterDone:"已发送",letterDoneSub:"谢谢你，我们会认真阅读。",
+  letterAgain:"再写一封 →",
+  letterError:"发送失败。请检查网络后重试。",
+  letterEmpty:"请先写下内容再发送。",
+  letterNote:"可以匿名发送。无法回复，敬请谅解。发送的内容运营者都会阅读。"}
 };
 function pt(key,vars){
   var s=(PAGE_I18N[LANG]&&PAGE_I18N[LANG][key])||PAGE_I18N.ja[key]||key;
@@ -3515,7 +3641,12 @@ north:{
 ko:["언제나 그댈 빛나게 해줄게요. 어떤 슬픔도 올 수 없게","언제까지나 그댈 지켜줄 거예요. Forever you are my star"],
 ja:["いつもあなたを輝かせてあげる。どんな悲しみも近づけないように","いつまでもあなたを守るよ。Forever you are my star"],
 en:["I'll always make you shine, so no sorrow can reach you","I'll protect you forever. Forever you are my star"],
-zh:["我会让你永远闪耀，让任何悲伤都无法靠近","我会永远守护你。Forever you are my star"]}
+zh:["我会让你永远闪耀，让任何悲伤都无法靠近","我会永远守护你。Forever you are my star"]},
+letter:{
+ko:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."],
+ja:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."],
+en:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."],
+zh:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."]}
 };
 var STAY_I18N={
 ja:{stayIn:"ATEEZは{country}にいます",stayNote:"入出国履歴より"},
@@ -4298,6 +4429,85 @@ document.addEventListener("click",function(ev){
   },90);
 });
 
+/* ---------- letter: message / feature request to the operator,
+   posted to the "atzlogbook Letter" Google Form. Entry ids were read
+   from the form's public page (FB_PUBLIC_LOAD_DATA), not guessed. --- */
+var LETTER_FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSf01Bi5qiCmqRcLra0ypgfK9Z7dxb8Q2uOn4gVTag1kxjuZ_A/formResponse";
+var LETTER_ENTRY={name:"entry.1785925402",kind:"entry.417715787",body:"entry.548090361"};
+/* submitted kind values must match the form's options exactly */
+var letterKindValue="メッセージ";
+var letterState="idle"; /* idle | sending | done | error | empty */
+function setLetterKind(value){
+  letterKindValue=value;
+  $("letterKindMessage").setAttribute("aria-pressed",value==="メッセージ"?"true":"false");
+  $("letterKindRequest").setAttribute("aria-pressed",value==="搭載してほしいこと"?"true":"false");
+}
+function renderLetter(){
+  $("letterNameLabel").textContent=pt("letterName");
+  $("letterName").placeholder=pt("letterNamePh");
+  $("letterKindLabel").textContent=pt("letterKind");
+  $("letterKindMessage").textContent=pt("letterKindMessage");
+  $("letterKindRequest").textContent=pt("letterKindRequest");
+  $("letterBodyLabel").textContent=pt("letterBody");
+  $("letterBody").placeholder=pt("letterBodyPh");
+  $("letterSendLabel").textContent=letterState==="sending"?pt("letterSending"):pt("letterSend");
+  $("letterSubmit").disabled=letterState==="sending";
+  var status=$("letterStatus");
+  status.className="letter-status"+((letterState==="error"||letterState==="empty")?" is-error":"");
+  status.textContent=letterState==="sending"?pt("letterSending")
+    :letterState==="error"?pt("letterError")
+    :letterState==="empty"?pt("letterEmpty"):"";
+  $("letterBody").setAttribute("aria-invalid",letterState==="empty"?"true":"false");
+  $("letterForm").hidden=letterState==="done";
+  $("letterDone").hidden=letterState!=="done";
+  $("letterDoneTitle").textContent=pt("letterDone");
+  $("letterDoneSub").textContent=pt("letterDoneSub");
+  $("letterAgain").textContent=pt("letterAgain");
+}
+function initLetter(){
+  $("letterKindMessage").addEventListener("click",function(){setLetterKind("メッセージ");});
+  $("letterKindRequest").addEventListener("click",function(){setLetterKind("搭載してほしいこと");});
+  $("letterBody").addEventListener("input",function(){
+    if(letterState==="empty"){letterState="idle";renderLetter();}
+  });
+  $("letterAgain").addEventListener("click",function(){
+    letterState="idle";renderLetter();$("letterBody").focus();
+  });
+  $("letterForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    if(letterState==="sending")return;
+    var body=$("letterBody").value.trim();
+    if(!body){
+      letterState="empty";renderLetter();$("letterBody").focus();return;
+    }
+    letterState="sending";renderLetter();
+    var params=new URLSearchParams();
+    params.append(LETTER_ENTRY.name,$("letterName").value.trim());
+    params.append(LETTER_ENTRY.kind,letterKindValue);
+    params.append(LETTER_ENTRY.body,body);
+    var settled=false;
+    var timer=setTimeout(function(){
+      if(settled)return;settled=true;
+      letterState="error";renderLetter();
+    },20000);
+    /* no-cors: the response is opaque, so reaching .then only means
+       the request left the browser without a network error */
+    fetch(LETTER_FORM_URL,{method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:params.toString()})
+    .then(function(){
+      if(settled)return;settled=true;clearTimeout(timer);
+      $("letterName").value="";$("letterBody").value="";
+      letterState="done";renderLetter();
+      try{window.scrollTo({top:0,left:0,behavior:"smooth"});}catch(e){window.scrollTo(0,0);}
+    })
+    .catch(function(){
+      if(settled)return;settled=true;clearTimeout(timer);
+      letterState="error";renderLetter();
+    });
+  });
+}
+
 function renderPages(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-pt]"),function(el){
     el.textContent=pt(el.getAttribute("data-pt"));
@@ -4311,6 +4521,7 @@ function renderPages(){
   renderChart();
   renderTreasure();
   renderNorth();
+  renderLetter();
 }
 
 document.documentElement.setAttribute("data-theme",THEME);
@@ -4323,6 +4534,7 @@ renderOfficialLinks();
 render();
 initRouter();
 initMainMotion();
+initLetter();
 
 </script>
 <!-- atzlogbook-coming-soon -->
