@@ -885,7 +885,7 @@ html.splash-lock{overflow:hidden}
 .letter-kind button:hover{color:var(--ink);border-color:var(--ink)}
 .letter-kind button[aria-pressed="true"]{background:var(--ink);color:var(--bg);
   border-color:var(--ink)}
-.letter-note{margin:24px 0 0;font-size:12px;color:var(--sub);line-height:1.8;max-width:620px}
+.letter-note{margin:24px 0 0;font-size:12px;color:var(--sub);line-height:1.8;max-width:620px;white-space:pre-line}
 .letter-submit{width:100%;background:var(--bg);color:var(--ink);font:inherit;
   font-size:16px;text-align:left;cursor:pointer}
 .letter-submit:disabled{opacity:.4;cursor:default}
@@ -921,6 +921,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<script data-goatcounter="https://atzlogbook.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
@@ -1286,7 +1287,7 @@ if ("serviceWorker" in navigator) {
     <div class="page-head">
       <div class="page-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c1 7.4 4.6 11 12 12-7.4 1-11 4.6-12 12C11 16.6 7.4 13 0 12 7.4 11 11 7.4 12 0Z"/></svg><span>Letter</span></div>
       <h1 class="page-title"><span class="it">Letter</span></h1>
-      <p class="page-lead" data-pt="letterLead">運営へのメッセージや、このサイトに搭載してほしいことを送れる場所です。手紙のように、気軽にどうぞ。</p>
+      <p class="page-lead" data-pt="letterLead">運営者に手紙を送れます。幸せな思い出を書き綴っていただいたり、このサイトに搭載して欲しいことや、あると便利だなと思ったことがあれば、お気軽に送ってください。</p>
     </div>
     <form class="letter-form" id="letterForm" novalidate>
       <div class="letter-field">
@@ -1304,7 +1305,8 @@ if ("serviceWorker" in navigator) {
         <label class="letter-label" id="letterBodyLabel" for="letterBody">本文</label>
         <textarea class="letter-textarea" id="letterBody" rows="9" maxlength="5000"></textarea>
       </div>
-      <p class="letter-note" data-pt="letterNote">匿名で送れます。返信はできませんのでご了承ください。いただいた内容は運営が読みます。</p>
+      <p class="letter-note" data-pt="letterNote">匿名で送ることができます。内容はXを通じて公開する場合があります。
+心無いコメントはお控えくださいませ。返信をすることはできませんが、一つ一つ大切に読ませていただきます。</p>
       <button class="more-btn letter-submit" id="letterSubmit" type="submit"><span id="letterSendLabel">送信する</span><span class="more-arrow" aria-hidden="true"></span></button>
       <p class="letter-status" id="letterStatus" role="status" aria-live="polite"></p>
     </form>
@@ -2958,7 +2960,7 @@ ja:{mainLead:"ATEEZとATINYの航海日誌。スケジュールと記録を、�
   northLead:"ATINY向けのガイドを準備中です。迷ったときに見上げる星のようなページを目指します。",
   comingSoon:"準備中",northNote:"それまでは、公式リンクから最新情報をご確認ください。",
   northItem1:"はじめてのATINYへ",northItem2:"応援のしかた",northItem3:"用語集",
-  letterLead:"運営へのメッセージや、このサイトに搭載してほしいことを送れる場所です。手紙のように、気軽にどうぞ。",
+  letterLead:"運営者に手紙を送れます。幸せな思い出を書き綴っていただいたり、このサイトに搭載して欲しいことや、あると便利だなと思ったことがあれば、お気軽に送ってください。",
   letterName:"お名前（任意）",letterNamePh:"匿名でも送れます",
   letterKind:"種類",letterKindMessage:"メッセージ",letterKindRequest:"搭載してほしいこと",
   letterBody:"本文",letterBodyPh:"ここに書いてください",
@@ -2967,7 +2969,7 @@ ja:{mainLead:"ATEEZとATINYの航海日誌。スケジュールと記録を、�
   letterAgain:"もう一通書く →",
   letterError:"送信できませんでした。通信環境を確認して、もう一度お試しください。",
   letterEmpty:"本文を書いてから送信してください。",
-  letterNote:"匿名で送れます。返信はできませんのでご了承ください。いただいた内容は運営が読みます。"},
+  letterNote:"匿名で送ることができます。内容はXを通じて公開する場合があります。\n心無いコメントはお控えくださいませ。返信をすることはできませんが、一つ一つ大切に読ませていただきます。"},
 ko:{mainLead:"ATEEZ와 ATINY의 항해일지. 스케줄과 기록을 이곳에 조금씩 모아갑니다.",
   viewToday:"today ateez 보기 →",viewSchedule:"schedule 보기 →",nearestDeadlines:"다가오는 마감",
   whoDesc:"8명의 멤버와 생일",schedDesc:"월간 캘린더·검색·마감",
@@ -2993,7 +2995,7 @@ ko:{mainLead:"ATEEZ와 ATINY의 항해일지. 스케줄과 기록을 이곳에 �
   northLead:"ATINY를 위한 가이드를 준비 중입니다. 길을 잃었을 때 올려다보는 별 같은 페이지를 지향합니다.",
   comingSoon:"준비 중",northNote:"그때까지는 공식 링크에서 최신 정보를 확인해 주세요.",
   northItem1:"처음인 ATINY에게",northItem2:"응원하는 방법",northItem3:"용어집",
-  letterLead:"운영자에게 보내는 메시지나, 이 사이트에 추가되었으면 하는 것을 보낼 수 있는 곳입니다. 편지처럼 편하게 보내 주세요.",
+  letterLead:"운영자에게 편지를 보낼 수 있습니다. 행복한 추억을 적어 주시거나, 이 사이트에 추가되었으면 하는 것, 있으면 편리하겠다 싶은 것이 있다면 편하게 보내 주세요.",
   letterName:"이름 (선택)",letterNamePh:"익명으로도 보낼 수 있어요",
   letterKind:"종류",letterKindMessage:"메시지",letterKindRequest:"추가되었으면 하는 것",
   letterBody:"내용",letterBodyPh:"여기에 적어 주세요",
@@ -3002,7 +3004,7 @@ ko:{mainLead:"ATEEZ와 ATINY의 항해일지. 스케줄과 기록을 이곳에 �
   letterAgain:"한 통 더 쓰기 →",
   letterError:"보내지 못했습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
   letterEmpty:"내용을 적은 뒤 보내 주세요.",
-  letterNote:"익명으로 보낼 수 있습니다. 답장은 드릴 수 없으니 양해 부탁드립니다. 보내 주신 내용은 운영자가 읽습니다."},
+  letterNote:"익명으로 보낼 수 있습니다. 내용은 X를 통해 공개할 수 있습니다.\n상처 주는 댓글은 삼가 주세요. 답장은 드릴 수 없지만, 하나하나 소중히 읽겠습니다."},
 en:{mainLead:"A logbook of ATEEZ and ATINY — schedules and records, gathered here little by little.",
   viewToday:"View today ateez →",viewSchedule:"View schedule →",nearestDeadlines:"Upcoming deadlines",
   whoDesc:"The eight members and their birthdays",schedDesc:"Monthly calendar, search and deadlines",
@@ -3028,7 +3030,7 @@ en:{mainLead:"A logbook of ATEEZ and ATINY — schedules and records, gathered h
   northLead:"A guide for ATINY is on its way — a star to look up to when you feel lost.",
   comingSoon:"Coming soon",northNote:"Until then, please check the official links for the latest information.",
   northItem1:"New to ATINY",northItem2:"How to cheer",northItem3:"Glossary",
-  letterLead:"A place to send a message to the person behind this site, or tell us what you would like to see added. Write it like a letter.",
+  letterLead:"You can send a letter to the person behind this site. Share a happy memory, or tell me what you'd like to see added or what would be handy to have — feel free to write.",
   letterName:"Name (optional)",letterNamePh:"You can stay anonymous",
   letterKind:"Type",letterKindMessage:"Message",letterKindRequest:"Something to add",
   letterBody:"Your letter",letterBodyPh:"Write here",
@@ -3037,7 +3039,7 @@ en:{mainLead:"A logbook of ATEEZ and ATINY — schedules and records, gathered h
   letterAgain:"Write another →",
   letterError:"Could not send. Please check your connection and try again.",
   letterEmpty:"Please write something before sending.",
-  letterNote:"You can send anonymously. Replies are not possible — thank you for understanding. Everything sent is read by the site operator."},
+  letterNote:"You can send anonymously. What you write may be shared on X.\nPlease refrain from hurtful comments. I can't reply, but I will read each letter with care."},
 zh:{mainLead:"ATEEZ与ATINY的航海日志。日程与记录，会一点点收集在这里。",
   viewToday:"查看 today ateez →",viewSchedule:"查看 schedule →",nearestDeadlines:"近期截止",
   whoDesc:"8位成员与生日",schedDesc:"月历·搜索·截止",
@@ -3063,7 +3065,7 @@ zh:{mainLead:"ATEEZ与ATINY的航海日志。日程与记录，会一点点收�
   northLead:"面向ATINY的指南正在准备中。希望它成为迷路时抬头可见的那颗星。",
   comingSoon:"准备中",northNote:"在此之前，请通过官方链接确认最新信息。",
   northItem1:"给新ATINY",northItem2:"应援方式",northItem3:"术语表",
-  letterLead:"这里可以给运营者留言，也可以告诉我们希望网站新增的内容。像写信一样，轻松写下就好。",
+  letterLead:"你可以给运营者写信。无论是写下幸福的回忆，还是希望这个网站新增的内容、觉得有会更方便的功能，都请轻松地告诉我。",
   letterName:"名字（可选）",letterNamePh:"也可以匿名发送",
   letterKind:"类型",letterKindMessage:"留言",letterKindRequest:"希望新增的内容",
   letterBody:"正文",letterBodyPh:"请写在这里",
@@ -3072,7 +3074,7 @@ zh:{mainLead:"ATEEZ与ATINY的航海日志。日程与记录，会一点点收�
   letterAgain:"再写一封 →",
   letterError:"发送失败。请检查网络后重试。",
   letterEmpty:"请先写下内容再发送。",
-  letterNote:"可以匿名发送。无法回复，敬请谅解。发送的内容运营者都会阅读。"}
+  letterNote:"可以匿名发送。内容可能会通过 X 公开。\n请不要写伤人的评论。虽然无法回复，但我会认真阅读每一封来信。"}
 };
 function pt(key,vars){
   var s=(PAGE_I18N[LANG]&&PAGE_I18N[LANG][key])||PAGE_I18N.ja[key]||key;
@@ -3644,9 +3646,9 @@ en:["I'll always make you shine, so no sorrow can reach you","I'll protect you f
 zh:["我会让你永远闪耀，让任何悲伤都无法靠近","我会永远守护你。Forever you are my star"]},
 letter:{
 ko:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."],
-ja:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."],
-en:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."],
-zh:["알고 있어, 힘든 하루에 지친 그 순간도 미소 지어준걸.","함께여서 늘 고마워."]}
+ja:["知っているよ、つらい一日に疲れたその瞬間も、笑顔を見せてくれたことを。","一緒にいてくれて、いつもありがとう。"],
+en:["I know you smiled for me even in those moments, worn out from a hard day.","Thank you for always being with me."],
+zh:["我知道，即使在被艰难的一天累垮的那个瞬间，你也对我露出了微笑。","谢谢你一直与我同在。"]}
 };
 var STAY_I18N={
 ja:{stayIn:"ATEEZは{country}にいます",stayNote:"入出国履歴より"},
